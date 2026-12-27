@@ -180,52 +180,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </p>
         </div>
 
-        <!-- Servicios principales (selección única o deseleccionable) -->
+        <!-- Servicios principales (renderizados desde Supabase) -->
         <ul id="services-list" data-component-id="list-interactive-2" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-gutter-sm">
-          <li>
-            <button type="button" data-service-btn="" data-name="Semipermanente" aria-pressed="true" class="service-option w-full text-left rounded-md border border-primary bg-primary-container p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
-              <div class="flex items-center gap-gutter-md">
-                <span class="service-check inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary text-on-primary shrink-0">
-                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
-                </span>
-                <div class="flex flex-col gap-gutter-xs">
-                  <span class="font-title text-title-md text-on-primary-container" data-design-text-token="title-md">Semipermanente</span>
-                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Esmaltado duradero sobre uña natural</span>
-                </div>
-              </div>
-              <span id="price-semipermanente" class="font-price text-price-md text-on-primary-container tabular-nums shrink-0" data-design-text-token="price-md">$12.000</span>
-            </button>
-          </li>
-
-          <li>
-            <button type="button" data-service-btn="" data-name="Kapping" aria-pressed="false" class="service-option w-full text-left rounded-md border border-outline-variant bg-surface p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
-              <div class="flex items-center gap-gutter-md">
-                <span class="service-check inline-flex items-center justify-center w-6 h-6 rounded-full border border-outline text-transparent shrink-0">
-                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
-                </span>
-                <div class="flex flex-col gap-gutter-xs">
-                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Kapping</span>
-                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Baño protector para fortalecer tus uñas</span>
-                </div>
-              </div>
-              <span id="price-kapping" class="font-price text-price-md text-on-surface tabular-nums shrink-0" data-design-text-token="price-md">$15.000</span>
-            </button>
-          </li>
-
-          <li>
-            <button type="button" data-service-btn="" data-name="Soft Gel" aria-pressed="false" class="service-option w-full text-left rounded-md border border-outline-variant bg-surface p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
-              <div class="flex items-center gap-gutter-md">
-                <span class="service-check inline-flex items-center justify-center w-6 h-6 rounded-full border border-outline text-transparent shrink-0">
-                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
-                </span>
-                <div class="flex flex-col gap-gutter-xs">
-                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Soft Gel</span>
-                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Extensión liviana y natural</span>
-                </div>
-              </div>
-              <span id="price-softgel" class="font-price text-price-md text-on-surface tabular-nums shrink-0" data-design-text-token="price-md">$25.000</span>
-            </button>
-          </li>
+          <!-- renderizado por JS -->
         </ul>
 
         <!-- Nota destacada: Diseño simple incluido -->
@@ -241,57 +198,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </article>
 
-        <!-- Remociones y Diseños adicionales -->
+        <!-- Remociones y Diseños adicionales (renderizados desde Supabase) -->
         <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
           <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">
             Paso 2 · Sumá remoción o diseño extra (opcional)
           </span>
 
-          <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y divide-outline-variant border-y border-outline-variant">
-            <li>
-              <button type="button" data-addon-btn="" data-group="remocion" data-name="Remoción de semipermanente" aria-pressed="false" class="addon-option w-full text-left py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-md rounded-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
-                <div class="flex items-center gap-gutter-md">
-                  <span class="addon-check inline-flex items-center justify-center w-5 h-5 rounded-sm border border-outline text-transparent shrink-0">
-                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
-                  </span>
-                  <div class="flex flex-col gap-gutter-xs">
-                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Remoción de semipermanente</span>
-                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Retiro cuidadoso antes de tu nuevo servicio</span>
-                  </div>
-                </div>
-                <span id="price-remocion-semi" class="font-price text-price-md text-on-surface tabular-nums shrink-0" data-design-text-token="price-md">$3.000</span>
-              </button>
-            </li>
-
-            <li>
-              <button type="button" data-addon-btn="" data-group="remocion" data-name="Remoción de esculpida" aria-pressed="false" class="addon-option w-full text-left py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-md rounded-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
-                <div class="flex items-center gap-gutter-md">
-                  <span class="addon-check inline-flex items-center justify-center w-5 h-5 rounded-sm border border-outline text-transparent shrink-0">
-                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
-                  </span>
-                  <div class="flex flex-col gap-gutter-xs">
-                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Remoción de esculpida</span>
-                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Retiro completo de acrílico, gel o soft gel</span>
-                  </div>
-                </div>
-                <span id="price-remocion-esculpida" class="font-price text-price-md text-on-surface tabular-nums shrink-0" data-design-text-token="price-md">$5.000</span>
-              </button>
-            </li>
-
-            <li>
-              <button type="button" data-addon-btn="" data-group="diseno" data-name="Diseños o francesitas" aria-pressed="false" class="addon-option w-full text-left py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-md rounded-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
-                <div class="flex items-center gap-gutter-md">
-                  <span class="addon-check inline-flex items-center justify-center w-5 h-5 rounded-sm border border-outline text-transparent shrink-0">
-                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
-                  </span>
-                  <div class="flex flex-col gap-gutter-xs">
-                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Diseños o francesitas</span>
-                    <span class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">El valor varía según la dificultad del diseño</span>
-                  </div>
-                </div>
-                <span id="price-diseno" class="font-price text-price-md text-secondary tabular-nums shrink-0" data-design-text-token="price-md">Desde $3.000</span>
-              </button>
-            </li>
+          <ul id="addons-list" data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y divide-outline-variant border-y border-outline-variant">
+            <!-- renderizado por JS -->
           </ul>
         </div>
 
@@ -514,6 +428,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         'Diseños o francesitas': 'Desde '
       };
       const PROMO_APLICADA = { codigo: null, precio_promocional: null, descuento_porcentaje: null, descripcion: '' };
+      const DESCRIPCIONES_SERVICIOS = {};
+      const DESCRIPCIONES_ADDONS = {};
 
       const serviceBtns = Array.from(document.querySelectorAll('[data-service-btn]'));
       const addonBtns = Array.from(document.querySelectorAll('[data-addon-btn]'));
@@ -765,12 +681,119 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               PRECIOS[p.nombre] = Number(p.precio) || 0;
               PRECIOS_PROMO[p.nombre] = p.precio_promocional ? Number(p.precio_promocional) : null;
               if (p.duracion_min) DURACIONES_SERVICIOS[p.nombre] = Number(p.duracion_min);
+              if (p.tipo === 'servicio') DESCRIPCIONES_SERVICIOS[p.nombre] = p.descripcion || '';
+              if (p.tipo === 'addon') DESCRIPCIONES_ADDONS[p.nombre] = p.descripcion || '';
             });
           }
         } catch (e) {
           // silencioso: usa precios por defecto
         }
         renderPreciosEnPantalla();
+        renderServiciosYAddons();
+      }
+
+      function renderServiciosYAddons() {
+        const servicesList = document.getElementById('services-list');
+        const addonsList = document.getElementById('addons-list');
+        if (!servicesList || !addonsList) return;
+
+        // Servicios (tipo = servicio)
+        const servicios = Object.keys(PRECIOS).filter(function (nombre) {
+          // Determinar si es servicio o addon por si estaba en DESCRIPCIONES_SERVICIOS
+          return DESCRIPCIONES_SERVICIOS.hasOwnProperty(nombre) || 
+                 ['Semipermanente', 'Kapping', 'Soft Gel'].indexOf(nombre) >= 0;
+        }).sort(function (a, b) {
+          return (PRECIOS[a] || 0) - (PRECIOS[b] || 0);
+        });
+
+        // Mantener orden por la columna 'orden' de la BD: re-filtrar desde Supabase no es posible acá,
+        // así que usamos el orden en que vinieron (ya viene ordenado por 'orden'). Pero como iteramos
+        // sobre Object.keys, necesitamos preservar el orden de carga. Usamos un enfoque simple:
+        // cargamos los servicios en el orden en que se fueron agregando a PRECIOS.
+        servicesList.innerHTML = '';
+        let firstService = true;
+        Object.keys(PRECIOS).forEach(function (nombre) {
+          const esServicio = DESCRIPCIONES_SERVICIOS.hasOwnProperty(nombre) || 
+                             ['Semipermanente', 'Kapping', 'Soft Gel'].indexOf(nombre) >= 0;
+          if (!esServicio) return;
+          const precio = getPrice(nombre);
+          const prefix = PRECIO_PREFIX[nombre] ? PRECIO_PREFIX[nombre] : '';
+          const precioPromo = PRECIOS_PROMO[nombre];
+          const desc = DESCRIPCIONES_SERVICIOS[nombre] || '';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.serviceBtn = '';
+          btn.dataset.name = nombre;
+          btn.ariaPressed = firstService ? 'true' : 'false';
+          btn.className = 'service-option w-full text-left rounded-md ' +
+            (firstService ? 'border border-primary bg-primary-container' : 'border border-outline-variant bg-surface') +
+            ' p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change' +
+            (firstService ? '' : ' hover:bg-surface-container-low');
+          btn.innerHTML =
+            '<div class="flex items-center gap-gutter-md">' +
+            '<span class="service-check inline-flex items-center justify-center w-6 h-6 rounded-full ' +
+            (firstService ? 'bg-primary text-on-primary' : 'border border-outline text-transparent') + ' shrink-0">' +
+            '<span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>' +
+            '</span>' +
+            '<div class="flex flex-col gap-gutter-xs">' +
+            '<span class="font-title text-title-md ' + (firstService ? 'text-on-primary-container' : 'text-on-surface') + '" data-design-text-token="title-md">' + nombre + '</span>' +
+            (desc ? '<span class="font-body text-body-md ' + (firstService ? 'text-on-primary-container' : 'text-on-surface-variant') + '" data-design-text-token="body-md">' + desc + '</span>' : '') +
+            '</div>' +
+            '</div>' +
+            '<span class="font-price text-price-md ' + (firstService ? 'text-on-primary-container' : 'text-on-surface') + ' tabular-nums shrink-0" data-design-text-token="price-md">' +
+            (precioPromo !== null && precioPromo !== undefined && precioPromo > 0 && precioPromo !== precio
+              ? prefix + formatARS(precioPromo) + '<div class="text-[10px] line-through text-on-surface-variant/60 mt-0.5">' + prefix + formatARS(precio) + '</div>'
+              : prefix + formatARS(precio)) + '</span>';
+          servicesList.appendChild(btn);
+          firstService = false;
+        });
+
+        // Addons (tipo = addon), agrupados por grupo
+        const addonNombres = Object.keys(PRECIOS).filter(function (nombre) {
+          return DESCRIPCIONES_ADDONS.hasOwnProperty(nombre);
+        });
+        // Agrupar por grupo: necesitamos saber el grupo. Como no lo guardamos en JS, usamos el nombre para inferir.
+        // Pero mejor: guardamos los grupos en cargarPrecios. Por ahora, mostramos todos los addons juntos.
+        addonsList.innerHTML = '';
+        Object.keys(PRECIOS).forEach(function (nombre) {
+          const esAddon = DESCRIPCIONES_ADDONS.hasOwnProperty(nombre);
+          if (!esAddon) return;
+          const precio = getPrice(nombre);
+          const desc = DESCRIPCIONES_ADDONS[nombre] || '';
+          const grupo = nombre.indexOf('Remoción') >= 0 ? 'remocion' : 'diseno';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.addonBtn = '';
+          btn.dataset.name = nombre;
+          btn.dataset.group = grupo;
+          btn.ariaPressed = 'false';
+          btn.className = 'addon-option w-full text-left py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-md rounded-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-low';
+          btn.innerHTML =
+            '<div class="flex items-center gap-gutter-md">' +
+            '<span class="addon-check inline-flex items-center justify-center w-5 h-5 rounded-sm border border-outline text-transparent shrink-0">' +
+            '<span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>' +
+            '</span>' +
+            '<div class="flex flex-col gap-gutter-xs">' +
+            '<span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">' + nombre + '</span>' +
+            (desc ? '<span class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">' + desc + '</span>' : '') +
+            '</div>' +
+            '</div>' +
+            '<span class="font-price text-price-md text-on-surface tabular-nums shrink-0" data-design-text-token="price-md">' + formatARS(precio) + '</span>';
+          addonsList.appendChild(btn);
+        });
+
+        // Si hay servicios, seleccionar el primero por defecto
+        if (servicesList.children.length > 0) {
+          const firstBtn = servicesList.children[0];
+          firstBtn.setAttribute('aria-pressed', 'true');
+          firstBtn.classList.add('border-primary', 'bg-primary-container');
+          firstBtn.classList.remove('border-outline-variant', 'bg-surface');
+          const check = firstBtn.querySelector('.service-check');
+          if (check) {
+            check.classList.add('bg-primary', 'text-on-primary');
+            check.classList.remove('border', 'border-outline', 'text-transparent');
+          }
+        }
       }
 
       async function cargarPromociones() {
@@ -1257,6 +1280,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }).then(function () {
         renderCalendar();
         updateTimeStyles();
+        updateServiceStyles();
+        updateAddonStyles();
         updateSummary();
         fetchMonthAvailability(viewYear, viewMonth);
       });
