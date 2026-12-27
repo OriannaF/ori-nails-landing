@@ -332,9 +332,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <!-- Horario preferido -->
             <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
-              <span class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">
-                Horario preferido (Todos los días de 9:00 a 20:00 hs)
-              </span>
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">
+                  Horario preferido (Todos los días de 9:00 a 20:00 hs)
+                </span>
+                <span id="availability-status" class="font-label text-[11px] text-secondary"></span>
+              </div>
               <div id="time-slots" class="grid grid-cols-3 gap-gutter-xs">
                 <button type="button" data-time-btn="" data-time="09:00" aria-pressed="false" class="time-option rounded-full border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-price text-body-md text-on-surface tabular-nums transition-colors duration-state-change hover:bg-surface-container">09:00 hs</button>
                 <button type="button" data-time-btn="" data-time="11:00" aria-pressed="false" class="time-option rounded-full border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-price text-body-md text-on-surface tabular-nums transition-colors duration-state-change hover:bg-surface-container">11:00 hs</button>
@@ -417,10 +420,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
 
     <!-- Footer -->
-    <footer class="relative z-10 max-w-lg mx-auto px-page-margin pt-gutter-lg pb-gutter-md text-center">
+    <footer class="relative z-10 max-w-lg mx-auto px-page-margin pt-gutter-lg pb-gutter-md text-center flex flex-col items-center gap-1">
       <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
         Ori Nails · WhatsApp +54 9 362 400-0122
       </p>
+      <a href="admin.html" class="font-label text-[11px] text-on-surface-variant/60 hover:text-secondary transition-colors">
+        Mi agenda
+      </a>
     </footer>
 
     <!-- Sticky Bottom Booking Bar -->
@@ -442,9 +448,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
   <script>
     (function () {
       const PHONE = '5493624000122';
+      const cfg = window.ORI_NAILS_CONFIG || {};
+      const DURATIONS = cfg.duraciones || {
+        'Semipermanente': 90,
+        'Kapping': 120,
+        'Soft Gel': 150,
+        'Remoción de semipermanente': 30,
+        'Remoción de esculpida': 45,
+        'Diseños o francesitas': 30
+      };
+      const FIXED_TIMES = ['09:00', '11:00', '14:00', '16:00', '18:00'];
+      const sb = (cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase)
+        ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey)
+        : null;
+
       const serviceBtns = Array.from(document.querySelectorAll('[data-service-btn]'));
       const addonBtns = Array.from(document.querySelectorAll('[data-addon-btn]'));
       const timeBtns = Array.from(document.querySelectorAll('[data-time-btn]'));
@@ -452,12 +474,128 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const summaryTotal = document.getElementById('summary-total');
       const summaryDate = document.getElementById('summary-date');
       const whatsappCta = document.getElementById('whatsapp-cta');
+      const availabilityStatus = document.getElementById('availability-status');
 
       const calMonthLabel = document.getElementById('cal-month-label');
       const calDaysGrid = document.getElementById('cal-days-grid');
       const calPrevBtn = document.getElementById('cal-prev');
       const calNextBtn = document.getElementById('cal-next');
       const calSelectedText = document.getElementById('cal-selected-text');
+
+      // Cache of busy blocks by month key ('YYYY-MM') -> { 'YYYY-MM-DD': [{ startMin, endMin }] }
+      const busyByMonth = {};
+      const loadingMonths = {};
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function toISODate(date) {
+        return date.getFullYear() + '-' + pad2(date.getMonth() + 1) + '-' + pad2(date.getDate());
+      }
+
+      function timeToMin(t) {
+        const parts = String(t).slice(0, 5).split(':').map(Number);
+        return parts[0] * 60 + parts[1];
+      }
+
+      function getEstimatedDuration() {
+        let total = 0;
+        serviceBtns.forEach(function (b) {
+          if (b.getAttribute('aria-pressed') === 'true') {
+            total += Number(DURATIONS[b.dataset.name] || 90);
+          }
+        });
+        addonBtns.forEach(function (b) {
+          if (b.getAttribute('aria-pressed') === 'true') {
+            total += Number(DURATIONS[b.dataset.name] || 30);
+          }
+        });
+        return total > 0 ? total : 60;
+      }
+
+      function formatDurationShort(min) {
+        const h = Math.floor(min / 60);
+        const m = min % 60;
+        if (h === 0) return m + ' min';
+        if (m === 0) return h + ' h';
+        return h + ' h ' + m + ' min';
+      }
+
+      function getMonthKey(year, month) {
+        return year + '-' + pad2(month + 1);
+      }
+
+      function getBusyForDate(iso) {
+        const key = iso.slice(0, 7);
+        const m = busyByMonth[key];
+        return (m && m[iso]) ? m[iso] : [];
+      }
+
+      function isSlotBusy(iso, timeStr, durationMin) {
+        if (timeStr === 'A convenir') return false;
+        const blocks = getBusyForDate(iso);
+        if (blocks.length === 0) return false;
+        const start = timeToMin(timeStr);
+        const end = start + durationMin;
+        return blocks.some(function (b) {
+          return start < b.endMin && end > b.startMin;
+        });
+      }
+
+      function areAllFixedSlotsBusy(iso, durationMin) {
+        return FIXED_TIMES.every(function (t) {
+          return isSlotBusy(iso, t, durationMin);
+        });
+      }
+
+      function ensureValidSelectedTime() {
+        if (!selectedDate) return;
+        const iso = toISODate(selectedDate);
+        const dur = getEstimatedDuration();
+        if (selectedTime !== 'A convenir' && isSlotBusy(iso, selectedTime, dur)) {
+          const firstFree = FIXED_TIMES.find(function (t) {
+            return !isSlotBusy(iso, t, dur);
+          });
+          selectedTime = firstFree || 'A convenir';
+        }
+      }
+
+      async function fetchMonthAvailability(year, month) {
+        if (!sb) return;
+        const key = getMonthKey(year, month);
+        if (busyByMonth[key] || loadingMonths[key]) return;
+        loadingMonths[key] = true;
+
+        const desde = key + '-01';
+        const lastDay = new Date(year, month + 1, 0).getDate();
+        const hasta = key + '-' + pad2(lastDay);
+
+        try {
+          const { data, error } = await sb.rpc('obtener_horarios_ocupados', {
+            p_desde: desde,
+            p_hasta: hasta
+          });
+          if (!error && Array.isArray(data)) {
+            const map = {};
+            data.forEach(function (row) {
+              const s = timeToMin(row.hora_inicio);
+              const e = s + Number(row.duracion_min || 60);
+              if (!map[row.fecha]) map[row.fecha] = [];
+              map[row.fecha].push({ startMin: s, endMin: e });
+            });
+            busyByMonth[key] = map;
+          }
+        } catch (e) {
+          // Graceful fallback: keep slots selectable if network fails
+        } finally {
+          loadingMonths[key] = false;
+          ensureValidSelectedTime();
+          renderCalendar();
+          updateTimeStyles();
+          updateSummary();
+        }
+      }
 
       const MONTHS_ES = [
         'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
@@ -525,33 +663,57 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           calDaysGrid.appendChild(empty);
         }
 
+        const estDur = getEstimatedDuration();
+
         for (let day = 1; day <= daysInMonth; day++) {
           const dateObj = new Date(viewYear, viewMonth, day);
+          const iso = toISODate(dateObj);
           const isPast = dateObj < today;
           const isDisabled = isPast;
           const isSelected = isSameDay(dateObj, selectedDate);
+          const busyBlocks = getBusyForDate(iso);
+          const hasAnyBusy = busyBlocks.length > 0;
+          const allBusy = hasAnyBusy && areAllFixedSlotsBusy(iso, estDur);
 
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.textContent = String(day);
-          btn.setAttribute('aria-label', formatLongDate(dateObj));
+          btn.setAttribute('aria-label', formatLongDate(dateObj) + (allBusy ? ' (sin horarios fijos libres)' : ''));
+
+          const numSpan = document.createElement('span');
+          numSpan.textContent = String(day);
+          numSpan.className = 'leading-none';
+          btn.appendChild(numSpan);
+
+          if (!isDisabled && hasAnyBusy) {
+            const dot = document.createElement('span');
+            dot.setAttribute('aria-hidden', 'true');
+            dot.className = allBusy
+              ? 'w-1.5 h-1.5 rounded-full mt-0.5 bg-error'
+              : (isSelected ? 'w-1.5 h-1.5 rounded-full mt-0.5 bg-accent' : 'w-1.5 h-1.5 rounded-full mt-0.5 bg-secondary');
+            btn.appendChild(dot);
+          }
 
           if (isDisabled) {
             btn.disabled = true;
             btn.setAttribute('aria-disabled', 'true');
-            btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed';
+            btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed flex flex-col items-center justify-center';
           } else if (isSelected) {
             btn.setAttribute('aria-pressed', 'true');
-            btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums bg-primary text-on-primary border border-primary transition-colors duration-state-change';
+            btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums bg-primary text-on-primary border border-primary transition-colors duration-state-change flex flex-col items-center justify-center';
+          } else if (allBusy) {
+            btn.setAttribute('aria-pressed', 'false');
+            btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums bg-surface-container-low text-on-surface-variant border border-outline-variant/60 transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container flex flex-col items-center justify-center';
           } else {
             btn.setAttribute('aria-pressed', 'false');
-            btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container';
+            btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container flex flex-col items-center justify-center';
           }
 
           if (!isDisabled) {
             btn.addEventListener('click', function () {
               selectedDate = dateObj;
+              ensureValidSelectedTime();
               renderCalendar();
+              updateTimeStyles();
               updateSummary();
             });
           }
@@ -561,15 +723,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function updateTimeStyles() {
+        const iso = selectedDate ? toISODate(selectedDate) : '';
+        const estDur = getEstimatedDuration();
+        if (availabilityStatus) {
+          availabilityStatus.textContent = sb ? ('Estimado: ' + formatDurationShort(estDur)) : '';
+        }
+
         timeBtns.forEach(function (btn) {
-          const active = btn.dataset.time === selectedTime;
+          const t = btn.dataset.time;
+          const busy = iso ? isSlotBusy(iso, t, estDur) : false;
+          const active = !busy && t === selectedTime;
+
+          btn.disabled = busy;
+          btn.setAttribute('aria-disabled', busy ? 'true' : 'false');
           btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+
+          if (t !== 'A convenir') {
+            btn.innerHTML = busy
+              ? '<span class="line-through">' + t + ' hs</span><span class="block text-[10px] font-body leading-tight">Ocupado</span>'
+              : t + ' hs';
+          }
+
           btn.classList.toggle('border-primary', active);
           btn.classList.toggle('bg-primary', active);
           btn.classList.toggle('text-on-primary', active);
           btn.classList.toggle('border-outline-variant', !active);
-          btn.classList.toggle('bg-surface', !active);
-          btn.classList.toggle('text-on-surface', !active);
+          btn.classList.toggle('bg-surface', !active && !busy);
+          btn.classList.toggle('text-on-surface', !active && !busy);
+          btn.classList.toggle('bg-surface-container-low', busy);
+          btn.classList.toggle('text-on-surface-variant', busy);
+          btn.classList.toggle('opacity-50', busy);
+          btn.classList.toggle('cursor-not-allowed', busy);
+          btn.classList.toggle('leading-tight', busy);
+          btn.classList.toggle('py-1', busy);
+          btn.classList.toggle('py-gutter-xs', !busy);
         });
       }
 
@@ -677,6 +864,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           viewYear -= 1;
         }
         renderCalendar();
+        fetchMonthAvailability(viewYear, viewMonth);
       });
 
       calNextBtn.addEventListener('click', function () {
@@ -686,10 +874,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           viewYear += 1;
         }
         renderCalendar();
+        fetchMonthAvailability(viewYear, viewMonth);
       });
 
       timeBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
+          if (btn.disabled) return;
           selectedTime = btn.dataset.time;
           updateTimeStyles();
           updateSummary();
@@ -705,7 +895,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (!wasActive) {
             btn.setAttribute('aria-pressed', 'true');
           }
+          ensureValidSelectedTime();
           updateServiceStyles();
+          renderCalendar();
+          updateTimeStyles();
           updateSummary();
         });
       });
@@ -722,7 +915,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             });
           }
           btn.setAttribute('aria-pressed', wasActive ? 'false' : 'true');
+          ensureValidSelectedTime();
           updateAddonStyles();
+          renderCalendar();
+          updateTimeStyles();
           updateSummary();
         });
       });
@@ -732,6 +928,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       updateServiceStyles();
       updateAddonStyles();
       updateSummary();
+      fetchMonthAvailability(viewYear, viewMonth);
     })();
   </script>
 

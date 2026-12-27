@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ori Nails · Agenda privada</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#2A1E17',
+            'on-primary': '#FAF7F2',
+            'primary-container': '#F5DED3',
+            'on-primary-container': '#251912',
+            'secondary': '#74593C',
+            'secondary-container': '#FFEEDF',
+            'on-secondary-container': '#2A1802',
+            'accent': '#C5A482',
+            'surface': '#F8F7F3',
+            'on-surface': '#2A1E17',
+            'surface-container-low': '#F3F0EB',
+            'surface-container': '#EEE0D9',
+            'on-surface-variant': '#53443B',
+            'outline': '#85746A',
+            'outline-variant': '#D8C2B7',
+            'success': '#1E6B45',
+            'warning': '#8C5A00',
+            'error': '#BA1A1A',
+          },
+          fontFamily: {
+            'display': ['"Newsreader"', 'serif'],
+            'title': ['"PT Sans"', 'sans-serif'],
+            'body': ['"PT Sans"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    html, body {
+      overflow-x: hidden;
+      background-color: #F8F7F3;
+      color: #2A1E17;
+      -webkit-tap-highlight-color: transparent;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="font-body text-on-surface bg-surface min-h-screen">
+
+  <!-- Toast -->
+  <div id="toast" hidden class="fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-sm w-[calc(100%-32px)] rounded-full bg-primary text-on-primary px-5 py-3 text-sm font-medium shadow-lg flex items-center justify-center gap-2 text-center"></div>
+
+  <!-- Setup Warning View -->
+  <main id="setup-view" hidden class="max-w-md mx-auto px-5 py-12 flex flex-col gap-5">
+    <div class="text-center flex flex-col gap-2">
+      <h1 class="font-display text-3xl text-primary">Ori Nails · Agenda</h1>
+      <p class="text-sm text-on-surface-variant">Falta conectar Supabase para activar la agenda privada.</p>
+    </div>
+    <div class="rounded-2xl border border-outline-variant bg-surface-container-low p-5 flex flex-col gap-3 text-sm leading-relaxed">
+      <p class="font-bold text-on-surface">Pasos pendientes:</p>
+      <ol class="list-decimal list-inside flex flex-col gap-2 text-on-surface-variant">
+        <li>Crear un proyecto gratis en <strong>supabase.com</strong>.</li>
+        <li>Ejecutar <code>supabase/schema.sql</code> en <strong>SQL Editor</strong>.</li>
+        <li>Crear tu usuario (mail y contraseña) en <strong>Authentication → Users</strong> y desactivar registros públicos.</li>
+        <li>Completar <code>supabaseUrl</code> y <code>supabaseAnonKey</code> en <code>config.js</code> y subir los cambios.</li>
+      </ol>
+      <a href="./" class="mt-2 inline-flex items-center justify-center gap-2 rounded-full border border-outline-variant bg-surface px-4 py-3 font-bold text-primary hover:bg-surface-container">
+        <span class="material-symbols-outlined text-lg">arrow_back</span>
+        Volver a la página
+      </a>
+    </div>
+  </main>
+
+  <!-- Login View -->
+  <main id="login-view" hidden class="max-w-md mx-auto px-5 min-h-screen flex flex-col justify-center gap-6 py-10">
+    <div class="text-center flex flex-col gap-1">
+      <span class="font-mono text-xs uppercase tracking-widest text-secondary">Panel privado</span>
+      <h1 class="font-display text-4xl text-primary">Ori Nails</h1>
+      <p class="text-sm text-on-surface-variant">Ingresá para cargar y organizar tus turnos.</p>
+    </div>
+
+    <form id="login-form" class="rounded-3xl border border-outline-variant bg-surface-container-low p-6 flex flex-col gap-4">
+      <label class="flex flex-col gap-1.5">
+        <span class="font-mono text-xs uppercase tracking-wider text-on-surface-variant">Email</span>
+        <input id="login-email" type="email" required autocomplete="email" placeholder="tu@email.com"
+          class="rounded-xl border border-outline-variant bg-surface px-4 py-3 text-base focus:border-primary focus:ring-primary">
+      </label>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="font-mono text-xs uppercase tracking-wider text-on-surface-variant">Contraseña</span>
+        <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••"
+          class="rounded-xl border border-outline-variant bg-surface px-4 py-3 text-base focus:border-primary focus:ring-primary">
+      </label>
+
+      <p id="login-error" hidden class="text-sm text-error bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+      <button id="login-btn" type="submit"
+        class="mt-1 min-h-[48px] rounded-full bg-primary text-on-primary font-bold text-base px-6 py-3 hover:bg-on-primary-container transition-colors disabled:opacity-60">
+        Entrar a mi agenda
+      </button>
+    </form>
+
+    <a href="./" class="text-center text-sm text-secondary hover:underline inline-flex items-center justify-center gap-1">
+      <span class="material-symbols-outlined text-base">arrow_back</span>
+      Ver página pública
+    </a>
+  </main>
+
+  <!-- App View -->
+  <div id="app-view" hidden class="pb-28">
+    <header class="sticky top-0 z-20 border-b border-outline-variant bg-surface/95 backdrop-blur px-4 py-3">
+      <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+        <div class="flex flex-col leading-tight">
+          <span class="font-display text-2xl text-primary">Ori Nails</span>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-secondary">Mi agenda de turnos</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="./" class="inline-flex items-center gap-1 rounded-full border border-outline-variant bg-surface px-3 py-2 text-xs font-bold text-primary hover:bg-surface-container">
+            <span class="material-symbols-outlined text-base">open_in_new</span>
+            Página
+          </a>
+          <button id="logout-btn" type="button" title="Cerrar sesión" aria-label="Cerrar sesión"
+            class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container">
+            <span class="material-symbols-outlined text-lg">logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-lg mx-auto px-4 pt-5 flex flex-col gap-6">
+      <!-- Calendar Card -->
+      <section class="rounded-3xl border border-outline-variant bg-surface-container-low p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <button id="cal-prev" type="button" aria-label="Mes anterior"
+            class="w-10 h-10 rounded-full border border-outline-variant bg-surface flex items-center justify-center hover:bg-surface-container">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          <div class="text-center">
+            <h2 id="cal-month-label" class="font-display text-2xl text-on-surface capitalize"></h2>
+            <p id="cal-month-count" class="font-mono text-[11px] text-secondary"></p>
+          </div>
+          <button id="cal-next" type="button" aria-label="Mes siguiente"
+            class="w-10 h-10 rounded-full border border-outline-variant bg-surface flex items-center justify-center hover:bg-surface-container">
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1 text-center">
+          <span class="font-mono text-[11px] text-on-surface-variant py-1">Lu</span>
+          <span class="font-mono text-[11px] text-on-surface-variant py-1">Ma</span>
+          <span class="font-mono text-[11px] text-on-surface-variant py-1">Mi</span>
+          <span class="font-mono text-[11px] text-on-surface-variant py-1">Ju</span>
+          <span class="font-mono text-[11px] text-on-surface-variant py-1">Vi</span>
+          <span class="font-mono text-[11px] text-on-surface-variant py-1">Sá</span>
+          <span class="font-mono text-[11px] text-on-surface-variant py-1">Do</span>
+        </div>
+
+        <div id="cal-grid" class="grid grid-cols-7 gap-1"></div>
+
+        <div class="flex items-center justify-between pt-1">
+          <button id="today-btn" type="button" class="text-xs font-bold text-secondary hover:underline px-1">
+            Ir a hoy
+          </button>
+          <span class="inline-flex items-center gap-1.5 text-xs text-on-surface-variant">
+            <span class="w-2 h-2 rounded-full bg-accent inline-block"></span>
+            Día con turnos
+          </span>
+        </div>
+      </section>
+
+      <!-- Selected Day Appointments -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-secondary">Turnos del día</span>
+            <h2 id="selected-day-title" class="font-display text-2xl text-on-surface"></h2>
+          </div>
+          <span id="day-badge" class="font-mono text-xs px-3 py-1 rounded-full bg-primary-container text-on-primary-container">0</span>
+        </div>
+
+        <div id="day-list" class="flex flex-col gap-3"></div>
+      </section>
+
+      <!-- Upcoming Appointments -->
+      <section class="flex flex-col gap-3 pt-2 border-t border-outline-variant">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-secondary">Resumen</span>
+            <h2 class="font-display text-2xl text-on-surface">Próximos turnos</h2>
+          </div>
+          <button id="refresh-btn" type="button" class="inline-flex items-center gap-1 text-xs font-bold text-secondary hover:underline">
+            <span class="material-symbols-outlined text-base">refresh</span>
+            Actualizar
+          </button>
+        </div>
+        <div id="upcoming-list" class="flex flex-col gap-2"></div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Action Button -->
+    <div class="fixed bottom-0 inset-x-0 z-20 border-t border-outline-variant bg-surface/95 backdrop-blur px-4 py-3" style="padding-bottom: max(12px, env(safe-area-inset-bottom));">
+      <div class="max-w-lg mx-auto">
+        <button id="new-btn" type="button"
+          class="w-full min-h-[50px] rounded-full bg-primary text-on-primary font-bold text-base flex items-center justify-center gap-2 hover:bg-on-primary-container transition-colors shadow-sm">
+          <span class="material-symbols-outlined">add</span>
+          Agregar turno
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create / Edit Bottom Sheet Modal -->
+  <div id="modal" hidden class="fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-black/40 p-0 sm:p-4">
+    <div class="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-surface border border-outline-variant p-5 flex flex-col gap-4" style="padding-bottom: max(20px, env(safe-area-inset-bottom));">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-title" class="font-display text-2xl text-primary">Nuevo turno</h3>
+        <button id="modal-close" type="button" aria-label="Cerrar"
+          class="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <form id="turno-form" class="flex flex-col gap-4">
+        <input id="f-id" type="hidden">
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">Fecha</span>
+            <input id="f-fecha" type="date" required
+              class="rounded-xl border border-outline-variant bg-surface px-3 py-2.5 text-base focus:border-primary focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">Hora inicio</span>
+            <input id="f-hora" type="time" required step="900"
+              class="rounded-xl border border-outline-variant bg-surface px-3 py-2.5 text-base focus:border-primary focus:ring-primary">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">Nombre de la clienta</span>
+          <input id="f-clienta" type="text" required placeholder="Ej: Camila Pérez"
+            class="rounded-xl border border-outline-variant bg-surface px-3.5 py-2.5 text-base focus:border-primary focus:ring-primary">
+        </label>
+
+        <div class="flex flex-col gap-2">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">Servicio</span>
+          <div id="service-chips" class="flex flex-wrap gap-1.5"></div>
+          <input id="f-servicio" type="text" required placeholder="Ej: Kapping + francesitas"
+            class="rounded-xl border border-outline-variant bg-surface px-3.5 py-2.5 text-base focus:border-primary focus:ring-primary">
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">Duración</span>
+            <span id="end-preview" class="font-mono text-xs text-success bg-green-50 border border-green-200 px-2.5 py-0.5 rounded-full"></span>
+          </div>
+          <div id="duration-chips" class="grid grid-cols-4 gap-1.5"></div>
+          <label class="flex items-center gap-2 text-sm text-on-surface-variant">
+            <span>Otro (min):</span>
+            <input id="f-duracion" type="number" min="15" max="720" step="15" required
+              class="w-24 rounded-xl border border-outline-variant bg-surface px-3 py-1.5 text-sm font-mono focus:border-primary focus:ring-primary">
+          </label>
+        </div>
+
+        <div id="overlap-warning" hidden class="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900 flex items-start gap-2">
+          <span class="material-symbols-outlined text-base text-warning shrink-0 mt-0.5">warning</span>
+          <span id="overlap-text"></span>
+        </div>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">Notas (opcional)</span>
+          <textarea id="f-notas" rows="2" placeholder="Ej: trae remoción de otro salón, color rosa viejo..."
+            class="rounded-xl border border-outline-variant bg-surface px-3.5 py-2 text-sm focus:border-primary focus:ring-primary"></textarea>
+        </label>
+
+        <div class="flex gap-2 pt-1">
+          <button id="modal-cancel" type="button"
+            class="flex-1 min-h-[46px] rounded-full border border-outline-variant bg-surface font-bold text-on-surface hover:bg-surface-container">
+            Cancelar
+          </button>
+          <button id="save-btn" type="submit"
+            class="flex-[2] min-h-[46px] rounded-full bg-primary text-on-primary font-bold hover:bg-on-primary-container disabled:opacity-60">
+            Guardar turno
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.ORI_NAILS_CONFIG || {};
+      const configured = Boolean(cfg.supabaseUrl && cfg.supabaseAnonKey);
+
+      const setupView = document.getElementById('setup-view');
+      const loginView = document.getElementById('login-view');
+      const appView = document.getElementById('app-view');
+      const toastEl = document.getElementById('toast');
+
+      if (!configured || !window.supabase) {
+        setupView.hidden = false;
+        return;
+      }
+
+      const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+
+      const MONTHS_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+      const DAYS_ES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+      const DAYS_SHORT_ES = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+
+      const SERVICE_PRESETS = [
+        { label: 'Semipermanente', dur: (cfg.duraciones && cfg.duraciones['Semipermanente']) || 90 },
+        { label: 'Kapping', dur: (cfg.duraciones && cfg.duraciones['Kapping']) || 120 },
+        { label: 'Soft Gel', dur: (cfg.duraciones && cfg.duraciones['Soft Gel']) || 150 },
+        { label: 'Remoción', dur: (cfg.duraciones && cfg.duraciones['Remoción de semipermanente']) || 30 },
+        { label: 'Otro', dur: 60 },
+      ];
+
+      const DURATION_PRESETS = [
+        { label: '30 m', min: 30 },
+        { label: '1 h', min: 60 },
+        { label: '1:30 h', min: 90 },
+        { label: '2 h', min: 120 },
+        { label: '2:30 h', min: 150 },
+        { label: '3 h', min: 180 },
+        { label: '3:30 h', min: 210 },
+        { label: '4 h', min: 240 },
+      ];
+
+      const pad = n => String(n).padStart(2, '0');
+      const toISO = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      const parseISO = s => {
+        const [y, m, d] = s.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      };
+      const timeToMin = t => {
+        const [h, m] = String(t).slice(0, 5).split(':').map(Number);
+        return h * 60 + m;
+      };
+      const minToTime = total => {
+        const wrapped = ((total % 1440) + 1440) % 1440;
+        return `${pad(Math.floor(wrapped / 60))}:${pad(wrapped % 60)}`;
+      };
+      const formatDur = min => {
+        const h = Math.floor(min / 60);
+        const m = min % 60;
+        if (h === 0) return `${m} min`;
+        if (m === 0) return `${h} h`;
+        return `${h} h ${m} min`;
+      };
+      const formatLongDate = iso => {
+        const d = parseISO(iso);
+        return `${DAYS_ES[d.getDay()]} ${d.getDate()} de ${MONTHS_ES[d.getMonth()]}`;
+      };
+      const formatShortDate = iso => {
+        const d = parseISO(iso);
+        return `${DAYS_SHORT_ES[d.getDay()]} ${d.getDate()} ${MONTHS_ES[d.getMonth()].slice(0, 3)}`;
+      };
+
+      const todayISO = toISO(new Date());
+      let viewYear = new Date().getFullYear();
+      let viewMonth = new Date().getMonth();
+      let selectedISO = todayISO;
+      let monthTurnos = [];
+      let upcomingTurnos = [];
+      let pendingDeleteId = null;
+      let toastTimer = null;
+
+      function showToast(msg, isError = false) {
+        toastEl.textContent = msg;
+        toastEl.className = `fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-sm w-[calc(100%-32px)] rounded-full px-5 py-3 text-sm font-medium shadow-lg text-center ${
+          isError ? 'bg-error text-white' : 'bg-primary text-on-primary'
+        }`;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2800);
+      }
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+      }
+
+      // Auth elements
+      const loginForm = document.getElementById('login-form');
+      const loginEmail = document.getElementById('login-email');
+      const loginPassword = document.getElementById('login-password');
+      const loginError = document.getElementById('login-error');
+      const loginBtn = document.getElementById('login-btn');
+      const logoutBtn = document.getElementById('logout-btn');
+
+      // Calendar & list elements
+      const calMonthLabel = document.getElementById('cal-month-label');
+      const calMonthCount = document.getElementById('cal-month-count');
+      const calGrid = document.getElementById('cal-grid');
+      const selectedDayTitle = document.getElementById('selected-day-title');
+      const dayBadge = document.getElementById('day-badge');
+      const dayList = document.getElementById('day-list');
+      const upcomingList = document.getElementById('upcoming-list');
+
+      // Modal elements
+      const modal = document.getElementById('modal');
+      const modalTitle = document.getElementById('modal-title');
+      const form = document.getElementById('turno-form');
+      const fId = document.getElementById('f-id');
+      const fFecha = document.getElementById('f-fecha');
+      const fHora = document.getElementById('f-hora');
+      const fClienta = document.getElementById('f-clienta');
+      const fServicio = document.getElementById('f-servicio');
+      const fDuracion = document.getElementById('f-duracion');
+      const fNotas = document.getElementById('f-notas');
+      const serviceChips = document.getElementById('service-chips');
+      const durationChips = document.getElementById('duration-chips');
+      const endPreview = document.getElementById('end-preview');
+      const overlapWarning = document.getElementById('overlap-warning');
+      const overlapText = document.getElementById('overlap-text');
+      const saveBtn = document.getElementById('save-btn');
+
+      function renderChips() {
+        serviceChips.innerHTML = '';
+        SERVICE_PRESETS.forEach(p => {
+          const b = el('button', 'rounded-full border border-outline-variant bg-surface px-3 py-1.5 text-xs font-bold text-on-surface hover:bg-primary-container', p.label);
+          b.type = 'button';
+          b.addEventListener('click', () => {
+            if (p.label !== 'Otro') {
+              fServicio.value = p.label;
+            } else {
+              fServicio.focus();
+            }
+            fDuracion.value = String(p.dur);
+            updateDurationChipStyles();
+            updateFormPreview();
+          });
+          serviceChips.appendChild(b);
+        });
+
+        durationChips.innerHTML = '';
+        DURATION_PRESETS.forEach(p => {
+          const b = el('button', 'dur-chip rounded-xl border border-outline-variant bg-surface px-2 py-2 text-xs font-mono font-medium text-on-surface hover:bg-primary-container', p.label);
+          b.type = 'button';
+          b.dataset.min = String(p.min);
+          b.addEventListener('click', () => {
+            fDuracion.value = String(p.min);
+            updateDurationChipStyles();
+            updateFormPreview();
+          });
+          durationChips.appendChild(b);
+        });
+      }
+
+      function updateDurationChipStyles() {
+        const current = Number(fDuracion.value || 0);
+        durationChips.querySelectorAll('.dur-chip').forEach(b => {
+          const active = Number(b.dataset.min) === current;
+          b.className = active
+            ? 'dur-chip rounded-xl border border-primary bg-primary text-on-primary px-2 py-2 text-xs font-mono font-medium'
+            : 'dur-chip rounded-xl border border-outline-variant bg-surface px-2 py-2 text-xs font-mono font-medium text-on-surface hover:bg-primary-container';
+        });
+      }
+
+      function updateFormPreview() {
+        const hora = fHora.value;
+        const dur = Number(fDuracion.value || 0);
+        if (hora && dur >= 15) {
+          const start = timeToMin(hora);
+          const end = start + dur;
+          endPreview.textContent = `Termina ${minToTime(end)} hs`;
+          endPreview.hidden = false;
+
+          // Check overlaps against loaded bookings (month + upcoming)
+          const fecha = fFecha.value;
+          const editId = fId.value;
+          const allMap = new Map();
+          monthTurnos.concat(upcomingTurnos).forEach(t => allMap.set(t.id, t));
+          const conflicts = Array.from(allMap.values()).filter(t => {
+            if (t.id === editId || t.fecha !== fecha) return false;
+            const s2 = timeToMin(t.hora_inicio);
+            const e2 = s2 + t.duracion_min;
+            return start < e2 && end > s2;
+          });
+          if (conflicts.length > 0) {
+            const c = conflicts[0];
+            const cStart = String(c.hora_inicio).slice(0, 5);
+            const cEnd = minToTime(timeToMin(c.hora_inicio) + c.duracion_min);
+            overlapText.textContent = `Se superpone con ${c.clienta} (${cStart}–${cEnd} hs). Podés guardarlo igual o ajustar la hora.`;
+            overlapWarning.hidden = false;
+          } else {
+            overlapWarning.hidden = true;
+          }
+        } else {
+          endPreview.hidden = true;
+          overlapWarning.hidden = true;
+        }
+      }
+
+      async function loadData() {
+        const firstDay = toISO(new Date(viewYear, viewMonth, 1));
+        const lastDay = toISO(new Date(viewYear, viewMonth + 1, 0));
+        const in30Days = toISO(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() + 30));
+
+        const [monthRes, upRes] = await Promise.all([
+          sb.from('turnos').select('*').gte('fecha', firstDay).lte('fecha', lastDay).order('fecha').order('hora_inicio'),
+          sb.from('turnos').select('*').gte('fecha', todayISO).lte('fecha', in30Days).order('fecha').order('hora_inicio').limit(40),
+        ]);
+
+        if (monthRes.error) {
+          showToast('Error al cargar los turnos: ' + monthRes.error.message, true);
+          return;
+        }
+        monthTurnos = monthRes.data || [];
+        upcomingTurnos = upRes.data || [];
+        renderCalendar();
+        renderDayList();
+        renderUpcoming();
+      }
+
+      function renderCalendar() {
+        calMonthLabel.textContent = `${MONTHS_ES[viewMonth]} ${viewYear}`;
+        calMonthCount.textContent = monthTurnos.length === 1 ? '1 turno en el mes' : `${monthTurnos.length} turnos en el mes`;
+
+        const countByDay = {};
+        monthTurnos.forEach(t => {
+          countByDay[t.fecha] = (countByDay[t.fecha] || 0) + 1;
+        });
+
+        calGrid.innerHTML = '';
+        const first = new Date(viewYear, viewMonth, 1);
+        const offset = (first.getDay() + 6) % 7;
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+        for (let i = 0; i < offset; i++) {
+          calGrid.appendChild(el('span'));
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = `${viewYear}-${pad(viewMonth + 1)}-${pad(d)}`;
+          const count = countByDay[iso] || 0;
+          const isSelected = iso === selectedISO;
+          const isToday = iso === todayISO;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `h-11 rounded-xl font-mono text-sm flex flex-col items-center justify-center relative transition-colors ${
+            isSelected
+              ? 'bg-primary text-on-primary border border-primary'
+              : isToday
+                ? 'bg-primary-container text-on-primary-container border border-accent font-bold'
+                : 'bg-surface text-on-surface border border-outline-variant hover:bg-primary-container'
+          }`;
+          btn.appendChild(el('span', 'leading-none', String(d)));
+
+          if (count > 0) {
+            const dot = el('span', `w-1.5 h-1.5 rounded-full mt-1 ${isSelected ? 'bg-accent' : 'bg-secondary'}`);
+            btn.appendChild(dot);
+          }
+
+          btn.addEventListener('click', () => {
+            selectedISO = iso;
+            pendingDeleteId = null;
+            renderCalendar();
+            renderDayList();
+          });
+
+          calGrid.appendChild(btn);
+        }
+      }
+
+      function renderDayList() {
+        selectedDayTitle.textContent = formatLongDate(selectedISO);
+        const items = monthTurnos.filter(t => t.fecha === selectedISO);
+        dayBadge.textContent = items.length === 1 ? '1 turno' : `${items.length} turnos`;
+        dayList.innerHTML = '';
+
+        if (items.length === 0) {
+          const empty = el('div', 'rounded-2xl border border-dashed border-outline-variant bg-surface-container-low p-5 text-center text-sm text-on-surface-variant', 'No tenés turnos cargados para este día.');
+          dayList.appendChild(empty);
+          return;
+        }
+
+        items.forEach(t => {
+          const startStr = String(t.hora_inicio).slice(0, 5);
+          const endStr = minToTime(timeToMin(t.hora_inicio) + t.duracion_min);
+
+          const card = el('article', 'rounded-2xl border border-outline-variant bg-surface p-4 flex flex-col gap-2.5 shadow-sm');
+
+          const top = el('div', 'flex items-center justify-between gap-2');
+          const timePill = el('span', 'font-mono text-xs font-medium bg-primary-container text-on-primary-container px-2.5 py-1 rounded-full', `${startStr} – ${endStr} hs`);
+          const durText = el('span', 'font-mono text-xs text-secondary', formatDur(t.duracion_min));
+          top.append(timePill, durText);
+
+          const body = el('div', 'flex flex-col gap-0.5');
+          body.appendChild(el('h3', 'font-bold text-lg text-on-surface leading-tight', t.clienta));
+          body.appendChild(el('p', 'text-sm text-secondary font-medium', t.servicio));
+          if (t.notas) {
+            body.appendChild(el('p', 'text-xs text-on-surface-variant mt-1 bg-surface-container-low rounded-lg px-2.5 py-1.5', t.notas));
+          }
+
+          const actions = el('div', 'flex items-center gap-2 pt-1 border-t border-outline-variant/60');
+          const editBtn = el('button', 'flex-1 min-h-[40px] rounded-full border border-outline-variant bg-surface text-xs font-bold text-on-surface hover:bg-surface-container inline-flex items-center justify-center gap-1', 'Editar');
+          editBtn.type = 'button';
+          editBtn.addEventListener('click', () => openModal(t));
+
+          const isConfirming = pendingDeleteId === t.id;
+          const delBtn = el('button', `flex-1 min-h-[40px] rounded-full text-xs font-bold inline-flex items-center justify-center gap-1 ${
+            isConfirming
+              ? 'bg-error text-white border border-error'
+              : 'border border-outline-variant bg-surface text-error hover:bg-red-50'
+          }`, isConfirming ? 'Confirmar borrar' : 'Eliminar');
+          delBtn.type = 'button';
+          delBtn.addEventListener('click', async () => {
+            if (!isConfirming) {
+              pendingDeleteId = t.id;
+              renderDayList();
+              return;
+            }
+            const { error } = await sb.from('turnos').delete().eq('id', t.id);
+            pendingDeleteId = null;
+            if (error) {
+              showToast('No se pudo eliminar: ' + error.message, true);
+              return;
+            }
+            showToast('Turno eliminado');
+            await loadData();
+          });
+
+          actions.append(editBtn, delBtn);
+          card.append(top, body, actions);
+          dayList.appendChild(card);
+        });
+      }
+
+      function renderUpcoming() {
+        upcomingList.innerHTML = '';
+        if (upcomingTurnos.length === 0) {
+          upcomingList.appendChild(el('p', 'text-sm text-on-surface-variant', 'No hay próximos turnos en los siguientes 30 días.'));
+          return;
+        }
+        upcomingTurnos.forEach(t => {
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'w-full text-left rounded-2xl border border-outline-variant bg-surface px-4 py-3 flex items-center justify-between gap-3 hover:bg-surface-container-low';
+          const left = el('div', 'min-w-0 flex-1');
+          left.appendChild(el('div', 'font-bold text-sm text-on-surface truncate', t.clienta));
+          left.appendChild(el('div', 'text-xs text-on-surface-variant truncate', t.servicio));
+          const right = el('div', 'text-right shrink-0');
+          right.appendChild(el('div', 'font-mono text-xs font-medium text-primary', `${formatShortDate(t.fecha)} · ${String(t.hora_inicio).slice(0, 5)}`));
+          right.appendChild(el('div', 'font-mono text-[11px] text-secondary', formatDur(t.duracion_min)));
+          row.append(left, right);
+          row.addEventListener('click', () => {
+            const d = parseISO(t.fecha);
+            const needReload = d.getFullYear() !== viewYear || d.getMonth() !== viewMonth;
+            viewYear = d.getFullYear();
+            viewMonth = d.getMonth();
+            selectedISO = t.fecha;
+            pendingDeleteId = null;
+            if (needReload) {
+              loadData();
+            } else {
+              renderCalendar();
+              renderDayList();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+          upcomingList.appendChild(row);
+        });
+      }
+
+      function openModal(turno = null) {
+        if (turno) {
+          modalTitle.textContent = 'Editar turno';
+          fId.value = turno.id;
+          fFecha.value = turno.fecha;
+          fHora.value = String(turno.hora_inicio).slice(0, 5);
+          fClienta.value = turno.clienta;
+          fServicio.value = turno.servicio;
+          fDuracion.value = String(turno.duracion_min);
+          fNotas.value = turno.notas || '';
+          saveBtn.textContent = 'Guardar cambios';
+        } else {
+          modalTitle.textContent = 'Nuevo turno';
+          fId.value = '';
+          fFecha.value = selectedISO;
+          fHora.value = '14:00';
+          fClienta.value = '';
+          fServicio.value = 'Semipermanente';
+          fDuracion.value = String((cfg.duraciones && cfg.duraciones['Semipermanente']) || 90);
+          fNotas.value = '';
+          saveBtn.textContent = 'Guardar turno';
+        }
+        updateDurationChipStyles();
+        updateFormPreview();
+        modal.hidden = false;
+        setTimeout(() => { if (!turno) fClienta.focus(); }, 100);
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+      }
+
+      // Event bindings
+      document.getElementById('new-btn').addEventListener('click', () => openModal(null));
+      document.getElementById('modal-close').addEventListener('click', closeModal);
+      document.getElementById('modal-cancel').addEventListener('click', closeModal);
+      modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+      [fFecha, fHora, fDuracion].forEach(inp => {
+        inp.addEventListener('input', () => {
+          updateDurationChipStyles();
+          updateFormPreview();
+        });
+      });
+
+      document.getElementById('cal-prev').addEventListener('click', () => {
+        viewMonth -= 1;
+        if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
+        loadData();
+      });
+      document.getElementById('cal-next').addEventListener('click', () => {
+        viewMonth += 1;
+        if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
+        loadData();
+      });
+      document.getElementById('today-btn').addEventListener('click', () => {
+        const now = new Date();
+        viewYear = now.getFullYear();
+        viewMonth = now.getMonth();
+        selectedISO = todayISO;
+        loadData();
+      });
+      document.getElementById('refresh-btn').addEventListener('click', loadData);
+
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        saveBtn.disabled = true;
+
+        const payload = {
+          fecha: fFecha.value,
+          hora_inicio: fHora.value.length === 5 ? fHora.value + ':00' : fHora.value,
+          duracion_min: Number(fDuracion.value),
+          clienta: fClienta.value.trim(),
+          servicio: fServicio.value.trim(),
+          notas: fNotas.value.trim(),
+        };
+
+        const editId = fId.value;
+        let error;
+        if (editId) {
+          ({ error } = await sb.from('turnos').update(payload).eq('id', editId));
+        } else {
+          ({ error } = await sb.from('turnos').insert(payload));
+        }
+
+        saveBtn.disabled = false;
+        if (error) {
+          showToast('No se pudo guardar: ' + error.message, true);
+          return;
+        }
+
+        const savedDate = parseISO(payload.fecha);
+        viewYear = savedDate.getFullYear();
+        viewMonth = savedDate.getMonth();
+        selectedISO = payload.fecha;
+        closeModal();
+        showToast(editId ? 'Turno actualizado' : 'Turno guardado');
+        await loadData();
+      });
+
+      loginForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        loginError.hidden = true;
+        loginBtn.disabled = true;
+        const { error } = await sb.auth.signInWithPassword({
+          email: loginEmail.value.trim(),
+          password: loginPassword.value,
+        });
+        loginBtn.disabled = false;
+        if (error) {
+          loginError.textContent = 'Email o contraseña incorrectos.';
+          loginError.hidden = false;
+          return;
+        }
+        loginPassword.value = '';
+        enterApp();
+      });
+
+      logoutBtn.addEventListener('click', async () => {
+        await sb.auth.signOut();
+        appView.hidden = true;
+        loginView.hidden = false;
+      });
+
+      async function enterApp() {
+        loginView.hidden = true;
+        appView.hidden = false;
+        await loadData();
+      }
+
+      renderChips();
+      sb.auth.getSession().then(({ data }) => {
+        if (data && data.session) {
+          enterApp();
+        } else {
+          loginView.hidden = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
