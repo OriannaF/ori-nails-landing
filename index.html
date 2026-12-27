@@ -493,6 +493,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         'Remoción de esculpida': 5000,
         'Diseños o francesitas': 3000
       };
+      const PRECIOS_PROMO = {
+        'Semipermanente': null,
+        'Kapping': null,
+        'Soft Gel': null,
+        'Remoción de semipermanente': null,
+        'Remoción de esculpida': null,
+        'Diseños o francesitas': null
+      };
       const PRECIO_PREFIX = {
         'Diseños o francesitas': 'Desde '
       };
@@ -539,6 +547,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function getPrice(nombre) {
+        // Si hay precio promocional, usar ese en lugar del normal
+        if (PRECIOS_PROMO[nombre] !== null && PRECIOS_PROMO[nombre] !== undefined) {
+          return PRECIOS_PROMO[nombre];
+        }
         return PRECIOS[nombre] !== undefined ? PRECIOS[nombre] : 0;
       }
 
@@ -745,6 +757,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (!res.error && Array.isArray(res.data)) {
             res.data.forEach(function (p) {
               PRECIOS[p.nombre] = Number(p.precio) || 0;
+              PRECIOS_PROMO[p.nombre] = p.precio_promocional ? Number(p.precio_promocional) : null;
             });
           }
         } catch (e) {
@@ -776,9 +789,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         };
         Object.keys(mapId).forEach(function (nombre) {
           const el = document.getElementById(mapId[nombre]);
-          const precio = getPrice(nombre);
+          const precioNormal = PRECIOS[nombre] || 0;
+          const precioPromo = PRECIOS_PROMO[nombre];
           const prefix = PRECIO_PREFIX[nombre] ? PRECIO_PREFIX[nombre] : '';
-          if (el) el.textContent = prefix + formatARS(precio);
+          if (el) {
+            if (precioPromo !== null && precioPromo !== undefined) {
+              el.innerHTML = prefix + formatARS(precioPromo) + '<span class="font-body text-body-md text-success ml-1 text-xs"> (promo)</span>';
+            } else {
+              el.textContent = prefix + formatARS(precioNormal);
+            }
+          }
         });
       }
 

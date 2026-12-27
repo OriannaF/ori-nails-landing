@@ -388,12 +388,21 @@
             class="rounded-xl border border-outline-variant bg-surface px-3.5 py-2.5 text-base focus:border-primary focus:ring-primary">
         </label>
         <label class="flex flex-col gap-1">
-          <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">Precio</span>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">Precio normal</span>
           <div class="flex items-center gap-2">
             <span class="font-mono text-sm text-on-surface-variant">$</span>
             <input id="precio-valor" type="number" min="0" required
               class="flex-1 rounded-xl border border-outline-variant bg-surface px-3.5 py-2.5 text-base font-mono focus:border-primary focus:ring-primary">
           </div>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">Precio promocional (opcional)</span>
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-sm text-on-surface-variant">$</span>
+            <input id="precio-promo" type="number" min="0" placeholder="Sin promo"
+              class="flex-1 rounded-xl border border-outline-variant bg-surface px-3.5 py-2.5 text-base font-mono focus:border-primary focus:ring-primary">
+          </div>
+          <p class="text-[10px] text-muted-foreground">Si lo completás, este precio se muestra en la landing en lugar del normal.</p>
         </label>
         <label class="flex items-center gap-2">
           <input id="precio-activo" type="checkbox" checked
@@ -876,7 +885,8 @@
           const chip = el('div', `flex items-center justify-between gap-2 p-2 rounded-xl border border-outline-variant bg-surface ${p.activo ? '' : 'opacity-50'}`, '');
           const left = el('div', 'flex flex-col min-w-0');
           left.appendChild(el('div', 'font-mono text-sm font-bold text-on-surface truncate', p.nombre));
-          left.appendChild(el('div', `text-xs ${p.tipo === 'servicio' ? 'text-primary' : 'text-secondary'}`, `${p.tipo} · ${p.grupo || '-'} · $${Number(p.precio).toLocaleString('es-AR')}`));
+          const precioMostrar = p.precio_promocional ? `Promo: $${Number(p.precio_promocional).toLocaleString('es-AR')}` : `Normal: $${Number(p.precio).toLocaleString('es-AR')}`;
+          left.appendChild(el('div', `text-xs ${p.tipo === 'servicio' ? 'text-primary' : 'text-secondary'}`, `${p.tipo} · ${p.grupo || '-'} · ${precioMostrar}`));
           const right = el('div', 'flex items-center gap-1 shrink-0');
           const editar = el('button', 'w-8 h-8 rounded-full border border-outline-variant bg-surface flex items-center justify-center text-on-surface-variant hover:bg-surface-container', '');
           editar.appendChild(el('span', 'material-symbols-outlined text-xs', 'edit'));
@@ -956,6 +966,7 @@
           precioTipo.value = p.tipo;
           precioGrupo.value = p.grupo || '';
           precioValor.value = Number(p.precio);
+          document.getElementById('precio-promo').value = p.precio_promocional ? Number(p.precio_promocional) : '';
           precioActivo.checked = p.activo;
         } else {
           modalPrecioTitulo.textContent = 'Nuevo precio';
@@ -964,6 +975,7 @@
           precioTipo.value = 'servicio';
           precioGrupo.value = '';
           precioValor.value = '';
+          document.getElementById('precio-promo').value = '';
           precioActivo.checked = true;
         }
         precioGrupo.disabled = precioTipo.value !== 'addon';
@@ -1572,6 +1584,7 @@
           tipo: precioTipo.value,
           grupo: precioTipo.value === 'addon' ? (precioGrupo.value.trim() || null) : null,
           precio: Number(precioValor.value),
+          precio_promocional: document.getElementById('precio-promo').value ? Number(document.getElementById('precio-promo').value) : null,
           activo: precioActivo.checked,
         };
         const id = precioId.value;
