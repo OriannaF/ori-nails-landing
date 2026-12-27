@@ -222,6 +222,44 @@
         </div>
         <div id="upcoming-list" class="flex flex-col gap-2"></div>
       </section>
+
+      <!-- Precios y Promociones -->
+      <section class="flex flex-col gap-3 pt-2 border-t border-outline-variant">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-secondary">Precios y promociones</span>
+            <h2 class="font-display text-2xl text-on-surface">Configuración</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-nuevo-precio" type="button" class="min-h-[38px] rounded-full border border-outline-variant bg-surface px-3 text-xs font-bold text-primary hover:bg-surface-container">
+              <span class="material-symbols-outlined text-base">add</span>
+              Precio
+            </button>
+            <button id="btn-nueva-promo" type="button" class="min-h-[38px] rounded-full bg-primary text-on-primary px-3 text-xs font-bold hover:bg-on-primary-container">
+              <span class="material-symbols-outlined text-base">add</span>
+              Promo
+            </button>
+          </div>
+        </div>
+
+        <!-- Precios -->
+        <div class="rounded-2xl border border-outline-variant bg-surface-container-low p-4">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-secondary mb-3">Precios de servicios</h3>
+          <div id="lista-precios" class="flex flex-col gap-2">
+            <!-- renderizado por JS -->
+          </div>
+        </div>
+
+        <!-- Promociones -->
+        <div class="rounded-2xl border border-outline-variant bg-surface-container-low p-4 mt-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-secondary">Promociones activas</h3>
+          </div>
+          <div id="lista-promociones" class="flex flex-col gap-2">
+            <!-- renderizado por JS -->
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Sticky Bottom Action Bar -->
@@ -314,6 +352,127 @@
           <button id="save-btn" type="submit"
             class="flex-[2] min-h-[46px] rounded-full bg-primary text-on-primary font-bold hover:bg-on-primary-container disabled:opacity-60">
             Guardar turno
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Editar Precio -->
+  <div id="modal-precio" hidden class="fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-black/40 p-0 sm:p-4">
+    <div class="w-full max-w-md max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-surface border border-outline-variant p-5 flex flex-col gap-4" style="padding-bottom: max(20px, env(safe-area-inset-bottom));">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-precio-titulo" class="font-display text-2xl text-primary">Editar precio</h3>
+        <button id="modal-precio-cerrar" type="button" aria-label="Cerrar"
+          class="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <form id="form-precio" class="flex flex-col gap-4">
+        <input id="precio-id" type="hidden">
+        <label class="flex flex-col gap-1">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">Servicio / Addon</span>
+          <input id="precio-nombre" type="text" required
+            class="rounded-xl border border-outline-variant bg-surface px-3.5 py-2.5 text-base focus:border-primary focus:ring-primary">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">Tipo</span>
+          <select id="precio-tipo" class="rounded-xl border border-outline-variant bg-surface px-3.5 py-2.5 text-base focus:border-primary focus:ring-primary">
+            <option value="servicio">Servicio</option>
+            <option value="addon">Addon</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">Grupo (solo addons)</span>
+          <input id="precio-grupo" type="text" placeholder="Ej: remocion, diseno"
+            class="rounded-xl border border-outline-variant bg-surface px-3.5 py-2.5 text-base focus:border-primary focus:ring-primary">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">Precio</span>
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-sm text-on-surface-variant">$</span>
+            <input id="precio-valor" type="number" min="0" required
+              class="flex-1 rounded-xl border border-outline-variant bg-surface px-3.5 py-2.5 text-base font-mono focus:border-primary focus:ring-primary">
+          </div>
+        </label>
+        <label class="flex items-center gap-2">
+          <input id="precio-activo" type="checkbox" checked
+            class="rounded border-outline-variant text-primary focus:ring-primary">
+          <span class="font-mono text-xs text-on-surface-variant">Activo</span>
+        </label>
+        <div class="flex gap-2 pt-1">
+          <button id="modal-precio-cancelar" type="button"
+            class="flex-1 min-h-[46px] rounded-full border border-outline-variant bg-surface font-bold text-on-surface hover:bg-surface-container">
+            Cancelar
+          </button>
+          <button id="modal-precio-guardar" type="submit"
+            class="flex-1 min-h-[46px] rounded-full bg-primary text-on-primary font-bold hover:bg-on-primary-container disabled:opacity-60">
+            Guardar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Crear / Editar Promoción -->
+  <div id="modal-promo" hidden class="fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-black/40 p-0 sm:p-4">
+    <div class="w-full max-w-md max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-surface border border-outline-variant p-5 flex flex-col gap-4" style="padding-bottom: max(20px, env(safe-area-inset-bottom));">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-promo-titulo" class="font-display text-2xl text-primary">Promoción</h3>
+        <button id="modal-promo-cerrar" type="button" aria-label="Cerrar"
+          class="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <form id="form-promo" class="flex flex-col gap-4">
+        <input id="promo-id" type="hidden">
+        <label class="flex flex-col gap-1">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">Código</span>
+          <input id="promo-codigo" type="text" required placeholder="Ej: VERANO20"
+            class="rounded-xl border border-outline-variant bg-surface px-3.5 py-2.5 text-base focus:border-primary focus:ring-primary">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">Descripción</span>
+          <input id="promo-descripcion" type="text" placeholder="Ej: 20% de descuento en diciembre"
+            class="rounded-xl border border-outline-variant bg-surface px-3.5 py-2.5 text-base focus:border-primary focus:ring-primary">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">Tipo de descuento</span>
+          <select id="promo-tipo" class="rounded-xl border border-outline-variant bg-surface px-3.5 py-2.5 text-base focus:border-primary focus:ring-primary">
+            <option value="porcentaje">Porcentaje (%)</option>
+            <option value="monto_fijo">Monto fijo ($)</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">Valor</span>
+          <input id="promo-valor" type="number" min="0" step="0.01" required
+            class="rounded-xl border border-outline-variant bg-surface px-3.5 py-2.5 text-base font-mono focus:border-primary focus:ring-primary">
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">Desde</span>
+            <input id="promo-desde" type="datetime-local" required
+              class="rounded-xl border border-outline-variant bg-surface px-3.5 py-2.5 text-base focus:border-primary focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">Hasta</span>
+            <input id="promo-hasta" type="datetime-local" required
+              class="rounded-xl border border-outline-variant bg-surface px-3.5 py-2.5 text-base focus:border-primary focus:ring-primary">
+          </label>
+        </div>
+        <label class="flex items-center gap-2">
+          <input id="promo-activo" type="checkbox" checked
+            class="rounded border-outline-variant text-primary focus:ring-primary">
+          <span class="font-mono text-xs text-on-surface-variant">Activa</span>
+        </label>
+        <div class="flex gap-2 pt-1">
+          <button id="modal-promo-cancelar" type="button"
+            class="flex-1 min-h-[46px] rounded-full border border-outline-variant bg-surface font-bold text-on-surface hover:bg-surface-container">
+            Cancelar
+          </button>
+          <button id="modal-promo-guardar" type="submit"
+            class="flex-1 min-h-[46px] rounded-full bg-primary text-on-primary font-bold hover:bg-on-primary-container disabled:opacity-60">
+            Guardar
           </button>
         </div>
       </form>
@@ -557,6 +716,40 @@
       const dayList = document.getElementById('day-list');
       const upcomingList = document.getElementById('upcoming-list');
 
+      // Precios y promociones elements
+      const listaPrecios = document.getElementById('lista-precios');
+      const listaPromociones = document.getElementById('lista-promociones');
+      const btnNuevoPrecio = document.getElementById('btn-nuevo-precio');
+      const btnNuevaPromo = document.getElementById('btn-nueva-promo');
+
+      // Precio modal elements
+      const modalPrecio = document.getElementById('modal-precio');
+      const modalPrecioTitulo = document.getElementById('modal-precio-titulo');
+      const formPrecio = document.getElementById('form-precio');
+      const precioId = document.getElementById('precio-id');
+      const precioNombre = document.getElementById('precio-nombre');
+      const precioTipo = document.getElementById('precio-tipo');
+      const precioGrupo = document.getElementById('precio-grupo');
+      const precioValor = document.getElementById('precio-valor');
+      const precioActivo = document.getElementById('precio-activo');
+      const modalPrecioCerrar = document.getElementById('modal-precio-cerrar');
+      const modalPrecioCancelar = document.getElementById('modal-precio-cancelar');
+
+      // Promo modal elements
+      const modalPromo = document.getElementById('modal-promo');
+      const modalPromoTitulo = document.getElementById('modal-promo-titulo');
+      const formPromo = document.getElementById('form-promo');
+      const promoId = document.getElementById('promo-id');
+      const promoCodigo = document.getElementById('promo-codigo');
+      const promoDescripcion = document.getElementById('promo-descripcion');
+      const promoTipo = document.getElementById('promo-tipo');
+      const promoValor = document.getElementById('promo-valor');
+      const promoDesde = document.getElementById('promo-desde');
+      const promoHasta = document.getElementById('promo-hasta');
+      const promoActivo = document.getElementById('promo-activo');
+      const modalPromoCerrar = document.getElementById('modal-promo-cerrar');
+      const modalPromoCancelar = document.getElementById('modal-promo-cancelar');
+
       // Single Turno modal elements
       const modal = document.getElementById('modal');
       const modalTitle = document.getElementById('modal-title');
@@ -655,6 +848,148 @@
           });
           bulkIntervals.appendChild(b);
         });
+      }
+
+      // ---------- Precios y Promociones ----------
+
+      async function cargarPreciosYPromociones() {
+        if (!sb) return;
+        await Promise.all([cargarPrecios(), cargarPromociones()]);
+      }
+
+      async function cargarPrecios() {
+        const { data, error } = await sb.from('precios_servicios').select('*').order('orden');
+        if (error) {
+          showToast('Error al cargar precios: ' + error.message, true);
+          return;
+        }
+        renderListaPrecios(data || []);
+      }
+
+      function renderListaPrecios(precios) {
+        listaPrecios.innerHTML = '';
+        (precios || []).forEach(p => {
+          const chip = el('div', `flex items-center justify-between gap-2 p-2 rounded-xl border border-outline-variant bg-surface ${p.activo ? '' : 'opacity-50'}`, '');
+          const left = el('div', 'flex flex-col min-w-0');
+          left.appendChild(el('div', 'font-mono text-sm font-bold text-on-surface truncate', p.nombre));
+          left.appendChild(el('div', `text-xs ${p.tipo === 'servicio' ? 'text-primary' : 'text-secondary'}`, `${p.tipo} · ${p.grupo || '-'} · $${Number(p.precio).toLocaleString('es-AR')}`));
+          const right = el('div', 'flex items-center gap-1 shrink-0');
+          const editar = el('button', 'w-8 h-8 rounded-full border border-outline-variant bg-surface flex items-center justify-center text-on-surface-variant hover:bg-surface-container', '');
+          editar.appendChild(el('span', 'material-symbols-outlined text-xs', 'edit'));
+          editar.onclick = () => abrirModalPrecio(p);
+          const borrar = el('button', 'w-8 h-8 rounded-full border border-error bg-surface flex items-center justify-center text-error hover:bg-red-50', '');
+          borrar.appendChild(el('span', 'material-symbols-outlined text-xs', 'delete'));
+          borrar.onclick = async () => {
+            if (!confirm('¿Borrar este precio?')) return;
+            const { error } = await sb.from('precios_servicios').delete().eq('id', p.id);
+            if (error) { showToast('No se pudo borrar: ' + error.message, true); return; }
+            showToast('Precio borrado');
+            cargarPrecios();
+          };
+          const toggle = el('button', `w-8 h-8 rounded-full flex items-center justify-center ${p.activo ? 'bg-success text-white' : 'bg-surface-container-low text-error'}`, '');
+          toggle.appendChild(el('span', 'material-symbols-outlined text-xs', p.activo ? 'check_circle' : 'radio_button_unchecked'));
+          toggle.onclick = async () => {
+            const { error } = await sb.from('precios_servicios').update({ activo: !p.activo }).eq('id', p.id);
+            if (error) { showToast('Error: ' + error.message, true); return; }
+            cargarPrecios();
+          };
+          right.append(editar, toggle, borrar);
+          chip.append(left, right);
+          listaPrecios.appendChild(chip);
+        });
+      }
+
+      async function cargarPromociones() {
+        const { data, error } = await sb.from('promociones').select('*').order('creado_en', { ascending: false });
+        if (error) {
+          showToast('Error al cargar promociones: ' + error.message, true);
+          return;
+        }
+        renderListaPromociones(data || []);
+      }
+
+      function renderListaPromociones(promos) {
+        listaPromociones.innerHTML = '';
+        const ahora = new Date();
+        (promos || []).forEach(p => {
+          const activa = p.activo && new Date(p.fecha_inicio) <= ahora && new Date(p.fecha_fin) >= ahora;
+          const chip = el('div', `flex items-center justify-between gap-2 p-2 rounded-xl border border-outline-variant bg-surface ${activa ? '' : 'opacity-50'}`, '');
+          const left = el('div', 'flex flex-col min-w-0');
+          left.appendChild(el('div', 'font-mono text-sm font-bold text-on-surface truncate', p.codigo));
+          const valorTxt = p.tipo_descuento === 'porcentaje' ? `${p.valor}%` : `$${Number(p.valor).toLocaleString('es-AR')}`;
+          left.appendChild(el('div', `text-xs ${activa ? 'text-success' : 'text-error'}`, `${valorTxt} · ${p.descripcion || '-'} · ${new Date(p.fecha_fin).toLocaleDateString('es-AR')}`));
+          const right = el('div', 'flex items-center gap-1 shrink-0');
+          const editar = el('button', 'w-8 h-8 rounded-full border border-outline-variant bg-surface flex items-center justify-center text-on-surface-variant hover:bg-surface-container', '');
+          editar.appendChild(el('span', 'material-symbols-outlined text-xs', 'edit'));
+          editar.onclick = () => abrirModalPromo(p);
+          const borrar = el('button', 'w-8 h-8 rounded-full border border-error bg-surface flex items-center justify-center text-error hover:bg-red-50', '');
+          borrar.appendChild(el('span', 'material-symbols-outlined text-xs', 'delete'));
+          borrar.onclick = async () => {
+            if (!confirm('¿Borrar esta promoción?')) return;
+            const { error } = await sb.from('promociones').delete().eq('id', p.id);
+            if (error) { showToast('No se pudo borrar: ' + error.message, true); return; }
+            showToast('Promoción borrada');
+            cargarPromociones();
+          };
+          const toggle = el('button', `w-8 h-8 rounded-full flex items-center justify-center ${p.activo ? 'bg-success text-white' : 'bg-surface-container-low text-error'}`, '');
+          toggle.appendChild(el('span', 'material-symbols-outlined text-xs', p.activo ? 'check_circle' : 'radio_button_unchecked'));
+          toggle.onclick = async () => {
+            const { error } = await sb.from('promociones').update({ activo: !p.activo }).eq('id', p.id);
+            if (error) { showToast('Error: ' + error.message, true); return; }
+            cargarPromociones();
+          };
+          right.append(editar, toggle, borrar);
+          chip.append(left, right);
+          listaPromociones.appendChild(chip);
+        });
+      }
+
+      function abrirModalPrecio(p = null) {
+        if (p) {
+          modalPrecioTitulo.textContent = 'Editar precio';
+          precioId.value = p.id;
+          precioNombre.value = p.nombre;
+          precioTipo.value = p.tipo;
+          precioGrupo.value = p.grupo || '';
+          precioValor.value = Number(p.precio);
+          precioActivo.checked = p.activo;
+        } else {
+          modalPrecioTitulo.textContent = 'Nuevo precio';
+          precioId.value = '';
+          precioNombre.value = '';
+          precioTipo.value = 'servicio';
+          precioGrupo.value = '';
+          precioValor.value = '';
+          precioActivo.checked = true;
+        }
+        precioGrupo.disabled = precioTipo.value !== 'addon';
+        modalPrecio.hidden = false;
+      }
+
+      function abrirModalPromo(p = null) {
+        if (p) {
+          modalPromoTitulo.textContent = 'Editar promoción';
+          promoId.value = p.id;
+          promoCodigo.value = p.codigo;
+          promoDescripcion.value = p.descripcion || '';
+          promoTipo.value = p.tipo_descuento;
+          promoValor.value = Number(p.valor);
+          // datetime-local necesita formato YYYY-MM-DDTHH:MM
+          promoDesde.value = p.fecha_inicio ? new Date(p.fecha_inicio).toISOString().slice(0, 16) : '';
+          promoHasta.value = p.fecha_fin ? new Date(p.fecha_fin).toISOString().slice(0, 16) : '';
+          promoActivo.checked = p.activo;
+        } else {
+          modalPromoTitulo.textContent = 'Nueva promoción';
+          promoId.value = '';
+          promoCodigo.value = '';
+          promoDescripcion.value = '';
+          promoTipo.value = 'porcentaje';
+          promoValor.value = '';
+          promoDesde.value = '';
+          promoHasta.value = '';
+          promoActivo.checked = true;
+        }
+        modalPromo.hidden = false;
       }
 
       function computeBulkDates() {
@@ -846,6 +1181,11 @@
           const isSelected = iso === selectedISO;
           const isToday = iso === todayISO;
 
+          // Contar turnos ocupados para este día
+          const turnosDia = monthTurnos.filter(t => t.fecha === iso && !isBlockedTurno(t));
+          const bloqueadosDia = monthTurnos.filter(t => t.fecha === iso && isBlockedTurno(t));
+          const libreSlots = monthDisp.filter(d => d.fecha === iso && !isSlotCoveredByTurno(d.fecha, d.hora_inicio, d.duracion_slot_min)).length;
+
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = `h-11 rounded-xl font-mono text-sm flex flex-col items-center justify-center relative transition-colors ${
@@ -857,11 +1197,19 @@
           }`;
           btn.appendChild(el('span', 'leading-none', String(d)));
 
-          if (hasFree || hasBusy) {
-            const dots = el('span', 'flex items-center gap-0.5 mt-1');
-            if (hasFree) dots.appendChild(el('span', `w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-green-300' : 'bg-success'}`));
-            if (hasBusy) dots.appendChild(el('span', `w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-accent' : 'bg-secondary'}`));
-            btn.appendChild(dots);
+          // Indicador visual debajo del número: verde = hay lugares libres, rojo/ámbar = tiene turnos ocupados
+          if (turnosDia.length > 0 || bloqueadosDia.length > 0 || libreSlots > 0) {
+            const indicadores = el('span', 'flex items-center gap-1 mt-1');
+            if (libreSlots > 0) {
+              indicadores.appendChild(el('span', `w-2 h-2 rounded-full ${isSelected ? 'bg-green-300' : 'bg-success'}`, ''));
+            }
+            if (turnosDia.length > 0) {
+              indicadores.appendChild(el('span', `w-2 h-2 rounded-full ${isSelected ? 'bg-accent' : 'bg-secondary'}`, ''));
+            }
+            if (bloqueadosDia.length > 0 && turnosDia.length === 0) {
+              indicadores.appendChild(el('span', `w-2 h-2 rounded-full ${isSelected ? 'bg-green-300' : 'bg-error/60'}`, ''));
+            }
+            btn.appendChild(indicadores);
           }
 
           btn.addEventListener('click', () => {
@@ -1201,6 +1549,62 @@
         await loadData();
       });
 
+      // ---------- Precios y Promociones event listeners ----------
+      btnNuevoPrecio.addEventListener('click', () => abrirModalPrecio(null));
+      btnNuevaPromo.addEventListener('click', () => abrirModalPromo(null));
+
+      modalPrecioCerrar.addEventListener('click', () => { modalPrecio.hidden = true; });
+      modalPrecioCancelar.addEventListener('click', () => { modalPrecio.hidden = true; });
+      modalPrecio.addEventListener('click', e => { if (e.target === modalPrecio) modalPrecio.hidden = true; });
+
+      precioTipo.addEventListener('change', () => {
+        precioGrupo.disabled = precioTipo.value !== 'addon';
+      });
+
+      formPrecio.addEventListener('submit', async e => {
+        e.preventDefault();
+        const payload = {
+          nombre: precioNombre.value.trim(),
+          tipo: precioTipo.value,
+          grupo: precioTipo.value === 'addon' ? (precioGrupo.value.trim() || null) : null,
+          precio: Number(precioValor.value),
+          activo: precioActivo.checked,
+        };
+        const id = precioId.value;
+        let error;
+        if (id) ({ error } = await sb.from('precios_servicios').update(payload).eq('id', id));
+        else ({ error } = await sb.from('precios_servicios').insert(payload));
+        if (error) { showToast('No se pudo guardar: ' + error.message, true); return; }
+        modalPrecio.hidden = true;
+        showToast(id ? 'Precio actualizado' : 'Precio creado');
+        cargarPrecios();
+      });
+
+      modalPromoCerrar.addEventListener('click', () => { modalPromo.hidden = true; });
+      modalPromoCancelar.addEventListener('click', () => { modalPromo.hidden = true; });
+      modalPromo.addEventListener('click', e => { if (e.target === modalPromo) modalPromo.hidden = true; });
+
+      formPromo.addEventListener('submit', async e => {
+        e.preventDefault();
+        const payload = {
+          codigo: promoCodigo.value.trim(),
+          descripcion: promoDescripcion.value.trim(),
+          tipo_descuento: promoTipo.value,
+          valor: Number(promoValor.value),
+          fecha_inicio: promoDesde.value,
+          fecha_fin: promoHasta.value,
+          activo: promoActivo.checked,
+        };
+        const id = promoId.value;
+        let error;
+        if (id) ({ error } = await sb.from('promociones').update(payload).eq('id', id));
+        else ({ error } = await sb.from('promociones').insert(payload));
+        if (error) { showToast('No se pudo guardar: ' + error.message, true); return; }
+        modalPromo.hidden = true;
+        showToast(id ? 'Promoción actualizada' : 'Promoción creada');
+        cargarPromociones();
+      });
+
       document.getElementById('cal-prev').addEventListener('click', () => {
         viewMonth -= 1;
         if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
@@ -1293,6 +1697,7 @@
         loginView.hidden = true;
         appView.hidden = false;
         await loadData();
+        await cargarPreciosYPromociones();
       }
 
       renderChips();
