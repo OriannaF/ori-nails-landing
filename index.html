@@ -333,7 +333,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Horario preferido -->
             <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
               <span class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">
-                Horario preferido (Lun a Sáb)
+                Horario preferido (Todos los días de 9:00 a 20:00 hs)
               </span>
               <div id="time-slots" class="grid grid-cols-3 gap-gutter-xs">
                 <button type="button" data-time-btn="" data-time="09:00" aria-pressed="false" class="time-option rounded-full border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-price text-body-md text-on-surface tabular-nums transition-colors duration-state-change hover:bg-surface-container">09:00 hs</button>
@@ -386,7 +386,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-secondary text-body-lg shrink-0 mt-0.5" aria-hidden="true">schedule</span>
               <div class="flex flex-col gap-gutter-xs">
                 <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Horarios de atención</span>
-                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Todos los dias de 9:00 a 20:00 hs (con turno previo)</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Todos los días de 9:00 a 20:00 hs (con turno previo)</span>
               </div>
             </li>
             <li class="flex items-start gap-gutter-md">
@@ -475,11 +475,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-      // Default to today if Mon-Sat, otherwise next Monday
+      // Default to today (open every day)
       let defaultDate = new Date(today);
-      if (defaultDate.getDay() === 0) {
-        defaultDate.setDate(defaultDate.getDate() + 1);
-      }
 
       let selectedDate = defaultDate;
       let viewYear = selectedDate.getFullYear();
@@ -531,8 +528,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         for (let day = 1; day <= daysInMonth; day++) {
           const dateObj = new Date(viewYear, viewMonth, day);
           const isPast = dateObj < today;
-          const isSunday = dateObj.getDay() === 0;
-          const isDisabled = isPast || isSunday;
+          const isDisabled = isPast;
           const isSelected = isSameDay(dateObj, selectedDate);
 
           const btn = document.createElement('button');
