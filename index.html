@@ -431,8 +431,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const DESCRIPCIONES_SERVICIOS = {};
       const DESCRIPCIONES_ADDONS = {};
 
-      const serviceBtns = Array.from(document.querySelectorAll('[data-service-btn]'));
-      const addonBtns = Array.from(document.querySelectorAll('[data-addon-btn]'));
+      let serviceBtns = [];
+      let addonBtns = [];
       const timeSlotsContainer = document.getElementById('time-slots');
       const summaryLabel = document.getElementById('summary-label');
       const summaryTotal = document.getElementById('summary-total');
@@ -794,6 +794,56 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             check.classList.remove('border', 'border-outline', 'text-transparent');
           }
         }
+
+        // Reasignar referencias globales y asignar listeners a los botones creados
+        serviceBtns = Array.from(document.querySelectorAll('[data-service-btn]'));
+        addonBtns = Array.from(document.querySelectorAll('[data-addon-btn]'));
+
+        serviceBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const wasActive = btn.getAttribute('aria-pressed') === 'true';
+            serviceBtns.forEach(function (other) {
+              other.setAttribute('aria-pressed', 'false');
+            });
+            if (!wasActive) {
+              btn.setAttribute('aria-pressed', 'true');
+            }
+            ensureValidSelectedTime();
+            updateServiceStyles();
+            renderCalendar();
+            updateTimeStyles();
+            updateSummary();
+
+            // Bajá al Paso 2 (remociones / diseños) tras elegir un servicio
+            const pasos = document.querySelectorAll('.font-label.text-label-sm.uppercase.text-secondary');
+            const paso2 = Array.from(pasos).find(function (p) {
+              return p.textContent && p.textContent.indexOf('Paso 2') >= 0;
+            });
+            if (paso2) {
+              paso2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+
+        addonBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const wasActive = btn.getAttribute('aria-pressed') === 'true';
+            const group = btn.dataset.group;
+            if (group === 'remocion') {
+              addonBtns.forEach(function (other) {
+                if (other.dataset.group === 'remocion' && other !== btn) {
+                  other.setAttribute('aria-pressed', 'false');
+                }
+              });
+            }
+            btn.setAttribute('aria-pressed', wasActive ? 'false' : 'true');
+            ensureValidSelectedTime();
+            updateAddonStyles();
+            renderCalendar();
+            updateTimeStyles();
+            updateSummary();
+          });
+        });
       }
 
       async function cargarPromociones() {
@@ -1154,51 +1204,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         fetchMonthAvailability(viewYear, viewMonth);
       });
 
-      serviceBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const wasActive = btn.getAttribute('aria-pressed') === 'true';
-          serviceBtns.forEach(function (other) {
-            other.setAttribute('aria-pressed', 'false');
-          });
-          if (!wasActive) {
-            btn.setAttribute('aria-pressed', 'true');
-          }
-          ensureValidSelectedTime();
-          updateServiceStyles();
-          renderCalendar();
-          updateTimeStyles();
-          updateSummary();
-
-          // Bajá al Paso 2 (remociones / diseños) tras elegir un servicio
-          const pasos = document.querySelectorAll('.font-label.text-label-sm.uppercase.text-secondary');
-          const paso2 = Array.from(pasos).find(function (p) {
-            return p.textContent && p.textContent.indexOf('Paso 2') >= 0;
-          });
-          if (paso2) {
-            paso2.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-      });
-
-      addonBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const wasActive = btn.getAttribute('aria-pressed') === 'true';
-          const group = btn.dataset.group;
-          if (group === 'remocion') {
-            addonBtns.forEach(function (other) {
-              if (other.dataset.group === 'remocion' && other !== btn) {
-                other.setAttribute('aria-pressed', 'false');
-              }
-            });
-          }
-          btn.setAttribute('aria-pressed', wasActive ? 'false' : 'true');
-          ensureValidSelectedTime();
-          updateAddonStyles();
-          renderCalendar();
-          updateTimeStyles();
-          updateSummary();
-        });
-      });
+      // Los listeners de servicios y addons se asignan dentro de renderServiciosYAddons
+      // porque los botones se crean dinámicamente desde Supabase.
 
       // Promoción: aplicar
       promoAplicar.addEventListener('click', function () {
