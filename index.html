@@ -867,38 +867,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           numSpan.className = 'leading-none';
           btn.appendChild(numSpan);
 
-          if (!isDisabled) {
+          // Solo se pueden elegir los días con turnos disponibles publicados
+          const esElegible = published && freeCount > 0;
+
+          if (esElegible) {
             if (isSelected) {
               // Día seleccionado: fondo espresso + texto claro
               btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums text-on-primary bg-primary border border-primary flex flex-col items-center justify-center';
               numSpan.className = 'leading-none font-bold text-on-primary';
-            } else if (published && freeCount > 0) {
+            } else {
               // Día con lugares libres: fondo verde suave + punto verde
-              btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums text-on-surface bg-success/10 border border-success/30 flex flex-col items-center justify-center';
+              btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums text-on-surface bg-success/10 border border-success/30 flex flex-col items-center justify-center hover:bg-success/20';
               const dot = document.createElement('span');
               dot.setAttribute('aria-hidden', 'true');
               dot.className = 'w-2 h-2 rounded-full mt-0.5 bg-success';
               btn.appendChild(dot);
               // Texto del día en verde oscuro
               numSpan.className = 'leading-none font-bold text-success';
-            } else if (allBusy) {
-              // Día completo: tachado y gris
-              btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant/50 line-through bg-surface-container-low border border-outline-variant/30 flex flex-col items-center justify-center cursor-not-allowed';
-              btn.disabled = true;
-              btn.setAttribute('aria-disabled', 'true');
-              numSpan.className = 'leading-none text-on-surface-variant/50';
-            } else if (!published && hasAnyBusy) {
-              // Día con turnos ocupados pero sin disponibilidad publicada
-              btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums text-on-surface bg-surface-container border border-outline-variant flex flex-col items-center justify-center';
-              const dot = document.createElement('span');
-              dot.setAttribute('aria-hidden', 'true');
-              dot.className = 'w-2 h-2 rounded-full mt-0.5 bg-accent';
-              btn.appendChild(dot);
-              numSpan.className = 'leading-none text-accent';
-            } else {
-              // Día normal sin disponibilidad publicada
-              btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface border border-outline-variant flex flex-col items-center justify-center';
-              numSpan.className = 'leading-none';
             }
 
             btn.addEventListener('click', function () {
@@ -909,9 +894,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               updateSummary();
             });
           } else {
+            // Día no elegible: deshabilitado
             btn.disabled = true;
             btn.setAttribute('aria-disabled', 'true');
-            btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed flex flex-col items-center justify-center';
+            numSpan.className = 'leading-none';
+
+            if (allBusy) {
+              // Día completo: tachado y gris
+              btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant/50 line-through bg-surface-container-low border border-outline-variant/30 flex flex-col items-center justify-center cursor-not-allowed';
+              numSpan.className = 'leading-none text-on-surface-variant/50';
+            } else if (!published && hasAnyBusy) {
+              // Día con turnos ocupados pero sin disponibilidad publicada: gris con punto ámbar
+              btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant/50 bg-surface-container-low border border-outline-variant flex flex-col items-center justify-center cursor-not-allowed opacity-60';
+              const dot = document.createElement('span');
+              dot.setAttribute('aria-hidden', 'true');
+              dot.className = 'w-2 h-2 rounded-full mt-0.5 bg-accent';
+              btn.appendChild(dot);
+              numSpan.className = 'leading-none text-on-surface-variant/50';
+            } else {
+              // Día normal sin disponibilidad publicada: gris opaco
+              btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant/50 bg-surface-container-low border border-outline-variant flex flex-col items-center justify-center cursor-not-allowed opacity-50';
+            }
           }
 
           calDaysGrid.appendChild(btn);
