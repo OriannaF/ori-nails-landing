@@ -1,8 +1,11 @@
 <!DOCTYPE html><html lang="es"><head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ori Nails — Precios, Reservas y Ubicación</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ori Nails — Turnos</title>
   <link rel="icon" type="image/jpeg" href="images/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -11,31 +14,39 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'primary': '#2A1E17',
-        'on-primary': '#FAF7F2',
-        'primary-container': '#F5DED3',
+        // Paleta del diseño "Ori Nails · Turnos" (zip)
+        'bg': '#f9f7f2',
+        'card': '#fff',
+        'ink': '#2a1c17',
+        'soft': '#7a685f',
+        'tan': '#c49a70',
+        'line': '#e9dfd3',
+        // Mantenidos para compatibilidad con la lógica JS actual
+        'primary': '#2a1c17',
+        'on-primary': '#f9f7f2',
+        'primary-container': '#f5ded3',
         'on-primary-container': '#251912',
-        'secondary': '#74593C',
+        'secondary': '#74593c',
         'on-secondary': '#FFFFFF',
-        'secondary-container': '#FFEEDF',
-        'on-secondary-container': '#2A1802',
-        'accent': '#C5A482',
-        'surface': '#F8F7F3',
-        'on-surface': '#2A1E17',
-        'surface-container-low': '#F3F0EB',
-        'surface-container': '#EEE0D9',
-        'surface-container-high': '#E5E2DD',
-        'on-surface-variant': '#53443B',
-        'outline': '#85746A',
-        'outline-variant': '#D8C2B7',
-        'aurora-blush': '#FFEDE5',
-        'aurora-champagne': '#FFEEDF',
-        'success': '#1E6B45',
+        'secondary-container': '#ffeedf',
+        'on-secondary-container': '#2a1802',
+        'accent': '#c49a70',
+        'surface': '#f9f7f2',
+        'on-surface': '#2a1c17',
+        'surface-container-low': '#f3f0eb',
+        'surface-container': '#eee0d9',
+        'surface-container-high': '#e5e2dd',
+        'on-surface-variant': '#7a685f',
+        'outline': '#85746a',
+        'outline-variant': '#d8c2b7',
+        'success': '#1e6b45',
         'on-success': '#FFFFFF',
-        'warning': '#8C5A00',
+        'warning': '#8c5a00',
         'on-warning': '#FFFFFF',
-        'error': '#BA1A1A',
+        'error': '#ba1a1a',
         'on-error': '#FFFFFF',
+        'aurora-blush': '#ffede5',
+        'aurora-champagne': '#ffeedf',
       },
       borderRadius: {
         'sm': '8px',
@@ -44,6 +55,7 @@ globalThis.tailwind.config = {
         'lg': '24px',
         'arch': '180px',
         'full': '9999px',
+        'pill': '9999px',
       },
       spacing: {
         'gutter-xs': '4px',
@@ -55,22 +67,22 @@ globalThis.tailwind.config = {
         'page-margin': '20px',
       },
       fontFamily: {
-        'display': ['"Newsreader"', 'sans-serif'],
-        'headline': ['"Newsreader"', 'sans-serif'],
-        'title': ['"PT Sans"', 'sans-serif'],
-        'body': ['"PT Sans"', 'sans-serif'],
-        'label': ['"JetBrains Mono"', 'sans-serif'],
-        'price': ['"JetBrains Mono"', 'sans-serif'],
+        'display': ['"Great Vibes"', 'cursive'],
+        'headline': ['"Great Vibes"', 'cursive'],
+        'title': ['"Jost"', 'sans-serif'],
+        'body': ['"Jost"', 'sans-serif'],
+        'label': ['"Jost"', 'sans-serif'],
+        'price': ['"Jost"', 'sans-serif'],
       },
       fontSize: {
-        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
-        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '400' }],
-        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
-        'headline-md': ['22px', { lineHeight: '28px', fontWeight: '500' }],
-        'title-md': ['17px', { lineHeight: '24px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '1.2', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '1.2', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '1.2', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '1.2', fontWeight: '400' }],
+        'title-md': ['17px', { lineHeight: '24px', fontWeight: '500' }],
         'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
         'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
-        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
         'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
         'price-md': ['16px', { lineHeight: '22px', fontWeight: '500' }],
       },
@@ -91,10 +103,6 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
       display: inline-block;
@@ -109,54 +117,110 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     [hidden] { display: none !important; }
     html { scroll-behavior: smooth; }
+    body {
+      background: var(--tw-bg-bg, #f9f7f2);
+      color: var(--tw-text-ink, #2a1c17);
+    }
+    /* Botones píldora estilo zip */
+    .btn-pill {
+      @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-card text-ink px-4 py-2 text-jost font-normal transition-colors duration-150;
+      min-height: 44px;
+      text-decoration: none;
+      cursor: pointer;
+      border-color: var(--line);
+    }
+    .btn-pill.pri {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .btn-pill:hover { opacity: 0.9; }
+    /* Galería horizontal scroll-snap */
+    .gal {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      border-radius: 20px;
+      padding-bottom: 8px;
+    }
+    .gal img {
+      flex: 0 0 82%;
+      min-width: 0;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 20px;
+      scroll-snap-align: center;
+    }
+    /* Calendario estilo zip */
+    .mes { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    #mesNom { display: inline-block; }
+    #mesNom::first-letter { text-transform: uppercase; }
+    .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+    .cal b { font-weight: 400; font-size: 0.75rem; color: var(--soft); }
+    .cal button { padding: 0; min-width: 0; min-height: 40px; border-color: transparent; background: none; font: inherit; color: inherit; cursor: pointer; }
+    .cal button.hay { background: #f1e4d5; border-color: var(--tan); border-radius: 12px; }
+    .cal button.lleno { text-decoration: line-through; color: var(--soft); border-radius: 12px; }
+    .cal button.sel { background: var(--ink); color: var(--bg); border-radius: 12px; }
+    .cal button:disabled { opacity: 0.3; cursor: default; }
+    .slot {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font: 400 1rem Jost, system-ui, sans-serif;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 150ms;
+    }
+    .slot.on { background: var(--ink); color: var(--bg); }
+    .slot:disabled { opacity: 0.4; text-decoration: line-through; cursor: default; }
+    .note-zip { color: var(--soft); font-size: 0.9rem; text-align: center; }
+    .box-zip { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px; }
+    .row-zip { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   </style>
 </head>
-<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+<body class="bg-bg text-ink font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
 
-  <div class="relative min-h-[884px] overflow-x-hidden bg-surface pb-32" data-stitch-vh="min-h-[884px]===min-h-screen">
-    <!-- Centered Script Overlay Header -->
+  <div class="relative min-h-[884px] overflow-x-hidden bg-bg pb-32" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Header centrado estilo zip -->
     <header class="relative z-10 max-w-lg mx-auto px-page-margin pt-gutter-lg pb-gutter-md">
-      <nav aria-label="Navegación rápida" class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
-        <a href="#precios" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
-          <span data-design-text-token="label-sm">Precios</span>
-        </a>
-
-        <a href="#top" class="flex items-center justify-center shrink-0" aria-label="Ori Nails inicio">
-          <img src="images/logo.jpg" alt="Ori Nails" class="h-16 w-auto object-contain mix-blend-multiply">
-        </a>
-
-        <a href="#ubicacion" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change text-right leading-tight">
-          <span data-design-text-token="label-sm">Ubicación<br>y contacto</span>
-        </a>
-      </nav>
+      <div class="text-center">
+        <img src="images/logo.jpg" alt="Ori Nails" class="h-24 w-auto object-contain mix-blend-multiply mb-3">
+        <div class="row-zip justify-center">
+          <a href="#precios" class="btn-pill pri">Elegir servicio y reservar</a>
+          <button id="hablar" class="btn-pill">Escribime por WhatsApp</button>
+        </div>
+      </div>
     </header>
 
     <main id="top" class="relative z-10 max-w-lg mx-auto px-page-margin flex flex-col gap-section">
 
-      <!-- Hero: Centered Signage, Quick Info, CTA & Arch-Framed Studio Photo -->
+      <!-- Hero -->
       <section aria-label="Presentación" class="flex flex-col items-center text-center gap-gutter-lg pt-gutter-xs">
         <div class="flex flex-col items-center gap-gutter-sm">
-          
-          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
             Tus uñas prolijas, sin vueltas
           </h1>
-          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-xs text-pretty">
+          <p class="font-body text-body-md text-on-surface-variant max-w-xs text-pretty">
             Consultá los precios vigentes, elegí tu servicio y reservá directo por WhatsApp.
           </p>
         </div>
 
-        <div class="w-full flex flex-col sm:flex-row items-center justify-center gap-gutter-sm">
-          <a href="#precios" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-md font-title text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container">
-            <span data-design-text-token="label-lg">Elegir servicio y reservar</span>
-          </a>
-        </div>
-
-        <!-- Rectangular Studio Photo Frame -->
-        <figure class="w-full max-w-xs mx-auto pt-gutter-xs">
-          <div class="overflow-hidden rounded-md border border-outline-variant bg-surface-container-low p-gutter-xs">
-            <img src="images/image_1.png" alt="Uñas francesitas con diseño de estrellas, moño rojo y perlas en Ori Nails" class="w-full aspect-[4/3] object-cover rounded-sm">
+        <!-- Galería Mis trabajos -->
+        <div class="w-full flex flex-col items-center gap-gutter-sm">
+          <h2 class="font-display text-headline-lg text-on-surface mt-gutter-lg mb-gutter-xs">Mis trabajos</h2>
+          <div class="gal" id="gal">
+            <img src="images/u4.jpg" alt="Uñas rosadas con estrellas blancas y brillos">
+            <img src="images/u3.jpg" alt="Francesitas con estrellas doradas">
+            <img src="images/u1.jpg" alt="Uñas almendradas negras">
+            <img src="images/u2.jpg" alt="Uñas rosa viejo">
           </div>
-        </figure>
+          <div class="row-zip justify-center">
+            <button id="prev" aria-label="Foto anterior">‹</button>
+            <button id="next" aria-label="Foto siguiente">›</button>
+          </div>
+        </div>
       </section>
 
       <!-- Endpoint-dotted divider -->
@@ -180,7 +244,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </p>
         </div>
 
-        <!-- Servicios principales (selección única o deseleccionable) -->
+        <!-- Servicios principales -->
         <ul id="services-list" data-component-id="list-interactive-2" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-gutter-sm">
           <li>
             <button type="button" data-service-btn="" data-name="Semipermanente" data-price="12000" aria-pressed="true" class="service-option w-full text-left rounded-md border border-primary bg-primary-container p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
@@ -304,32 +368,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <article data-component-id="card-calendar" data-component-type="card" data-component-variant="outlined" class="rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md flex flex-col gap-gutter-md">
-            <!-- Encabezado del mes -->
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <button type="button" id="cal-prev" aria-label="Mes anterior" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface text-on-surface transition-colors duration-state-change hover:bg-surface-container disabled:opacity-40 disabled:cursor-not-allowed" disabled="">
-                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chevron_left</span>
+            <!-- Encabezado del mes (estilo zip) -->
+            <div class="mes">
+              <button type="button" id="cal-prev" aria-label="Mes anterior" class="rounded-full border border-line bg-card text-ink px-3 py-1 font-jost transition-colors hover:bg-surface-container-low disabled:opacity-40 disabled:cursor-not-allowed" disabled="">
+                ‹
               </button>
-
-              <span id="cal-month-label" class="font-headline text-headline-md text-on-surface capitalize" data-design-text-token="headline-md">diciembre 2026</span>
-
-              <button type="button" id="cal-next" aria-label="Mes siguiente" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface text-on-surface transition-colors duration-state-change hover:bg-surface-container">
-                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chevron_right</span>
+              <span id="mesNom" class="font-headline text-headline-md text-on-surface">diciembre 2026</span>
+              <button type="button" id="cal-next" aria-label="Mes siguiente" class="rounded-full border border-line bg-card text-ink px-3 py-1 font-jost transition-colors hover:bg-surface-container-low">
+                ›
               </button>
             </div>
 
-            <!-- Días de la semana -->
-            <div class="grid grid-cols-7 gap-gutter-xs text-center">
-              <span class="font-label text-label-sm text-on-surface-variant py-gutter-xs" data-design-text-token="label-sm">Lu</span>
-              <span class="font-label text-label-sm text-on-surface-variant py-gutter-xs" data-design-text-token="label-sm">Ma</span>
-              <span class="font-label text-label-sm text-on-surface-variant py-gutter-xs" data-design-text-token="label-sm">Mi</span>
-              <span class="font-label text-label-sm text-on-surface-variant py-gutter-xs" data-design-text-token="label-sm">Ju</span>
-              <span class="font-label text-label-sm text-on-surface-variant py-gutter-xs" data-design-text-token="label-sm">Vi</span>
-              <span class="font-label text-label-sm text-on-surface-variant py-gutter-xs" data-design-text-token="label-sm">Sá</span>
-              <span class="font-label text-label-sm text-on-surface-variant py-gutter-xs" data-design-text-token="label-sm">Do</span>
-            </div>
-
-            <!-- Grilla de días (renderizada por JS) -->
-            <div id="cal-days-grid" class="grid grid-cols-7 gap-gutter-xs" role="grid" aria-label="Calendario de turnos"><span aria-hidden="true"></span><button type="button" aria-label="Martes 1 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">1</button><button type="button" aria-label="Miércoles 2 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">2</button><button type="button" aria-label="Jueves 3 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">3</button><button type="button" aria-label="Viernes 4 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">4</button><button type="button" aria-label="Sábado 5 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">5</button><button type="button" aria-label="Domingo 6 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">6</button><button type="button" aria-label="Lunes 7 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">7</button><button type="button" aria-label="Martes 8 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">8</button><button type="button" aria-label="Miércoles 9 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">9</button><button type="button" aria-label="Jueves 10 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">10</button><button type="button" aria-label="Viernes 11 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">11</button><button type="button" aria-label="Sábado 12 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">12</button><button type="button" aria-label="Domingo 13 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">13</button><button type="button" aria-label="Lunes 14 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">14</button><button type="button" aria-label="Martes 15 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">15</button><button type="button" aria-label="Miércoles 16 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">16</button><button type="button" aria-label="Jueves 17 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">17</button><button type="button" aria-label="Viernes 18 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">18</button><button type="button" aria-label="Sábado 19 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">19</button><button type="button" aria-label="Domingo 20 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">20</button><button type="button" aria-label="Lunes 21 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">21</button><button type="button" aria-label="Martes 22 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">22</button><button type="button" aria-label="Miércoles 23 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">23</button><button type="button" aria-label="Jueves 24 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">24</button><button type="button" aria-label="Viernes 25 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">25</button><button type="button" aria-label="Sábado 26 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">26</button><button type="button" aria-label="Domingo 27 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">27</button><button type="button" aria-label="Lunes 28 de diciembre" aria-pressed="true" class="h-10 rounded-md font-price text-body-md tabular-nums bg-primary text-on-primary border border-primary transition-colors duration-state-change">28</button><button type="button" aria-label="Martes 29 de diciembre" aria-pressed="false" class="h-10 rounded-md font-price text-body-md tabular-nums bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container">29</button><button type="button" aria-label="Miércoles 30 de diciembre" aria-pressed="false" class="h-10 rounded-md font-price text-body-md tabular-nums bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container">30</button><button type="button" aria-label="Jueves 31 de diciembre" aria-pressed="false" class="h-10 rounded-md font-price text-body-md tabular-nums bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container">31</button></div>
+            <div class="cal" id="cal-days-grid" role="grid" aria-label="Calendario de turnos"></div>
 
             <!-- Horario preferido -->
             <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
@@ -368,13 +418,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Sección Ubicación, Horarios y Contacto -->
       <section id="ubicacion" aria-labelledby="ubicacion-heading" class="flex flex-col gap-gutter-lg">
         <div class="flex flex-col gap-gutter-xs text-center items-center">
-          
           <h2 id="ubicacion-heading" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
             Ubicación y contacto
           </h2>
         </div>
 
-        <!-- Dome-topped Tombstone Info Card -->
+        <!-- Info card -->
         <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-t-arch rounded-b-lg border border-outline-variant bg-surface-container-low px-gutter-lg pt-section pb-gutter-lg flex flex-col items-center text-center gap-gutter-lg">
           <div class="flex flex-col items-center gap-gutter-xs">
             <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary-container text-on-primary-container">
@@ -382,7 +431,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </span>
             <h3 class="font-headline text-headline-md text-on-surface pt-gutter-xs" data-design-text-token="headline-md">
               Ori Nails</h3>
-            
           </div>
 
           <ul data-component-id="list-leading-icon" data-component-type="list" data-component-variant="with-leading-icon" class="w-full border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-md text-left">
@@ -410,8 +458,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </ul>
 
           <footer class="w-full pt-gutter-xs flex flex-col gap-gutter-sm">
-            <a href="https://wa.me/5493624000122?text=Hola%20Ori!%20Quería%20consultar%20por%20la%20ubicación%20y%20turnos%20disponibles." target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full border border-outline-variant bg-surface text-on-surface px-gutter-lg py-gutter-md font-title text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container">
-              <span class="material-symbols-outlined text-body-lg text-secondary" aria-hidden="true">chat</span>
+            <a href="https://wa.me/5493624000122?text=Hola%20Ori!%20Quería%20consultar%20por%20la%20ubicación%20y%20turnos%20disponibles." target="_blank" rel="noopener noreferrer" class="btn-pill pri w-full">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chat</span>
               <span data-design-text-token="label-lg">Consultar por WhatsApp</span>
             </a>
           </footer>
@@ -431,7 +479,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
 
     <!-- Sticky Bottom Booking Bar -->
-    <div class="fixed bottom-0 inset-x-0 z-30 border-t border-outline-variant bg-surface px-page-margin py-gutter-md">
+    <div class="fixed bottom-0 inset-x-0 z-30 border-t border-outline-variant bg-surface/95 backdrop-blur px-page-margin py-gutter-md">
       <div class="max-w-lg mx-auto flex items-center justify-between gap-gutter-md">
         <div class="flex flex-col min-w-0">
           <span id="summary-label" class="font-body text-body-md text-on-surface-variant truncate" data-design-text-token="body-md">Semipermanente</span>
@@ -441,7 +489,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
 
-        <a id="whatsapp-cta" href="https://wa.me/5493624000122?text=Hola%20Ori!%20Quiero%20reservar%20un%20turno%20para%3A%20Semipermanente%20(%2412.000)%20para%20el%20Lunes%2028%20de%20diciembre%20(14%3A00%20hs).%20%C2%BFTen%C3%A9s%20disponibilidad%3F" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-md font-title text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container">
+        <a id="whatsapp-cta" href="https://wa.me/5493624000122?text=Hola%20Ori!%20Quiero%20reservar%20un%20turno%20para%3A%20Semipermanente%20(%2412.000)%20para%20el%20Lunes%2028%20de%20diciembre%20(14%3A00%20hs).%20%C2%BFTen%C3%A9s%20disponibilidad%3F" target="_blank" rel="noopener noreferrer" class="btn-pill pri shrink-0">
           <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chat</span>
           <span data-design-text-token="label-lg">Reservar</span>
         </a>
@@ -697,11 +745,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return '$' + num.toLocaleString('es-AR');
       }
 
+      function mesNom() {
+        const el = document.getElementById('mesNom');
+        if (el) el.textContent = MONTHS_ES[viewMonth] + ' ' + viewYear;
+      }
+
       function renderCalendar() {
-        calMonthLabel.textContent = MONTHS_ES[viewMonth] + ' ' + viewYear;
+        // Tailwind label (compatibilidad con selector anterior)
+        if (calMonthLabel) {
+          calMonthLabel.textContent = MONTHS_ES[viewMonth] + ' ' + viewYear;
+        }
+        mesNom();
 
         const isCurrentMonth = viewYear === today.getFullYear() && viewMonth === today.getMonth();
-        calPrevBtn.disabled = isCurrentMonth;
+        if (calPrevBtn) calPrevBtn.disabled = isCurrentMonth;
 
         calDaysGrid.innerHTML = '';
 
@@ -735,6 +792,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.setAttribute('aria-label', formatLongDate(dateObj) + (allBusy ? ' (sin horarios libres)' : (noSlotsPublished ? ' (sin horarios publicados)' : '')));
+          btn.textContent = String(day);
 
           const numSpan = document.createElement('span');
           numSpan.textContent = String(day);
@@ -743,43 +801,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           if (!isDisabled) {
             if (published && freeCount > 0) {
-              const dot = document.createElement('span');
-              dot.setAttribute('aria-hidden', 'true');
-              dot.className = isSelected
-                ? 'w-1.5 h-1.5 rounded-full mt-0.5 bg-green-300'
-                : 'w-1.5 h-1.5 rounded-full mt-0.5 bg-success';
-              btn.appendChild(dot);
+              btn.className = 'hay';
             } else if (allBusy) {
-              const dot = document.createElement('span');
-              dot.setAttribute('aria-hidden', 'true');
-              dot.className = 'w-1.5 h-1.5 rounded-full mt-0.5 bg-error';
-              btn.appendChild(dot);
+              btn.className = 'lleno';
             } else if (!published && hasAnyBusy) {
-              const dot = document.createElement('span');
-              dot.setAttribute('aria-hidden', 'true');
-              dot.className = isSelected
-                ? 'w-1.5 h-1.5 rounded-full mt-0.5 bg-accent'
-                : 'w-1.5 h-1.5 rounded-full mt-0.5 bg-secondary';
-              btn.appendChild(dot);
+              btn.className = 'lleno';
+            } else {
+              btn.className = '';
             }
-          }
+            if (isSelected) btn.className = 'sel';
 
-          if (isDisabled) {
-            btn.disabled = true;
-            btn.setAttribute('aria-disabled', 'true');
-            btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed flex flex-col items-center justify-center';
-          } else if (isSelected) {
-            btn.setAttribute('aria-pressed', 'true');
-            btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums bg-primary text-on-primary border border-primary transition-colors duration-state-change flex flex-col items-center justify-center';
-          } else if (allBusy || noSlotsPublished) {
-            btn.setAttribute('aria-pressed', 'false');
-            btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums bg-surface-container-low text-on-surface-variant border border-outline-variant/60 transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container flex flex-col items-center justify-center';
-          } else {
-            btn.setAttribute('aria-pressed', 'false');
-            btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container flex flex-col items-center justify-center';
-          }
-
-          if (!isDisabled) {
             btn.addEventListener('click', function () {
               selectedDate = dateObj;
               ensureValidSelectedTime();
@@ -787,6 +818,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               updateTimeStyles();
               updateSummary();
             });
+          } else {
+            btn.disabled = true;
+            btn.setAttribute('aria-disabled', 'true');
+            btn.className = '';
           }
 
           calDaysGrid.appendChild(btn);
@@ -1016,6 +1051,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
+      // Galería scroll (estilo zip)
+      (function () {
+        const gal = document.getElementById('gal');
+        const prev = document.getElementById('prev');
+        const next = document.getElementById('next');
+        if (gal && prev && next) {
+          const paso = d => gal.scrollBy({ left: d * gal.clientWidth * 0.84, behavior: 'smooth' });
+          prev.onclick = () => paso(-1);
+          next.onclick = () => paso(1);
+        }
+      })();
+
+      // WhatsApp rápido (botón "Escribime" del header)
+      (function () {
+        const btn = document.getElementById('hablar');
+        if (btn) {
+          btn.addEventListener('click', function () {
+            const msg = '¡Hola Ori! Quería hacerte una consulta.';
+            location.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg);
+          });
+        }
+      })();
+
       renderCalendar();
       updateTimeStyles();
       updateServiceStyles();
@@ -1025,5 +1083,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     })();
   </script>
 
-
-<div data-snapdom-internal="" id="snapdom-sandbox" data-snapdom-sandbox="true" aria-hidden="true" style="position: absolute; left: -9999px; top: -9999px; width: 0px; height: 0px; overflow: hidden;"></div></body></html>
+<div data-snapdom-internal="" id="snapdom-sandbox" data-snapdom-sandbox="true" aria-hidden="true" style="position: absolute; left: -9999px; top: -9999px; width: 0px; height: 0px; overflow: hidden;"></div>
+</body></html>
