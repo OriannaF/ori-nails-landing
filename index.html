@@ -728,12 +728,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-      // Default to today (open every day)
-      let defaultDate = new Date(today);
-
-      let selectedDate = defaultDate;
-      let viewYear = selectedDate.getFullYear();
-      let viewMonth = selectedDate.getMonth();
+      let selectedDate = null;
+      let viewYear = today.getFullYear();
+      let viewMonth = today.getMonth();
       let selectedTime = '14:00';
 
       function isSameDay(a, b) {
@@ -1217,14 +1214,52 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         updateSummary();
       });
 
+      // Buscar el primer día con turnos disponibles (mes actual o siguiente)
+      async function seleccionarPrimerDiaDisponible() {
+        for (let offset = 0; offset <= 1; offset++) {
+          const y = viewMonth + offset >= 12 ? viewYear + 1 : viewYear;
+          const m = (viewMonth + offset) % 12;
+          await fetchMonthAvailability(y, m);
+
+          const daysInMonth = new Date(y, m + 1, 0).getDate();
+          const estDur = getEstimatedDuration();
+
+          for (let day = 1; day <= daysInMonth; day++) {
+            const dateObj = new Date(y, m, day);
+            const iso = toISODate(dateObj);
+            const isPast = dateObj < today;
+            if (isPast) continue;
+
+            const published = hasPublishedInMonth(iso);
+            const freeCount = getDayFreeSlotsCount(iso, estDur);
+
+            if (published && freeCount > 0) {
+              selectedDate = dateObj;
+              const daySlots = getSlotsForDate(iso);
+              selectedTime = daySlots[0] || 'A convenir';
+              viewYear = y;
+              viewMonth = m;
+              return true;
+            }
+          }
+        }
+        return false;
+      }
+
       renderCalendar();
       updateTimeStyles();
       updateServiceStyles();
       updateAddonStyles();
       updateSummary();
-      fetchMonthAvailability(viewYear, viewMonth);
-      cargarPrecios();
-      cargarPromociones();
+
+      Promise.all([cargarPrecios(), cargarPromociones()]).then(function () {
+        return seleccionarPrimerDiaDisponible();
+      }).then(function () {
+        renderCalendar();
+        updateTimeStyles();
+        updateSummary();
+        fetchMonthAvailability(viewYear, viewMonth);
+      });
     })();
   </script>
 
