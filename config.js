@@ -3,8 +3,8 @@
 // Supabase Dashboard → Project Settings → API
 // (La clave anon/publishable es segura en el frontend porque RLS protege la tabla `turnos`.)
 window.ORI_NAILS_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: 'https://skdjnklgslffhaugdqed.supabase.co',
+  supabaseAnonKey: 'sb_publishable_ad8w9GB4A1ITgITbPuAblw_NmtvujUP',
   // Duraciones estimadas por defecto (en minutos) para calcular horarios disponibles
   duraciones: {
     'Semipermanente': 90,
