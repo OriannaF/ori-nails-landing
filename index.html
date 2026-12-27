@@ -470,7 +470,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       const serviceBtns = Array.from(document.querySelectorAll('[data-service-btn]'));
       const addonBtns = Array.from(document.querySelectorAll('[data-addon-btn]'));
-      const timeBtns = Array.from(document.querySelectorAll('[data-time-btn]'));
+      const timeSlotsContainer = document.getElementById('time-slots');
       const summaryLabel = document.getElementById('summary-label');
       const summaryTotal = document.getElementById('summary-total');
       const summaryDate = document.getElementById('summary-date');
@@ -483,8 +483,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const calNextBtn = document.getElementById('cal-next');
       const calSelectedText = document.getElementById('cal-selected-text');
 
-      // Cache of busy blocks by month key ('YYYY-MM') -> { 'YYYY-MM-DD': [{ startMin, endMin }] }
-      const busyByMonth = {};
+      // Cache by month key ('YYYY-MM'):
+      // { hasPublished: boolean, disp: { 'YYYY-MM-DD': ['09:00', ...] }, busy: { 'YYYY-MM-DD': [{ startMin, endMin }] } }
+      const agendaByMonth = {};
       const loadingMonths = {};
 
       function pad2(n) {
@@ -527,10 +528,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return year + '-' + pad2(month + 1);
       }
 
+      function getMonthData(iso) {
+        return agendaByMonth[iso.slice(0, 7)] || null;
+      }
+
       function getBusyForDate(iso) {
-        const key = iso.slice(0, 7);
-        const m = busyByMonth[key];
-        return (m && m[iso]) ? m[iso] : [];
+        const m = getMonthData(iso);
+        return (m && m.busy && m.busy[iso]) ? m.busy[iso] : [];
+      }
+
+      function getSlotsForDate(iso) {
+        const m = getMonthData(iso);
+        if (m && m.hasPublished) {
+          return (m.disp && m.disp[iso]) ? m.disp[iso] : [];
+        }
+        return FIXED_TIMES;
+      }
+
+      function hasPublishedInMonth(iso) {
+        const m = getMonthData(iso);
+        return Boolean(m && m.hasPublished);
       }
 
       function isSlotBusy(iso, timeStr, durationMin) {
@@ -544,18 +561,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      function areAllFixedSlotsBusy(iso, durationMin) {
-        return FIXED_TIMES.every(function (t) {
-          return isSlotBusy(iso, t, durationMin);
-        });
+      function getDayFreeSlotsCount(iso, durationMin) {
+        const slots = getSlotsForDate(iso);
+        return slots.filter(function (t) {
+          return !isSlotBusy(iso, t, durationMin);
+        }).length;
       }
 
       function ensureValidSelectedTime() {
         if (!selectedDate) return;
         const iso = toISODate(selectedDate);
         const dur = getEstimatedDuration();
-        if (selectedTime !== 'A convenir' && isSlotBusy(iso, selectedTime, dur)) {
-          const firstFree = FIXED_TIMES.find(function (t) {
+        const slots = getSlotsForDate(iso);
+        if (selectedTime === 'A convenir') return;
+        if (slots.indexOf(selectedTime) === -1 || isSlotBusy(iso, selectedTime, dur)) {
+          const firstFree = slots.find(function (t) {
             return !isSlotBusy(iso, t, dur);
           });
           selectedTime = firstFree || 'A convenir';
@@ -565,7 +585,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       async function fetchMonthAvailability(year, month) {
         if (!sb) return;
         const key = getMonthKey(year, month);
-        if (busyByMonth[key] || loadingMonths[key]) return;
+        if (agendaByMonth[key] || loadingMonths[key]) return;
         loadingMonths[key] = true;
 
         const desde = key + '-01';
@@ -573,19 +593,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const hasta = key + '-' + pad2(lastDay);
 
         try {
-          const { data, error } = await sb.rpc('obtener_horarios_ocupados', {
+          const res = await sb.rpc('obtener_agenda_publica', {
             p_desde: desde,
             p_hasta: hasta
           });
-          if (!error && Array.isArray(data)) {
-            const map = {};
-            data.forEach(function (row) {
+
+          if (!res.error && res.data && typeof res.data === 'object') {
+            const dispMap = {};
+            const dispList = Array.isArray(res.data.disponibles) ? res.data.disponibles : [];
+            dispList.forEach(function (row) {
+              const hhmm = String(row.hora_inicio).slice(0, 5);
+              if (!dispMap[row.fecha]) dispMap[row.fecha] = [];
+              if (dispMap[row.fecha].indexOf(hhmm) === -1) dispMap[row.fecha].push(hhmm);
+            });
+            Object.keys(dispMap).forEach(function (f) { dispMap[f].sort(); });
+
+            const busyMap = {};
+            const busyList = Array.isArray(res.data.ocupados) ? res.data.ocupados : [];
+            busyList.forEach(function (row) {
               const s = timeToMin(row.hora_inicio);
               const e = s + Number(row.duracion_min || 60);
-              if (!map[row.fecha]) map[row.fecha] = [];
-              map[row.fecha].push({ startMin: s, endMin: e });
+              if (!busyMap[row.fecha]) busyMap[row.fecha] = [];
+              busyMap[row.fecha].push({ startMin: s, endMin: e });
             });
-            busyByMonth[key] = map;
+
+            agendaByMonth[key] = {
+              hasPublished: dispList.length > 0,
+              disp: dispMap,
+              busy: busyMap
+            };
+          } else {
+            // Fallback to previous RPC if schema v2 isn't executed yet
+            const fb = await sb.rpc('obtener_horarios_ocupados', {
+              p_desde: desde,
+              p_hasta: hasta
+            });
+            if (!fb.error && Array.isArray(fb.data)) {
+              const busyMap = {};
+              fb.data.forEach(function (row) {
+                const s = timeToMin(row.hora_inicio);
+                const e = s + Number(row.duracion_min || 60);
+                if (!busyMap[row.fecha]) busyMap[row.fecha] = [];
+                busyMap[row.fecha].push({ startMin: s, endMin: e });
+              });
+              agendaByMonth[key] = { hasPublished: false, disp: {}, busy: busyMap };
+            }
           }
         } catch (e) {
           // Graceful fallback: keep slots selectable if network fails
@@ -672,26 +724,44 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const isPast = dateObj < today;
           const isDisabled = isPast;
           const isSelected = isSameDay(dateObj, selectedDate);
+          const published = hasPublishedInMonth(iso);
+          const daySlots = getSlotsForDate(iso);
+          const freeCount = getDayFreeSlotsCount(iso, estDur);
           const busyBlocks = getBusyForDate(iso);
           const hasAnyBusy = busyBlocks.length > 0;
-          const allBusy = hasAnyBusy && areAllFixedSlotsBusy(iso, estDur);
+          const allBusy = published ? (daySlots.length > 0 && freeCount === 0) : (hasAnyBusy && freeCount === 0);
+          const noSlotsPublished = published && daySlots.length === 0;
 
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.setAttribute('aria-label', formatLongDate(dateObj) + (allBusy ? ' (sin horarios fijos libres)' : ''));
+          btn.setAttribute('aria-label', formatLongDate(dateObj) + (allBusy ? ' (sin horarios libres)' : (noSlotsPublished ? ' (sin horarios publicados)' : '')));
 
           const numSpan = document.createElement('span');
           numSpan.textContent = String(day);
           numSpan.className = 'leading-none';
           btn.appendChild(numSpan);
 
-          if (!isDisabled && hasAnyBusy) {
-            const dot = document.createElement('span');
-            dot.setAttribute('aria-hidden', 'true');
-            dot.className = allBusy
-              ? 'w-1.5 h-1.5 rounded-full mt-0.5 bg-error'
-              : (isSelected ? 'w-1.5 h-1.5 rounded-full mt-0.5 bg-accent' : 'w-1.5 h-1.5 rounded-full mt-0.5 bg-secondary');
-            btn.appendChild(dot);
+          if (!isDisabled) {
+            if (published && freeCount > 0) {
+              const dot = document.createElement('span');
+              dot.setAttribute('aria-hidden', 'true');
+              dot.className = isSelected
+                ? 'w-1.5 h-1.5 rounded-full mt-0.5 bg-green-300'
+                : 'w-1.5 h-1.5 rounded-full mt-0.5 bg-success';
+              btn.appendChild(dot);
+            } else if (allBusy) {
+              const dot = document.createElement('span');
+              dot.setAttribute('aria-hidden', 'true');
+              dot.className = 'w-1.5 h-1.5 rounded-full mt-0.5 bg-error';
+              btn.appendChild(dot);
+            } else if (!published && hasAnyBusy) {
+              const dot = document.createElement('span');
+              dot.setAttribute('aria-hidden', 'true');
+              dot.className = isSelected
+                ? 'w-1.5 h-1.5 rounded-full mt-0.5 bg-accent'
+                : 'w-1.5 h-1.5 rounded-full mt-0.5 bg-secondary';
+              btn.appendChild(dot);
+            }
           }
 
           if (isDisabled) {
@@ -701,7 +771,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           } else if (isSelected) {
             btn.setAttribute('aria-pressed', 'true');
             btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums bg-primary text-on-primary border border-primary transition-colors duration-state-change flex flex-col items-center justify-center';
-          } else if (allBusy) {
+          } else if (allBusy || noSlotsPublished) {
             btn.setAttribute('aria-pressed', 'false');
             btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums bg-surface-container-low text-on-surface-variant border border-outline-variant/60 transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container flex flex-col items-center justify-center';
           } else {
@@ -726,39 +796,70 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function updateTimeStyles() {
         const iso = selectedDate ? toISODate(selectedDate) : '';
         const estDur = getEstimatedDuration();
+        const published = iso ? hasPublishedInMonth(iso) : false;
+        const slots = iso ? getSlotsForDate(iso) : FIXED_TIMES;
+
         if (availabilityStatus) {
           availabilityStatus.textContent = sb ? ('Estimado: ' + formatDurationShort(estDur)) : '';
         }
 
-        timeBtns.forEach(function (btn) {
-          const t = btn.dataset.time;
-          const busy = iso ? isSlotBusy(iso, t, estDur) : false;
-          const active = !busy && t === selectedTime;
+        timeSlotsContainer.innerHTML = '';
 
-          btn.disabled = busy;
-          btn.setAttribute('aria-disabled', busy ? 'true' : 'false');
-          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (published && slots.length === 0) {
+          const note = document.createElement('p');
+          note.className = 'col-span-3 text-center text-body-md text-on-surface-variant py-gutter-xs';
+          note.textContent = 'No hay horarios publicados para este día.';
+          timeSlotsContainer.appendChild(note);
+        } else {
+          slots.forEach(function (t) {
+            const busy = iso ? isSlotBusy(iso, t, estDur) : false;
+            const active = !busy && t === selectedTime;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.timeBtn = '';
+            btn.dataset.time = t;
+            btn.disabled = busy;
+            btn.setAttribute('aria-disabled', busy ? 'true' : 'false');
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
 
-          if (t !== 'A convenir') {
-            btn.innerHTML = busy
-              ? '<span class="line-through">' + t + ' hs</span><span class="block text-[10px] font-body leading-tight">Ocupado</span>'
-              : t + ' hs';
-          }
+            if (busy) {
+              btn.innerHTML = '<span class="line-through">' + t + ' hs</span><span class="block text-[10px] font-body leading-tight">Ocupado</span>';
+              btn.className = 'time-option rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant px-gutter-sm py-1 font-price text-body-md tabular-nums opacity-50 cursor-not-allowed leading-tight';
+            } else if (active) {
+              btn.textContent = t + ' hs';
+              btn.className = 'time-option rounded-full border border-primary bg-primary text-on-primary px-gutter-sm py-gutter-xs font-price text-body-md tabular-nums transition-colors duration-state-change';
+            } else {
+              btn.textContent = t + ' hs';
+              btn.className = 'time-option rounded-full border border-outline-variant bg-surface text-on-surface px-gutter-sm py-gutter-xs font-price text-body-md tabular-nums transition-colors duration-state-change hover:bg-surface-container';
+            }
 
-          btn.classList.toggle('border-primary', active);
-          btn.classList.toggle('bg-primary', active);
-          btn.classList.toggle('text-on-primary', active);
-          btn.classList.toggle('border-outline-variant', !active);
-          btn.classList.toggle('bg-surface', !active && !busy);
-          btn.classList.toggle('text-on-surface', !active && !busy);
-          btn.classList.toggle('bg-surface-container-low', busy);
-          btn.classList.toggle('text-on-surface-variant', busy);
-          btn.classList.toggle('opacity-50', busy);
-          btn.classList.toggle('cursor-not-allowed', busy);
-          btn.classList.toggle('leading-tight', busy);
-          btn.classList.toggle('py-1', busy);
-          btn.classList.toggle('py-gutter-xs', !busy);
+            btn.addEventListener('click', function () {
+              if (btn.disabled) return;
+              selectedTime = t;
+              updateTimeStyles();
+              updateSummary();
+            });
+            timeSlotsContainer.appendChild(btn);
+          });
+        }
+
+        // Always keep "A convenir" option
+        const convActive = selectedTime === 'A convenir';
+        const convBtn = document.createElement('button');
+        convBtn.type = 'button';
+        convBtn.dataset.timeBtn = '';
+        convBtn.dataset.time = 'A convenir';
+        convBtn.setAttribute('aria-pressed', convActive ? 'true' : 'false');
+        convBtn.textContent = 'A convenir';
+        convBtn.className = convActive
+          ? 'time-option rounded-full border border-primary bg-primary text-on-primary px-gutter-sm py-gutter-xs font-body text-body-md transition-colors duration-state-change'
+          : 'time-option rounded-full border border-outline-variant bg-surface text-on-surface px-gutter-sm py-gutter-xs font-body text-body-md transition-colors duration-state-change hover:bg-surface-container';
+        convBtn.addEventListener('click', function () {
+          selectedTime = 'A convenir';
+          updateTimeStyles();
+          updateSummary();
         });
+        timeSlotsContainer.appendChild(convBtn);
       }
 
       function updateServiceStyles() {
@@ -876,15 +977,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
         renderCalendar();
         fetchMonthAvailability(viewYear, viewMonth);
-      });
-
-      timeBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          if (btn.disabled) return;
-          selectedTime = btn.dataset.time;
-          updateTimeStyles();
-          updateSummary();
-        });
       });
 
       serviceBtns.forEach(function (btn) {
