@@ -868,23 +868,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           btn.appendChild(numSpan);
 
           if (!isDisabled) {
-            if (published && freeCount > 0) {
+            if (isSelected) {
+              // Día seleccionado: fondo espresso + texto claro
+              btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums text-on-primary bg-primary border border-primary flex flex-col items-center justify-center';
+              numSpan.className = 'leading-none font-bold text-on-primary';
+            } else if (published && freeCount > 0) {
+              // Día con lugares libres: fondo verde suave + punto verde
+              btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums text-on-surface bg-success/10 border border-success/30 flex flex-col items-center justify-center';
               const dot = document.createElement('span');
               dot.setAttribute('aria-hidden', 'true');
-              dot.className = isSelected
-                ? 'w-1.5 h-1.5 rounded-full mt-0.5 bg-green-300'
-                : 'w-1.5 h-1.5 rounded-full mt-0.5 bg-success';
+              dot.className = 'w-2 h-2 rounded-full mt-0.5 bg-success';
               btn.appendChild(dot);
+              // Texto del día en verde oscuro
+              numSpan.className = 'leading-none font-bold text-success';
             } else if (allBusy) {
-              const dot = document.createElement('span');
-              dot.setAttribute('aria-hidden', 'true');
-              dot.className = 'w-1.5 h-1.5 rounded-full mt-0.5 bg-error';
-              btn.appendChild(dot);
+              // Día completo: tachado y gris
+              btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant/50 line-through bg-surface-container-low border border-outline-variant/30 flex flex-col items-center justify-center cursor-not-allowed';
+              btn.disabled = true;
+              btn.setAttribute('aria-disabled', 'true');
+              numSpan.className = 'leading-none text-on-surface-variant/50';
             } else if (!published && hasAnyBusy) {
+              // Día con turnos ocupados pero sin disponibilidad publicada
+              btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums text-on-surface bg-surface-container border border-outline-variant flex flex-col items-center justify-center';
               const dot = document.createElement('span');
               dot.setAttribute('aria-hidden', 'true');
-              dot.className = 'w-1.5 h-1.5 rounded-full mt-0.5 bg-accent';
+              dot.className = 'w-2 h-2 rounded-full mt-0.5 bg-accent';
               btn.appendChild(dot);
+              numSpan.className = 'leading-none text-accent';
+            } else {
+              // Día normal sin disponibilidad publicada
+              btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface border border-outline-variant flex flex-col items-center justify-center';
+              numSpan.className = 'leading-none';
             }
 
             btn.addEventListener('click', function () {
