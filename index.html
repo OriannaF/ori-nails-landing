@@ -1,71 +1,49 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ori Nails · Turnos</title>
-<link rel="icon" type="image/png" href="images/logo-ori-nails.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=PT+Sans:wght@400;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ori Nails — Precios, Reservas y Ubicación</title>
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
 globalThis.tailwind.config = {
   darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        // Design system del zip ori-nails (1).zip (oklch tokens)
-        background: 'oklch(0.976 0.005 95.1)',
-        foreground: 'oklch(0.247 0.023 51.6)',
-        card: 'oklch(0.992 0.003 90)',
-        primary: 'oklch(0.247 0.023 51.6)',
-        'primary-foreground': 'oklch(0.977 0.007 80.7)',
-        secondary: 'oklch(0.916 0.03 47.3)',
-        'secondary-foreground': 'oklch(0.247 0.023 51.6)',
-        muted: 'oklch(0.956 0.007 80.7)',
-        'muted-foreground': 'oklch(0.4 0.025 52.7)',
-        accent: 'oklch(0.916 0.03 47.3)',
-        'accent-foreground': 'oklch(0.247 0.023 51.6)',
-        border: 'oklch(0.885 0.02 50)',
-        input: 'oklch(0.829 0.029 48.3)',
-        ring: 'oklch(0.74 0.061 67.5)',
-        gold: 'oklch(0.74 0.061 67.5)',
-        bronze: 'oklch(0.484 0.056 67.9)',
-        blush: 'oklch(0.916 0.03 47.3)',
-        champagne: 'oklch(0.959 0.027 64)',
-        success: 'oklch(0.471 0.097 157.4)',
-        'success-soft': 'oklch(0.958 0.013 159.9)',
-        'success-foreground': 'oklch(1 0 0)',
-        // Compat con lógica JS actual
-        surface: 'oklch(0.976 0.005 95.1)',
-        'on-surface': 'oklch(0.247 0.023 51.6)',
-        'surface-container-low': 'oklch(0.956 0.007 80.7)',
-        'surface-container': 'oklch(0.916 0.03 47.3)',
-        'on-surface-variant': 'oklch(0.4 0.025 52.7)',
-        outline: 'oklch(0.885 0.02 50)',
-        'outline-variant': 'oklch(0.956 0.007 80.7)',
+        'primary': '#2A1E17',
+        'on-primary': '#FAF7F2',
+        'primary-container': '#F5DED3',
+        'on-primary-container': '#251912',
+        'secondary': '#74593C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEEDF',
+        'on-secondary-container': '#2A1802',
+        'accent': '#C5A482',
+        'surface': '#F8F7F3',
+        'on-surface': '#2A1E17',
+        'surface-container-low': '#F3F0EB',
+        'surface-container': '#EEE0D9',
+        'surface-container-high': '#E5E2DD',
+        'on-surface-variant': '#53443B',
+        'outline': '#85746A',
+        'outline-variant': '#D8C2B7',
+        'aurora-blush': '#FFEDE5',
+        'aurora-champagne': '#FFEEDF',
+        'success': '#1E6B45',
+        'on-success': '#FFFFFF',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
       },
       borderRadius: {
-        sm: '6px',
-        DEFAULT: '1rem',
-        md: 'calc(var(--radius) - 2px)',
-        lg: 'var(--radius)',
-        xl: 'calc(var(--radius) + 4px)',
-        '2xl': 'calc(var(--radius) + 8px)',
-        '3xl': 'calc(var(--radius) + 12px)',
-        full: '9999px',
-      },
-      fontFamily: {
-        display: ['"Newsreader"', 'Georgia', 'serif'],
-        sans: ['"PT Sans"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-        body: ['"PT Sans"', 'system-ui', 'sans-serif'],
-      },
-      fontSize: {
-        'eyebrow': ['0.75rem', { lineHeight: '1rem', letterSpacing: '0.08em', fontWeight: '500', textTransform: 'uppercase', fontFamily: '"JetBrains Mono", ui-monospace, monospace' }],
-        'h1': ['3.5rem', { lineHeight: '1.05', letterSpacing: '-0.02em', fontWeight: '400', fontFamily: '"Newsreader", Georgia, serif' }],
-        'body-lg': ['1.125rem', { lineHeight: '1.75', fontWeight: '400' }],
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'arch': '180px',
+        'full': '9999px',
       },
       spacing: {
         'gutter-xs': '4px',
@@ -76,474 +54,976 @@ globalThis.tailwind.config = {
         'section': '40px',
         'page-margin': '20px',
       },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+        'price': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['22px', { lineHeight: '28px', fontWeight: '500' }],
+        'title-md': ['17px', { lineHeight: '24px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'price-md': ['16px', { lineHeight: '22px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
     },
   },
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-<style>
-  /* Spark SVG inline (4-point spark from the logo) */
-  .spark { width: 1.5rem; height: 1.5rem; display: inline-block; }
-  .spark path { fill: var(--gold); }
-
-  /* Eyebrow label */
-  .eyebrow { @apply text-xs font-mono font-medium uppercase tracking-wider text-bronze; }
-
-  /* Hero section */
-  .hero { position: relative; overflow: hidden; padding: 3rem 1rem 4rem; max-width: 520px; margin: 0 auto; }
-  .hero .eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1.25rem; }
-  .hero h1 { font-family: "Newsreader", Georgia, serif; font-size: 3.5rem; line-height: 1.05; letter-spacing: -0.02em; font-weight: 400; margin: 0 0 1.5rem; text-balance: balance; }
-  .hero h1 em { font-style: italic; color: var(--bronze); }
-  .hero p { font-family: "PT Sans", system-ui, sans-serif; font-size: 1.125rem; line-height: 1.75; color: var(--muted-foreground); max-width: 42ch; margin: 0 0 2.25rem; }
-  .hero .cta { display: inline-flex; h-14; items: center; gap: 0.75rem; rounded-full; bg-primary; px-8; text-base; font-bold; text-primary-foreground; box-shadow: var(--shadow-soft); transition: background 150ms; text-decoration: none; min-height: 44px; }
-  .hero .cta:hover { background: oklch(0.247 0.023 51.6 / 0.9); }
-  .hero .cta svg { width: 1rem; height: 1rem; fill: var(--primary-foreground); }
-
-  .hero-meta { display: grid; gap: 1.5rem; border-top: 1px solid var(--border); padding-top: 1.75rem; margin-top: 3rem; }
-  .hero-meta .meta-item { display: flex; align-items: start; gap: 0.75rem; }
-  .hero-meta .meta-item svg { width: 1.25rem; height: 1.25rem; flex-shrink: 0; color: var(--gold); margin-top: 0.125rem; }
-  .hero-meta dt { @apply eyebrow text-muted-foreground; }
-  .hero-meta dd { margin-top: 0.25rem; font-weight: 700; color: var(--foreground); }
-
-  .hero-figure { position: relative; margin: 3rem auto 0; max-width: 320px; }
-  .hero-figure .blush-deco { position: absolute; inset: -1rem -1rem -1rem -1rem; border-top-left-radius: 9999px; border-bottom-right-radius: 3rem; background: var(--blush); z-index: 0; }
-  .hero-figure .img-wrap { position: relative; aspect-ratio: 4/5; overflow: hidden; border-top-left-radius: 9999px; border-bottom-right-radius: 3rem; box-shadow: var(--shadow-lift); z-index: 1; }
-  .hero-figure .img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
-  .hero-figure .spark-abs { position: absolute; top: -0.5rem; left: -0.5rem; width: 2.5rem; height: 2.5rem; z-index: 2; }
-  .hero-figure .spark-abs path { fill: var(--gold); }
-
-  /* Galería Mis trabajos */
-  .galeria { margin: 3rem 0 1rem; }
-  .galeria h2 { font-family: "Newsreader", Georgia, serif; font-size: 2rem; line-height: 1.2; font-weight: 400; text-align: center; margin: 0 0 1rem; color: var(--foreground); }
-  .gal { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 1.5rem; padding-bottom: 0.5rem; }
-  .gal img { flex: 0 0 82%; min-width: 0; aspect-ratio: 3/4; object-fit: cover; border-radius: 1.5rem; scroll-snap-align: center; border: 1px solid var(--border); }
-  .gal-nav { display: flex; justify-content: center; gap: 8px; margin-top: 0.75rem; }
-  .gal-nav button { width: 2.5rem; height: 2.5rem; rounded-full; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-family: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; }
-
-  /* Calendario estilo zip */
-  .mes { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
-  #mesNom { display: inline-block; }
-  #mesNom::first-letter { text-transform: uppercase; }
-  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
-  .cal b { font-weight: 400; font-size: 0.75rem; color: var(--muted-foreground); }
-  .cal button { padding: 0; min-width: 0; min-height: 40px; border-color: transparent; background: none; font: inherit; color: inherit; cursor: pointer; border: 1px solid transparent; border-radius: 0.75rem; }
-  .cal button.hay { background: oklch(0.916 0.03 47.3 / 0.6); border-color: var(--bronze); }
-  .cal button.lleno { text-decoration: line-through; color: var(--muted-foreground); }
-  .cal button.sel { background: var(--primary); color: var(--primary-foreground); }
-  .cal button:disabled { opacity: 0.3; cursor: default; }
-  .slot { border: 1px solid var(--border); background: var(--card); border-radius: 9999px; padding: 0.5rem 0.875rem; font: 400 1rem "PT Sans", system-ui, sans-serif; color: var(--foreground); cursor: pointer; }
-  .slot.on { background: var(--primary); color: var(--primary-foreground); }
-  .slot:disabled { opacity: 0.4; text-decoration: line-through; cursor: default; }
-
-  /* Overrides generales */
-  body { background: var(--background); color: var(--foreground); font-family: "PT Sans", system-ui, sans-serif; }
-  .page-container { max-width: 520px; margin: 0 auto; padding: 0 1rem 4rem; }
-  .section-title { font-family: "Newsreader", Georgia, serif; font-size: 1.75rem; line-height: 1.2; font-weight: 400; text-align: center; margin: 2.5rem 0 0.75rem; color: var(--foreground); }
-  .section-subtitle { text-align: center; color: var(--muted-foreground); margin: 0 0 1.5rem; font-size: 1rem; }
-
-  /* Botones generales */
-  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full border border-transparent bg-primary px-6 py-2.5 text-base font-bold text-primary-foreground shadow-soft transition-colors hover:bg-primary/90; text-decoration: none; min-height: 44px; cursor: pointer; }
-  .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card px-6 py-2.5 text-base font-bold text-foreground transition-colors hover:bg-muted; text-decoration: none; min-height: 44px; cursor: pointer; }
-
-  /* Cards y listas (mantener estructura del JS actual) */
-  .service-option, .addon-option, .time-option { transition: all 150ms ease-out; }
-  .note-zip { color: var(--muted-foreground); font-size: 0.9rem; text-align: center; }
-  .box-zip { background: var(--card); border: 1px solid var(--border); border-radius: 1.5rem; padding: 1rem; }
-  .row-zip { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.625rem; }
-</style>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+  </style>
 </head>
-<body>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
 
-  <div class="page-container">
-    <!-- Header (estilo del zip React) -->
-    <header class="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
-      <div class="mx-auto flex h-14 max-w-520 items-center justify-between gap-4 px-4 sm:px-6">
-        <a href="#top" aria-label="Ori Nails inicio" class="shrink-0">
-          <img src="images/logo-ori-nails.png" alt="Ori Nails" class="h-12 w-auto object-contain">
+  <div class="relative min-h-[884px] overflow-x-hidden bg-surface pb-32" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Centered Script Overlay Header -->
+    <header class="relative z-10 max-w-lg mx-auto px-page-margin pt-gutter-lg pb-gutter-md">
+      <nav aria-label="Navegación rápida" class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+        <a href="#precios" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Precios</span>
         </a>
-        <nav aria-label="Navegación rápida" class="flex items-center gap-1 sm:gap-2 hidden sm:flex">
-          <a href="#precios" class="rounded-full px-3 py-2 text-sm font-bold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Precios</a>
-          <a href="#ubicacion" class="rounded-full px-3 py-2 text-sm font-bold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Ubicación y contacto</a>
-          <a href="#precios" class="ml-2 btn-primary hidden sm:inline-flex">Reservar</a>
-        </nav>
-      </div>
+
+        <a href="#top" class="flex items-center justify-center shrink-0" aria-label="Ori Nails inicio">
+          <img src="images/logo.jpg" alt="Ori Nails" class="h-16 w-auto object-contain mix-blend-multiply">
+        </a>
+
+        <a href="#ubicacion" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change text-right leading-tight">
+          <span data-design-text-token="label-sm">Ubicación<br>y contacto</span>
+        </a>
+      </nav>
     </header>
 
-    <!-- Hero (estilo del zip React) -->
-    <section class="hero" aria-label="Presentación">
-      <div class="eyebrow flex items-center gap-2 text-bronze">
-        <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.9 6.6 4.4 10.1 12 12-7.6 1.9-11.1 5.4-12 12-.9-6.6-4.4-10.1-12-12C7.6 10.1 11.1 6.6 12 0Z"/></svg>
-        Ori Nails · Barranqueras
-      </div>
-      <h1>Tus uñas prolijas, <em>sin vueltas</em></h1>
-      <p>Consultá los precios vigentes, elegí tu servicio y reservá directo por WhatsApp.</p>
-      <a href="#precios" class="btn-primary">Elegir servicio y reservar<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.9 6.6 4.4 10.1 12 12-7.6 1.9-11.1 5.4-12 12-.9-6.6-4.4-10.1-12-12C7.6 10.1 11.1 6.6 12 0Z"/></svg></a>
+    <main id="top" class="relative z-10 max-w-lg mx-auto px-page-margin flex flex-col gap-section">
 
-      <div class="hero-meta">
-        <div class="meta-item">
-          <svg class="clock" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div>
-            <dt class="eyebrow text-muted-foreground">Horarios</dt>
-            <dd class="mt-1">Todos los días de 9:00 a 20:00 hs</dd>
-          </div>
+      <!-- Hero: Centered Signage, Quick Info, CTA & Arch-Framed Studio Photo -->
+      <section aria-label="Presentación" class="flex flex-col items-center text-center gap-gutter-lg pt-gutter-xs">
+        <div class="flex flex-col items-center gap-gutter-sm">
+          
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            Tus uñas prolijas, sin vueltas
+          </h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-xs text-pretty">
+            Consultá los precios vigentes, elegí tu servicio y reservá directo por WhatsApp.
+          </p>
         </div>
-        <div class="meta-item">
-          <svg class="map-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div>
-            <dt class="eyebrow text-muted-foreground">Dirección</dt>
-            <dd class="mt-1">Algarrobo 1067, Barranqueras</dd>
-          </div>
+
+        <div class="w-full flex flex-col sm:flex-row items-center justify-center gap-gutter-sm">
+          <a href="#precios" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-md font-title text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container">
+            <span data-design-text-token="label-lg">Elegir servicio y reservar</span>
+          </a>
         </div>
+
+        <!-- Rectangular Studio Photo Frame -->
+        <figure class="w-full max-w-xs mx-auto pt-gutter-xs">
+          <div class="overflow-hidden rounded-md border border-outline-variant bg-surface-container-low p-gutter-xs">
+            <img src="images/image_1.png" alt="Uñas francesitas con diseño de estrellas, moño rojo y perlas en Ori Nails" class="w-full aspect-[4/3] object-cover rounded-sm">
+          </div>
+        </figure>
+      </section>
+
+      <!-- Endpoint-dotted divider -->
+      <div aria-hidden="true" class="flex items-center gap-gutter-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+        <div class="h-px w-full bg-outline-variant"></div>
+        <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
       </div>
 
-      <div class="hero-figure">
-        <div class="blush-deco"></div>
-        <div class="img-wrap">
-          <img src="images/unas-ori-nails.webp" alt="Uñas francesitas con diseño de estrellas, moño rojo y perlas en Ori Nails" width="900" height="1600">
+      <!-- Sección Precios & Selector Interactivo -->
+      <section id="precios" aria-labelledby="precios-heading" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs text-center items-center">
+          <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">
+            Paso 1 · Elegí tu servicio
+          </span>
+          <h2 id="precios-heading" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+            Lista de precios
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Tocá el servicio que querés hacerte para armar tu mensaje de reserva.
+          </p>
         </div>
-        <svg class="spark spark-abs" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.9 6.6 4.4 10.1 12 12-7.6 1.9-11.1 5.4-12 12-.9-6.6-4.4-10.1-12-12C7.6 10.1 11.1 6.6 12 0Z"/></svg>
-      </div>
-    </section>
 
-    <!-- Galería Mis trabajos -->
-    <div class="galeria">
-      <h2>Mis trabajos</h2>
-      <div class="gal" id="gal">
-        <img src="images/u4.jpg" alt="Uñas rosadas con estrellas blancas y brillos">
-        <img src="images/u3.jpg" alt="Francesitas con estrellas doradas">
-        <img src="images/u1.jpg" alt="Uñas almendradas negras">
-        <img src="images/u2.jpg" alt="Uñas rosa viejo">
-      </div>
-      <div class="gal-nav">
-        <button id="prev" aria-label="Foto anterior">‹</button>
-        <button id="next" aria-label="Foto siguiente">›</button>
-      </div>
-    </div>
+        <!-- Servicios principales (selección única o deseleccionable) -->
+        <ul id="services-list" data-component-id="list-interactive-2" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-gutter-sm">
+          <li>
+            <button type="button" data-service-btn="" data-name="Semipermanente" data-price="12000" aria-pressed="true" class="service-option w-full text-left rounded-md border border-primary bg-primary-container p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-md">
+                <span class="service-check inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary text-on-primary shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                </span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-md text-on-primary-container" data-design-text-token="title-md">Semipermanente</span>
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Esmaltado duradero sobre uña natural</span>
+                </div>
+              </div>
+              <span class="font-price text-price-md text-on-primary-container tabular-nums shrink-0" data-design-text-token="price-md">$12.000</span>
+            </button>
+          </li>
 
-    <!-- Turnos -->
-    <h2 class="section-title" id="turnos">Turnos</h2>
-    <p class="note-zip" id="estado">Cargando horarios…</p>
-    <div class="box-zip">
-      <div class="mes"><button id="mAnt" aria-label="Mes anterior">‹</button><span id="mesNom"></span><button id="mSig" aria-label="Mes siguiente">›</button></div>
-      <div class="cal" id="cal"></div>
-    </div>
+          <li>
+            <button type="button" data-service-btn="" data-name="Kapping" data-price="15000" aria-pressed="false" class="service-option w-full text-left rounded-md border border-outline-variant bg-surface p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+              <div class="flex items-center gap-gutter-md">
+                <span class="service-check inline-flex items-center justify-center w-6 h-6 rounded-full border border-outline text-transparent shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                </span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Kapping</span>
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Baño protector para fortalecer tus uñas</span>
+                </div>
+              </div>
+              <span class="font-price text-price-md text-on-surface tabular-nums shrink-0" data-design-text-token="price-md">$15.000</span>
+            </button>
+          </li>
 
-    <div id="pedido" class="box-zip" style="margin-top:1rem" hidden>
-      <div id="diaNom"></div>
-      <div class="row-zip" id="slots"></div>
-      <div id="libreHora" hidden><p class="note-zip">Escribí el horario que te gustaría y te confirmo.</p><input id="horaPref" placeholder="Ej: a la tarde, 17:00" aria-label="Horario preferido"></div>
-      <div class="row-zip"><input id="nombre" placeholder="Tu nombre" aria-label="Tu nombre"></div>
-      <div class="row-zip"><input id="diseno" placeholder="¿Qué te querés hacer? (opcional)" aria-label="Diseño"></div>
-      <div class="row-zip"><button class="btn-primary" id="pedir" style="width:100%">Pedir este turno</button></div>
-    </div>
+          <li>
+            <button type="button" data-service-btn="" data-name="Soft Gel" data-price="25000" aria-pressed="false" class="service-option w-full text-left rounded-md border border-outline-variant bg-surface p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+              <div class="flex items-center gap-gutter-md">
+                <span class="service-check inline-flex items-center justify-center w-6 h-6 rounded-full border border-outline text-transparent shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                </span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Soft Gel</span>
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Extensión liviana y natural</span>
+                </div>
+              </div>
+              <span class="font-price text-price-md text-on-surface tabular-nums shrink-0" data-design-text-token="price-md">$25.000</span>
+            </button>
+          </li>
+        </ul>
 
-    <div id="envio" class="box-zip" style="margin-top:1rem" hidden>
-      <p id="msg" style="margin:0;white-space:pre-wrap"></p>
-      <div class="row-zip"><a class="btn-primary" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a><button id="copiar">Copiar mensaje</button></div>
-      <p class="note-zip" id="envioNota">El turno queda confirmado cuando te respondo.</p>
-    </div>
-
-    <p class="note-zip" style="margin-top:2rem;text-align:center"><a href="admin.html" style="color:inherit;text-decoration:underline">Ir a Mi agenda</a></p>
-  </div>
-
-  <!-- Precios (lógica actual, estilos adaptados) -->
-  <section id="precios" class="page-container">
-    <div class="text-center">
-      <span class="eyebrow block mb-1">Paso 1 · Elegí tu servicio</span>
-      <h2 class="section-title">Lista de precios</h2>
-      <p class="section-subtitle">Tocá el servicio que querés hacerte para armar tu mensaje de reserva.</p>
-    </div>
-
-    <ul id="services-list" class="flex flex-col gap-gutter-sm">
-      <li>
-        <button type="button" data-service-btn="" data-name="Semipermanente" data-price="12000" aria-pressed="true" class="service-option w-full text-left rounded-xl border border-primary bg-secondary p-gutter-md flex items-center justify-between gap-gutter-md">
-          <div class="flex items-center gap-gutter-md">
-            <span class="service-check inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary text-primary-foreground shrink-0">
-              <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
-            </span>
-            <div class="flex flex-col gap-gutter-xs">
-              <span class="font-title text-title-md text-primary" data-design-text-token="title-md">Semipermanente</span>
-              <span class="font-body text-body-md text-muted-foreground" data-design-text-token="body-md">Esmaltado duradero sobre uña natural</span>
-            </div>
+        <!-- Nota destacada: Diseño simple incluido -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg border border-outline-variant bg-secondary-container p-gutter-md flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-secondary text-headline-md shrink-0 mt-0.5" aria-hidden="true">auto_awesome</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-on-secondary-container" data-design-text-token="title-md">
+              Incluye un diseño simple
+            </h3>
+            <p class="font-body text-body-md text-on-secondary-container text-pretty" data-design-text-token="body-md">
+              El precio de las uñas ya incluye un diseño simple, que puede ser un dibujo delicado en una uña.
+            </p>
           </div>
-          <span class="font-price text-price-md text-primary tabular-nums shrink-0" data-design-text-token="price-md">$12.000</span>
-        </button>
-      </li>
-      <li>
-        <button type="button" data-service-btn="" data-name="Kapping" data-price="15000" aria-pressed="false" class="service-option w-full text-left rounded-xl border border-outline-variant bg-card p-gutter-md flex items-center justify-between gap-gutter-md hover:bg-surface-container-low">
-          <div class="flex items-center gap-gutter-md">
-            <span class="service-check inline-flex items-center justify-center w-6 h-6 rounded-full border border-outline text-transparent shrink-0">
-              <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
-            </span>
-            <div class="flex flex-col gap-gutter-xs">
-              <span class="font-title text-title-md text-foreground" data-design-text-token="title-md">Kapping</span>
-              <span class="font-body text-body-md text-muted-foreground" data-design-text-token="body-md">Baño protector para fortalecer tus uñas</span>
-            </div>
-          </div>
-          <span class="font-price text-price-md text-foreground tabular-nums shrink-0" data-design-text-token="price-md">$15.000</span>
-        </button>
-      </li>
-      <li>
-        <button type="button" data-service-btn="" data-name="Soft Gel" data-price="25000" aria-pressed="false" class="service-option w-full text-left rounded-xl border border-outline-variant bg-card p-gutter-md flex items-center justify-between gap-gutter-md hover:bg-surface-container-low">
-          <div class="flex items-center gap-gutter-md">
-            <span class="service-check inline-flex items-center justify-center w-6 h-6 rounded-full border border-outline text-transparent shrink-0">
-              <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
-            </span>
-            <div class="flex flex-col gap-gutter-xs">
-              <span class="font-title text-title-md text-foreground" data-design-text-token="title-md">Soft Gel</span>
-              <span class="font-body text-body-md text-muted-foreground" data-design-text-token="body-md">Extensión liviana y natural</span>
-            </div>
-          </div>
-          <span class="font-price text-price-md text-foreground tabular-nums shrink-0" data-design-text-token="price-md">$25.000</span>
-        </button>
-      </li>
-    </ul>
+        </article>
 
-    <article class="rounded-xl border border-outline-variant bg-secondary p-gutter-md flex items-start gap-gutter-md">
-      <span class="material-symbols-outlined text-bronze text-headline-md shrink-0 mt-0.5" aria-hidden="true">auto_awesome</span>
-      <div class="flex flex-col gap-gutter-xs">
-        <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Incluye un diseño simple</h3>
-        <p class="font-body text-body-md text-muted-foreground text-pretty" data-design-text-token="body-md">El precio de las uñas ya incluye un diseño simple, que puede ser un dibujo delicado en una uña.</p>
-      </div>
-    </article>
+        <!-- Remociones y Diseños adicionales -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+          <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">
+            Paso 2 · Sumá remoción o diseño extra (opcional)
+          </span>
 
-    <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
-      <span class="eyebrow block mb-1">Paso 2 · Sumá remoción o diseño extra (opcional)</span>
-      <ul class="divide-y divide-outline-variant border-y border-outline-variant">
-        <li>
-          <button type="button" data-addon-btn="" data-group="remocion" data-name="Remoción de semipermanente" data-price="3000" data-prefix="" aria-pressed="false" class="addon-option w-full text-left py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-md rounded-sm hover:bg-surface-container-low">
-            <div class="flex items-center gap-gutter-md">
-              <span class="addon-check inline-flex items-center justify-center w-5 h-5 rounded-sm border border-outline text-transparent shrink-0">
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
-              </span>
-              <div class="flex flex-col gap-gutter-xs">
-                <span class="font-title text-title-md text-foreground" data-design-text-token="title-md">Remoción de semipermanente</span>
-                <span class="font-body text-body-md text-muted-foreground" data-design-text-token="body-md">Retiro cuidadoso antes de tu nuevo servicio</span>
+          <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y divide-outline-variant border-y border-outline-variant">
+            <li>
+              <button type="button" data-addon-btn="" data-group="remocion" data-name="Remoción de semipermanente" data-price="3000" data-prefix="" aria-pressed="false" class="addon-option w-full text-left py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-md rounded-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="addon-check inline-flex items-center justify-center w-5 h-5 rounded-sm border border-outline text-transparent shrink-0">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                  </span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Remoción de semipermanente</span>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Retiro cuidadoso antes de tu nuevo servicio</span>
+                  </div>
+                </div>
+                <span class="font-price text-price-md text-on-surface tabular-nums shrink-0" data-design-text-token="price-md">$3.000</span>
+              </button>
+            </li>
+
+            <li>
+              <button type="button" data-addon-btn="" data-group="remocion" data-name="Remoción de esculpida" data-price="5000" data-prefix="" aria-pressed="false" class="addon-option w-full text-left py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-md rounded-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="addon-check inline-flex items-center justify-center w-5 h-5 rounded-sm border border-outline text-transparent shrink-0">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                  </span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Remoción de esculpida</span>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Retiro completo de acrílico, gel o soft gel</span>
+                  </div>
+                </div>
+                <span class="font-price text-price-md text-on-surface tabular-nums shrink-0" data-design-text-token="price-md">$5.000</span>
+              </button>
+            </li>
+
+            <li>
+              <button type="button" data-addon-btn="" data-group="diseno" data-name="Diseños o francesitas" data-price="3000" data-prefix="Desde " aria-pressed="false" class="addon-option w-full text-left py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-md rounded-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="addon-check inline-flex items-center justify-center w-5 h-5 rounded-sm border border-outline text-transparent shrink-0">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                  </span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Diseños o francesitas</span>
+                    <span class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">El valor varía según la dificultad del diseño</span>
+                  </div>
+                </div>
+                <span class="font-price text-price-md text-secondary tabular-nums shrink-0" data-design-text-token="price-md">Desde $3.000</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Paso 3: Calendario para elegir día y horario -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-secondary" data-design-text-token="label-sm">
+              Paso 3 · Elegí cuándo querés tu turno
+            </span>
+          </div>
+
+          <article data-component-id="card-calendar" data-component-type="card" data-component-variant="outlined" class="rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md flex flex-col gap-gutter-md">
+            <!-- Encabezado del mes -->
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <button type="button" id="cal-prev" aria-label="Mes anterior" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface text-on-surface transition-colors duration-state-change hover:bg-surface-container disabled:opacity-40 disabled:cursor-not-allowed" disabled="">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chevron_left</span>
+              </button>
+
+              <span id="cal-month-label" class="font-headline text-headline-md text-on-surface capitalize" data-design-text-token="headline-md">diciembre 2026</span>
+
+              <button type="button" id="cal-next" aria-label="Mes siguiente" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface text-on-surface transition-colors duration-state-change hover:bg-surface-container">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+
+            <!-- Días de la semana -->
+            <div class="grid grid-cols-7 gap-gutter-xs text-center">
+              <span class="font-label text-label-sm text-on-surface-variant py-gutter-xs" data-design-text-token="label-sm">Lu</span>
+              <span class="font-label text-label-sm text-on-surface-variant py-gutter-xs" data-design-text-token="label-sm">Ma</span>
+              <span class="font-label text-label-sm text-on-surface-variant py-gutter-xs" data-design-text-token="label-sm">Mi</span>
+              <span class="font-label text-label-sm text-on-surface-variant py-gutter-xs" data-design-text-token="label-sm">Ju</span>
+              <span class="font-label text-label-sm text-on-surface-variant py-gutter-xs" data-design-text-token="label-sm">Vi</span>
+              <span class="font-label text-label-sm text-on-surface-variant py-gutter-xs" data-design-text-token="label-sm">Sá</span>
+              <span class="font-label text-label-sm text-on-surface-variant py-gutter-xs" data-design-text-token="label-sm">Do</span>
+            </div>
+
+            <!-- Grilla de días (renderizada por JS) -->
+            <div id="cal-days-grid" class="grid grid-cols-7 gap-gutter-xs" role="grid" aria-label="Calendario de turnos"><span aria-hidden="true"></span><button type="button" aria-label="Martes 1 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">1</button><button type="button" aria-label="Miércoles 2 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">2</button><button type="button" aria-label="Jueves 3 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">3</button><button type="button" aria-label="Viernes 4 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">4</button><button type="button" aria-label="Sábado 5 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">5</button><button type="button" aria-label="Domingo 6 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">6</button><button type="button" aria-label="Lunes 7 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">7</button><button type="button" aria-label="Martes 8 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">8</button><button type="button" aria-label="Miércoles 9 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">9</button><button type="button" aria-label="Jueves 10 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">10</button><button type="button" aria-label="Viernes 11 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">11</button><button type="button" aria-label="Sábado 12 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">12</button><button type="button" aria-label="Domingo 13 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">13</button><button type="button" aria-label="Lunes 14 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">14</button><button type="button" aria-label="Martes 15 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">15</button><button type="button" aria-label="Miércoles 16 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">16</button><button type="button" aria-label="Jueves 17 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">17</button><button type="button" aria-label="Viernes 18 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">18</button><button type="button" aria-label="Sábado 19 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">19</button><button type="button" aria-label="Domingo 20 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">20</button><button type="button" aria-label="Lunes 21 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">21</button><button type="button" aria-label="Martes 22 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">22</button><button type="button" aria-label="Miércoles 23 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">23</button><button type="button" aria-label="Jueves 24 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">24</button><button type="button" aria-label="Viernes 25 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">25</button><button type="button" aria-label="Sábado 26 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">26</button><button type="button" aria-label="Domingo 27 de diciembre" disabled="" aria-disabled="true" class="h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed">27</button><button type="button" aria-label="Lunes 28 de diciembre" aria-pressed="true" class="h-10 rounded-md font-price text-body-md tabular-nums bg-primary text-on-primary border border-primary transition-colors duration-state-change">28</button><button type="button" aria-label="Martes 29 de diciembre" aria-pressed="false" class="h-10 rounded-md font-price text-body-md tabular-nums bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container">29</button><button type="button" aria-label="Miércoles 30 de diciembre" aria-pressed="false" class="h-10 rounded-md font-price text-body-md tabular-nums bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container">30</button><button type="button" aria-label="Jueves 31 de diciembre" aria-pressed="false" class="h-10 rounded-md font-price text-body-md tabular-nums bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container">31</button></div>
+
+            <!-- Horario preferido -->
+            <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">
+                  Horario preferido (Todos los días de 9:00 a 20:00 hs)
+                </span>
+                <span id="availability-status" class="font-label text-[11px] text-secondary"></span>
+              </div>
+              <div id="time-slots" class="grid grid-cols-3 gap-gutter-xs">
+                <button type="button" data-time-btn="" data-time="09:00" aria-pressed="false" class="time-option rounded-full border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-price text-body-md text-on-surface tabular-nums transition-colors duration-state-change hover:bg-surface-container">09:00 hs</button>
+                <button type="button" data-time-btn="" data-time="11:00" aria-pressed="false" class="time-option rounded-full border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-price text-body-md text-on-surface tabular-nums transition-colors duration-state-change hover:bg-surface-container">11:00 hs</button>
+                <button type="button" data-time-btn="" data-time="14:00" aria-pressed="true" class="time-option rounded-full border border-primary bg-primary text-on-primary px-gutter-sm py-gutter-xs font-price text-body-md tabular-nums transition-colors duration-state-change">14:00 hs</button>
+                <button type="button" data-time-btn="" data-time="16:00" aria-pressed="false" class="time-option rounded-full border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-price text-body-md text-on-surface tabular-nums transition-colors duration-state-change hover:bg-surface-container">16:00 hs</button>
+                <button type="button" data-time-btn="" data-time="18:00" aria-pressed="false" class="time-option rounded-full border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-price text-body-md text-on-surface tabular-nums transition-colors duration-state-change hover:bg-surface-container">18:00 hs</button>
+                <button type="button" data-time-btn="" data-time="A convenir" aria-pressed="false" class="time-option rounded-full border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface transition-colors duration-state-change hover:bg-surface-container">A convenir</button>
               </div>
             </div>
-            <span class="font-price text-price-md text-foreground tabular-nums shrink-0" data-design-text-token="price-md">$3.000</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" data-addon-btn="" data-group="remocion" data-name="Remoción de esculpida" data-price="5000" data-prefix="" aria-pressed="false" class="addon-option w-full text-left py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-md rounded-sm hover:bg-surface-container-low">
-            <div class="flex items-center gap-gutter-md">
-              <span class="addon-check inline-flex items-center justify-center w-5 h-5 rounded-sm border border-outline text-transparent shrink-0">
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
-              </span>
-              <div class="flex flex-col gap-gutter-xs">
-                <span class="font-title text-title-md text-foreground" data-design-text-token="title-md">Remoción de esculpida</span>
-                <span class="font-body text-body-md text-muted-foreground" data-design-text-token="body-md">Retiro completo de acrílico, gel o soft gel</span>
-              </div>
+
+            <!-- Resumen de fecha y hora elegida -->
+            <div class="rounded-md border border-outline-variant bg-surface px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-body-lg shrink-0" aria-hidden="true">calendar_month</span>
+              <span id="cal-selected-text" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Turno elegido: Lunes 28 de diciembre · 14:00 hs</span>
             </div>
-            <span class="font-price text-price-md text-foreground tabular-nums shrink-0" data-design-text-token="price-md">$5.000</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" data-addon-btn="" data-group="diseno" data-name="Diseños o francesitas" data-price="3000" data-prefix="Desde " aria-pressed="false" class="addon-option w-full text-left py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-md rounded-sm hover:bg-surface-container-low">
-            <div class="flex items-center gap-gutter-md">
-              <span class="addon-check inline-flex items-center justify-center w-5 h-5 rounded-sm border border-outline text-transparent shrink-0">
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
-              </span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Endpoint-dotted divider -->
+      <div aria-hidden="true" class="flex items-center gap-gutter-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+        <div class="h-px w-full bg-outline-variant"></div>
+        <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+      </div>
+
+      <!-- Sección Ubicación, Horarios y Contacto -->
+      <section id="ubicacion" aria-labelledby="ubicacion-heading" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs text-center items-center">
+          
+          <h2 id="ubicacion-heading" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+            Ubicación y contacto
+          </h2>
+        </div>
+
+        <!-- Dome-topped Tombstone Info Card -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-t-arch rounded-b-lg border border-outline-variant bg-surface-container-low px-gutter-lg pt-section pb-gutter-lg flex flex-col items-center text-center gap-gutter-lg">
+          <div class="flex flex-col items-center gap-gutter-xs">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary-container text-on-primary-container">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">location_on</span>
+            </span>
+            <h3 class="font-headline text-headline-md text-on-surface pt-gutter-xs" data-design-text-token="headline-md">
+              Ori Nails</h3>
+            
+          </div>
+
+          <ul data-component-id="list-leading-icon" data-component-type="list" data-component-variant="with-leading-icon" class="w-full border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-md text-left">
+            <li class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-secondary text-body-lg shrink-0 mt-0.5" aria-hidden="true">schedule</span>
               <div class="flex flex-col gap-gutter-xs">
-                <span class="font-title text-title-md text-foreground" data-design-text-token="title-md">Diseños o francesitas</span>
-                <span class="font-body text-body-md text-muted-foreground text-pretty" data-design-text-token="body-md">El valor varía según la dificultad del diseño</span>
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Horarios de atención</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Todos los días de 9:00 a 20:00 hs (con turno previo)</span>
               </div>
-            </div>
-            <span class="font-price text-price-md text-bronze tabular-nums shrink-0" data-design-text-token="price-md">Desde $3.000</span>
-          </button>
-        </li>
-      </ul>
-    </div>
+            </li>
+            <li class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-secondary text-body-lg shrink-0 mt-0.5" aria-hidden="true">pin_drop</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Dirección</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Algarrobo 1067, Barranqueras</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-secondary text-body-lg shrink-0 mt-0.5" aria-hidden="true">info</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">A tener en cuenta</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Si necesitás remoción de otro salón, recordá sumarla arriba para calcular el tiempo del turno.</span>
+              </div>
+            </li>
+          </ul>
 
-    <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
-      <span class="eyebrow block mb-1">Paso 3 · Elegí cuándo querés tu turno</span>
-      <article class="rounded-xl border border-outline-variant bg-surface-container-low p-gutter-md flex flex-col gap-gutter-md">
-        <div class="mes">
-          <button type="button" id="cal-prev" aria-label="Mes anterior" class="rounded-full border border-border bg-card text-foreground px-3 py-1 font-sans transition-colors hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed" disabled>‹</button>
-          <span id="mesNom" class="font-sans text-lg text-foreground">diciembre 2026</span>
-          <button type="button" id="cal-next" aria-label="Mes siguiente" class="rounded-full border border-border bg-card text-foreground px-3 py-1 font-sans transition-colors hover:bg-muted">›</button>
-        </div>
-        <div class="cal" id="cal-days-grid" role="grid" aria-label="Calendario de turnos"></div>
-        <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="eyebrow text-muted-foreground">Horario preferido (Todos los días de 9:00 a 20:00 hs)</span>
-            <span id="availability-status" class="eyebrow text-bronze"></span>
-          </div>
-          <div id="time-slots" class="grid grid-cols-3 gap-gutter-xs">
-            <button type="button" data-time-btn="" data-time="09:00" aria-pressed="false" class="time-option rounded-full border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-price text-body-md text-on-surface tabular-nums transition-colors hover:bg-surface-container-low">09:00 hs</button>
-            <button type="button" data-time-btn="" data-time="11:00" aria-pressed="false" class="time-option rounded-full border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-price text-body-md text-on-surface tabular-nums transition-colors hover:bg-surface-container-low">11:00 hs</button>
-            <button type="button" data-time-btn="" data-time="14:00" aria-pressed="true" class="time-option rounded-full border border-primary bg-primary text-primary-foreground px-gutter-sm py-gutter-xs font-price text-body-md tabular-nums transition-colors">14:00 hs</button>
-            <button type="button" data-time-btn="" data-time="16:00" aria-pressed="false" class="time-option rounded-full border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-price text-body-md text-on-surface tabular-nums transition-colors hover:bg-surface-container-low">16:00 hs</button>
-            <button type="button" data-time-btn="" data-time="18:00" aria-pressed="false" class="time-option rounded-full border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-price text-body-md text-on-surface tabular-nums transition-colors hover:bg-surface-container-low">18:00 hs</button>
-            <button type="button" data-time-btn="" data-time="A convenir" aria-pressed="false" class="time-option rounded-full border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface transition-colors hover:bg-surface-container-low">A convenir</button>
-          </div>
-        </div>
-        <div class="rounded-md border border-outline-variant bg-surface px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
-          <span class="material-symbols-outlined text-muted-foreground text-body-lg shrink-0" aria-hidden="true">calendar_month</span>
-          <span id="cal-selected-text" class="font-body text-body-md text-foreground" data-design-text-token="body-md">Turno elegido: Lunes 28 de diciembre · 14:00 hs</span>
-        </div>
-      </article>
-    </div>
-  </section>
+          <footer class="w-full pt-gutter-xs flex flex-col gap-gutter-sm">
+            <a href="https://wa.me/5493624000122?text=Hola%20Ori!%20Quería%20consultar%20por%20la%20ubicación%20y%20turnos%20disponibles." target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full border border-outline-variant bg-surface text-on-surface px-gutter-lg py-gutter-md font-title text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+              <span class="material-symbols-outlined text-body-lg text-secondary" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-lg">Consultar por WhatsApp</span>
+            </a>
+          </footer>
+        </article>
+      </section>
 
-  <!-- Ubicación (estilo del zip React) -->
-  <section id="ubicacion" class="page-container">
-    <div class="text-center">
-      <h2 class="section-title">Ubicación y contacto</h2>
-    </div>
-    <article class="rounded-t-3xl rounded-b-xl border border-outline-variant bg-surface-container-low px-gutter-lg pt-section pb-gutter-lg flex flex-col items-center text-center gap-gutter-lg">
-      <div class="flex flex-col items-center gap-gutter-xs">
-        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-secondary text-secondary-foreground">
-          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">location_on</span>
-        </span>
-        <h3 class="font-display text-headline-md text-foreground pt-gutter-xs">Ori Nails</h3>
-      </div>
-      <ul class="w-full border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-md text-left">
-        <li class="flex items-start gap-gutter-md">
-          <span class="material-symbols-outlined text-bronze text-body-lg shrink-0 mt-0.5" aria-hidden="true">schedule</span>
-          <div class="flex flex-col gap-gutter-xs">
-            <span class="font-title text-title-md text-foreground" data-design-text-token="title-md">Horarios de atención</span>
-            <span class="font-body text-body-md text-muted-foreground" data-design-text-token="body-md">Todos los días de 9:00 a 20:00 hs (con turno previo)</span>
-          </div>
-        </li>
-        <li class="flex items-start gap-gutter-md">
-          <span class="material-symbols-outlined text-bronze text-body-lg shrink-0 mt-0.5" aria-hidden="true">pin_drop</span>
-          <div class="flex flex-col gap-gutter-xs">
-            <span class="font-title text-title-md text-foreground" data-design-text-token="title-md">Dirección</span>
-            <span class="font-body text-body-md text-muted-foreground" data-design-text-token="body-md">Algarrobo 1067, Barranqueras</span>
-          </div>
-        </li>
-        <li class="flex items-start gap-gutter-md">
-          <span class="material-symbols-outlined text-bronze text-body-lg shrink-0 mt-0.5" aria-hidden="true">info</span>
-          <div class="flex flex-col gap-gutter-xs">
-            <span class="font-title text-title-md text-foreground" data-design-text-token="title-md">A tener en cuenta</span>
-            <span class="font-body text-body-md text-muted-foreground" data-design-text-token="body-md">Si necesitás remoción de otro salón, recordá sumarla arriba para calcular el tiempo del turno.</span>
-          </div>
-        </li>
-      </ul>
-      <footer class="w-full pt-gutter-xs flex flex-col gap-gutter-sm">
-        <a href="https://wa.me/5493624000122?text=Hola%20Ori!%20Quería%20consultar%20por%20la%20ubicación%20y%20turnos%20disponibles." target="_blank" rel="noopener noreferrer" class="btn-primary w-full">
-          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chat</span>
-          <span data-design-text-token="label-lg">Consultar por WhatsApp</span>
-        </a>
-      </footer>
-    </article>
-  </section>
+    </main>
 
-  <footer class="relative z-10 max-w-520 mx-auto px-4 pt-gutter-lg pb-gutter-md text-center flex flex-col items-center gap-1">
-    <p class="font-label text-xs text-muted-foreground" data-design-text-token="label-sm">
-      Ori Nails · WhatsApp +54 9 362 400-0122
-    </p>
-    <a href="admin.html" class="font-label text-[11px] text-muted-foreground/60 hover:text-bronze transition-colors">Mi agenda</a>
-  </footer>
-
-  <!-- Sticky Bottom Booking Bar -->
-  <div class="fixed bottom-0 inset-x-0 z-30 border-t border-border bg-background/90 backdrop-blur px-4 py-gutter-md">
-    <div class="max-w-520 mx-auto flex items-center justify-between gap-gutter-md">
-      <div class="flex flex-col min-w-0">
-        <span id="summary-label" class="font-body text-body-md text-muted-foreground truncate" data-design-text-token="body-md">Semipermanente</span>
-        <div class="flex items-baseline gap-gutter-sm min-w-0">
-          <span id="summary-total" class="font-price text-title-md text-foreground tabular-nums shrink-0" data-design-text-token="title-md">$12.000</span>
-          <span id="summary-date" class="font-label text-xs text-muted-foreground truncate" data-design-text-token="label-sm">· Lun 28 dic · 14:00 hs</span>
-        </div>
-      </div>
-      <a id="whatsapp-cta" href="https://wa.me/5493624000122?text=Hola%20Ori!%20Quiero%20reservar%20un%20turno%20para%3A%20Semipermanente%20(%2412.000)%20para%20el%20Lunes%2028%20de%20diciembre%20(14%3A00%20hs).%20%C2%BFTen%C3%A9s%20disponibilidad%3F" target="_blank" rel="noopener noreferrer" class="btn-primary shrink-0">
-        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chat</span>
-        <span data-design-text-token="label-lg">Reservar</span>
+    <!-- Footer -->
+    <footer class="relative z-10 max-w-lg mx-auto px-page-margin pt-gutter-lg pb-gutter-md text-center flex flex-col items-center gap-1">
+      <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+        Ori Nails · WhatsApp +54 9 362 400-0122
+      </p>
+      <a href="admin.html" class="font-label text-[11px] text-on-surface-variant/60 hover:text-secondary transition-colors">
+        Mi agenda
       </a>
+    </footer>
+
+    <!-- Sticky Bottom Booking Bar -->
+    <div class="fixed bottom-0 inset-x-0 z-30 border-t border-outline-variant bg-surface px-page-margin py-gutter-md">
+      <div class="max-w-lg mx-auto flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col min-w-0">
+          <span id="summary-label" class="font-body text-body-md text-on-surface-variant truncate" data-design-text-token="body-md">Semipermanente</span>
+          <div class="flex items-baseline gap-gutter-sm min-w-0">
+            <span id="summary-total" class="font-price text-title-md text-on-surface tabular-nums shrink-0" data-design-text-token="title-md">$12.000</span>
+            <span id="summary-date" class="font-label text-label-sm text-secondary truncate" data-design-text-token="label-sm">· Lun 28 dic · 14:00 hs</span>
+          </div>
+        </div>
+
+        <a id="whatsapp-cta" href="https://wa.me/5493624000122?text=Hola%20Ori!%20Quiero%20reservar%20un%20turno%20para%3A%20Semipermanente%20(%2412.000)%20para%20el%20Lunes%2028%20de%20diciembre%20(14%3A00%20hs).%20%C2%BFTen%C3%A9s%20disponibilidad%3F" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-md font-title text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-lg">Reservar</span>
+        </a>
+      </div>
     </div>
   </div>
 
   <script src="vendor/supabase.js"></script>
   <script src="config.js?v=2"></script>
   <script>
-    (function(){
-      const PHONE='5493624000122';
-      const cfg=window.ORI_NAILS_CONFIG||{};
-      const sb=(cfg.supabaseUrl&&cfg.supabaseAnonKey&&window.supabase)?window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey):null;
-
-      const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0');
-      const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-      const hoy=iso(new Date());
-      const fecha=s=>new Date(s+'T12:00');
-      const largo=s=>fecha(s).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
-      let mes=new Date(new Date().getFullYear(),new Date().getMonth(),1);
-      let dias={},sel=null,hora=null,listo=false;
-      const libres=f=>(dias[f]||[]).filter(s=>!s.o);
-      const el=(t,txt,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e};
-
-      function calendario(){
-        $('mesNom').textContent=mes.toLocaleDateString('es-AR',{month:'long',year:'numeric'});
-        const c=$('cal');c.textContent='';
-        ['lu','ma','mi','ju','vi','sá','do'].forEach(d=>c.append(el('b',d)));
-        for(let i=0;i<(mes.getDay()+6)%7;i++)c.append(el('span'));
-        const n=new Date(mes.getFullYear(),mes.getMonth()+1,0).getDate();
-        for(let d=1;d<=n;d++){
-          const f=iso(new Date(mes.getFullYear(),mes.getMonth(),d)),b=el('button',d);
-          if((dias[f]||[]).length)b.className=libres(f).length?'hay':'lleno';
-          if(f===sel)b.className='sel';
-          b.disabled=f<hoy||(listo&&!libres(f).length);
-          b.setAttribute('aria-label',largo(f));
-          b.onclick=()=>{sel=f;hora=null;$('envio').hidden=true;pedido()};
-          c.append(b);
-        }
-      }
-      function pedido(){
-        $('pedido').hidden=!sel;if(!sel)return;
-        $('diaNom').textContent=largo(sel);
-        const s=$('slots');s.textContent='';
-        $('libreHora').hidden=listo;
-        if(listo){
-          (dias[sel]||[]).forEach(x=>{const b=el('button',x.h,'slot'+(hora===x.h?' on':''));b.disabled=x.o;b.onclick=()=>{hora=x.h;pedido()};s.append(b)});
-          if(!(dias[sel]||[]).length)s.append(el('span','Sin horarios cargados.','note-zip'));
-        }
-      }
-      function pintar(){calendario();pedido()}
-
-      async function cargarMes(year,month){
-        if(!sb){listo=false;$('estado').textContent='Elegí la fecha que te gustaría y consultame disponibilidad.';pintar();return;}
-        const key=year+'-'+pad(month+1);
-        const desde=key+'-01';
-        const lastDay=new Date(year,month+1,0).getDate();
-        const hasta=key+'-'+pad(lastDay);
-        try{
-          const res=await sb.rpc('obtener_agenda_publica',{p_desde:desde,p_hasta:hasta});
-          if(!res.error&&res.data){
-            const disp=Array.isArray(res.data.disponibles)?res.data.disponibles:[];
-            const occ=Array.isArray(res.data.ocupados)?res.data.ocupados:[];
-            dias={};
-            disp.forEach(row=>{const h=String(row.hora_inicio).slice(0,5);if(!dias[row.fecha])dias[row.fecha]=[];dias[row.fecha].push({h,o:false});});
-            occ.forEach(row=>{const h=String(row.hora_inicio).slice(0,5);if(!dias[row.fecha])dias[row.fecha]=[];const e=dias[row.fecha].find(s=>s.h===h);if(e)e.o=true;else dias[row.fecha].push({h,o:true});});
-            Object.keys(dias).forEach(f=>dias[f].sort((a,b)=>a.h.localeCompare(b.h)));
-            listo=true;
-            $('estado').textContent='Las fechas resaltadas tienen horarios libres.';
-          }else{
-            listo=false;$('estado').textContent='Elegí la fecha que te gustaría y consultame disponibilidad.';
-          }
-        }catch(e){
-          listo=false;$('estado').textContent='Elegí la fecha que te gustaría y consultame disponibilidad.';
-        }
-        pintar();
-      }
-
-      $('hablar').onclick=()=>{const msg='¡Hola Ori! Quería hacerte una consulta.';location.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);};
-      $('pedir').onclick=()=>{
-        const h=listo?hora:$('horaPref').value.trim(),n=$('nombre').value.trim(),d=$('diseno').value.trim();
-        if(!h||!n){$('pedir').textContent=!h?'Elegí un horario':'Falta tu nombre';setTimeout(()=>$('pedir').textContent='Pedir este turno',1800);return;}
-        const msg='¡Hola Ori! Soy '+n+'. Quiero un turno el '+largo(sel)+' ('+h+').'+(d?'\nDiseño: '+d:'');
-        $('msg').textContent=msg;
-        $('wa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
-        $('envio').hidden=false;$('envio').scrollIntoView({behavior:'smooth',block:'center'});
+    (function () {
+      const PHONE = '5493624000122';
+      const cfg = window.ORI_NAILS_CONFIG || {};
+      const DURATIONS = cfg.duraciones || {
+        'Semipermanente': 90,
+        'Kapping': 120,
+        'Soft Gel': 150,
+        'Remoción de semipermanente': 30,
+        'Remoción de esculpida': 45,
+        'Diseños o francesitas': 30
       };
-      $('copiar').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copiar').textContent='Copiado'}catch(e){$('copiar').textContent='Mantené apretado el texto'}};
-      $('mAnt').onclick=()=>{mes.setMonth(mes.getMonth()-1);cargarMes(mes.getFullYear(),mes.getMonth());};
-      $('mSig').onclick=()=>{mes.setMonth(mes.getMonth()+1);cargarMes(mes.getFullYear(),mes.getMonth());};
-      const paso=d=>$('gal').scrollBy({left:d*$('gal').clientWidth*.84,behavior:'smooth'});
-      $('prev').onclick=()=>paso(-1);$('next').onclick=()=>paso(1);
+      const FIXED_TIMES = ['09:00', '11:00', '14:00', '16:00', '18:00'];
+      const sb = (cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase)
+        ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey)
+        : null;
 
-      pintar();
-      cargarMes(mes.getFullYear(),mes.getMonth());
+      const serviceBtns = Array.from(document.querySelectorAll('[data-service-btn]'));
+      const addonBtns = Array.from(document.querySelectorAll('[data-addon-btn]'));
+      const timeSlotsContainer = document.getElementById('time-slots');
+      const summaryLabel = document.getElementById('summary-label');
+      const summaryTotal = document.getElementById('summary-total');
+      const summaryDate = document.getElementById('summary-date');
+      const whatsappCta = document.getElementById('whatsapp-cta');
+      const availabilityStatus = document.getElementById('availability-status');
+
+      const calMonthLabel = document.getElementById('cal-month-label');
+      const calDaysGrid = document.getElementById('cal-days-grid');
+      const calPrevBtn = document.getElementById('cal-prev');
+      const calNextBtn = document.getElementById('cal-next');
+      const calSelectedText = document.getElementById('cal-selected-text');
+
+      // Cache by month key ('YYYY-MM'):
+      // { hasPublished: boolean, disp: { 'YYYY-MM-DD': ['09:00', ...] }, busy: { 'YYYY-MM-DD': [{ startMin, endMin }] } }
+      const agendaByMonth = {};
+      const loadingMonths = {};
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function toISODate(date) {
+        return date.getFullYear() + '-' + pad2(date.getMonth() + 1) + '-' + pad2(date.getDate());
+      }
+
+      function timeToMin(t) {
+        const parts = String(t).slice(0, 5).split(':').map(Number);
+        return parts[0] * 60 + parts[1];
+      }
+
+      function getEstimatedDuration() {
+        let total = 0;
+        serviceBtns.forEach(function (b) {
+          if (b.getAttribute('aria-pressed') === 'true') {
+            total += Number(DURATIONS[b.dataset.name] || 90);
+          }
+        });
+        addonBtns.forEach(function (b) {
+          if (b.getAttribute('aria-pressed') === 'true') {
+            total += Number(DURATIONS[b.dataset.name] || 30);
+          }
+        });
+        return total > 0 ? total : 60;
+      }
+
+      function formatDurationShort(min) {
+        const h = Math.floor(min / 60);
+        const m = min % 60;
+        if (h === 0) return m + ' min';
+        if (m === 0) return h + ' h';
+        return h + ' h ' + m + ' min';
+      }
+
+      function getMonthKey(year, month) {
+        return year + '-' + pad2(month + 1);
+      }
+
+      function getMonthData(iso) {
+        return agendaByMonth[iso.slice(0, 7)] || null;
+      }
+
+      function getBusyForDate(iso) {
+        const m = getMonthData(iso);
+        return (m && m.busy && m.busy[iso]) ? m.busy[iso] : [];
+      }
+
+      function getSlotsForDate(iso) {
+        const m = getMonthData(iso);
+        if (m && m.hasPublished) {
+          return (m.disp && m.disp[iso]) ? m.disp[iso] : [];
+        }
+        return FIXED_TIMES;
+      }
+
+      function hasPublishedInMonth(iso) {
+        const m = getMonthData(iso);
+        return Boolean(m && m.hasPublished);
+      }
+
+      function isSlotBusy(iso, timeStr, durationMin) {
+        if (timeStr === 'A convenir') return false;
+        const blocks = getBusyForDate(iso);
+        if (blocks.length === 0) return false;
+        const start = timeToMin(timeStr);
+        const end = start + durationMin;
+        return blocks.some(function (b) {
+          return start < b.endMin && end > b.startMin;
+        });
+      }
+
+      function getDayFreeSlotsCount(iso, durationMin) {
+        const slots = getSlotsForDate(iso);
+        return slots.filter(function (t) {
+          return !isSlotBusy(iso, t, durationMin);
+        }).length;
+      }
+
+      function ensureValidSelectedTime() {
+        if (!selectedDate) return;
+        const iso = toISODate(selectedDate);
+        const dur = getEstimatedDuration();
+        const slots = getSlotsForDate(iso);
+        if (selectedTime === 'A convenir') return;
+        if (slots.indexOf(selectedTime) === -1 || isSlotBusy(iso, selectedTime, dur)) {
+          const firstFree = slots.find(function (t) {
+            return !isSlotBusy(iso, t, dur);
+          });
+          selectedTime = firstFree || 'A convenir';
+        }
+      }
+
+      async function fetchMonthAvailability(year, month) {
+        if (!sb) return;
+        const key = getMonthKey(year, month);
+        if (agendaByMonth[key] || loadingMonths[key]) return;
+        loadingMonths[key] = true;
+
+        const desde = key + '-01';
+        const lastDay = new Date(year, month + 1, 0).getDate();
+        const hasta = key + '-' + pad2(lastDay);
+
+        try {
+          const res = await sb.rpc('obtener_agenda_publica', {
+            p_desde: desde,
+            p_hasta: hasta
+          });
+
+          if (!res.error && res.data && typeof res.data === 'object') {
+            const dispMap = {};
+            const dispList = Array.isArray(res.data.disponibles) ? res.data.disponibles : [];
+            dispList.forEach(function (row) {
+              const hhmm = String(row.hora_inicio).slice(0, 5);
+              if (!dispMap[row.fecha]) dispMap[row.fecha] = [];
+              if (dispMap[row.fecha].indexOf(hhmm) === -1) dispMap[row.fecha].push(hhmm);
+            });
+            Object.keys(dispMap).forEach(function (f) { dispMap[f].sort(); });
+
+            const busyMap = {};
+            const busyList = Array.isArray(res.data.ocupados) ? res.data.ocupados : [];
+            busyList.forEach(function (row) {
+              const s = timeToMin(row.hora_inicio);
+              const e = s + Number(row.duracion_min || 60);
+              if (!busyMap[row.fecha]) busyMap[row.fecha] = [];
+              busyMap[row.fecha].push({ startMin: s, endMin: e });
+            });
+
+            agendaByMonth[key] = {
+              hasPublished: dispList.length > 0,
+              disp: dispMap,
+              busy: busyMap
+            };
+          } else {
+            // Fallback to previous RPC if schema v2 isn't executed yet
+            const fb = await sb.rpc('obtener_horarios_ocupados', {
+              p_desde: desde,
+              p_hasta: hasta
+            });
+            if (!fb.error && Array.isArray(fb.data)) {
+              const busyMap = {};
+              fb.data.forEach(function (row) {
+                const s = timeToMin(row.hora_inicio);
+                const e = s + Number(row.duracion_min || 60);
+                if (!busyMap[row.fecha]) busyMap[row.fecha] = [];
+                busyMap[row.fecha].push({ startMin: s, endMin: e });
+              });
+              agendaByMonth[key] = { hasPublished: false, disp: {}, busy: busyMap };
+            }
+          }
+        } catch (e) {
+          // Graceful fallback: keep slots selectable if network fails
+        } finally {
+          loadingMonths[key] = false;
+          ensureValidSelectedTime();
+          renderCalendar();
+          updateTimeStyles();
+          updateSummary();
+        }
+      }
+
+      const MONTHS_ES = [
+        'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+        'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
+      ];
+      const MONTHS_SHORT_ES = [
+        'ene', 'feb', 'mar', 'abr', 'may', 'jun',
+        'jul', 'ago', 'sep', 'oct', 'nov', 'dic'
+      ];
+      const DAYS_ES = [
+        'Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'
+      ];
+      const DAYS_SHORT_ES = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      // Default to today (open every day)
+      let defaultDate = new Date(today);
+
+      let selectedDate = defaultDate;
+      let viewYear = selectedDate.getFullYear();
+      let viewMonth = selectedDate.getMonth();
+      let selectedTime = '14:00';
+
+      function isSameDay(a, b) {
+        return a && b &&
+          a.getFullYear() === b.getFullYear() &&
+          a.getMonth() === b.getMonth() &&
+          a.getDate() === b.getDate();
+      }
+
+      function formatLongDate(date) {
+        return DAYS_ES[date.getDay()] + ' ' + date.getDate() + ' de ' + MONTHS_ES[date.getMonth()];
+      }
+
+      function formatShortDate(date) {
+        return DAYS_SHORT_ES[date.getDay()] + ' ' + date.getDate() + ' ' + MONTHS_SHORT_ES[date.getMonth()];
+      }
+
+      function formatTimeText(time) {
+        return time === 'A convenir' ? 'horario a convenir' : time + ' hs';
+      }
+
+      function formatARS(num) {
+        return '$' + num.toLocaleString('es-AR');
+      }
+
+      function renderCalendar() {
+        calMonthLabel.textContent = MONTHS_ES[viewMonth] + ' ' + viewYear;
+
+        const isCurrentMonth = viewYear === today.getFullYear() && viewMonth === today.getMonth();
+        calPrevBtn.disabled = isCurrentMonth;
+
+        calDaysGrid.innerHTML = '';
+
+        const firstDayOfMonth = new Date(viewYear, viewMonth, 1);
+        // Monday = 0 ... Sunday = 6
+        const startOffset = (firstDayOfMonth.getDay() + 6) % 7;
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+        for (let i = 0; i < startOffset; i++) {
+          const empty = document.createElement('span');
+          empty.setAttribute('aria-hidden', 'true');
+          calDaysGrid.appendChild(empty);
+        }
+
+        const estDur = getEstimatedDuration();
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dateObj = new Date(viewYear, viewMonth, day);
+          const iso = toISODate(dateObj);
+          const isPast = dateObj < today;
+          const isDisabled = isPast;
+          const isSelected = isSameDay(dateObj, selectedDate);
+          const published = hasPublishedInMonth(iso);
+          const daySlots = getSlotsForDate(iso);
+          const freeCount = getDayFreeSlotsCount(iso, estDur);
+          const busyBlocks = getBusyForDate(iso);
+          const hasAnyBusy = busyBlocks.length > 0;
+          const allBusy = published ? (daySlots.length > 0 && freeCount === 0) : (hasAnyBusy && freeCount === 0);
+          const noSlotsPublished = published && daySlots.length === 0;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-label', formatLongDate(dateObj) + (allBusy ? ' (sin horarios libres)' : (noSlotsPublished ? ' (sin horarios publicados)' : '')));
+
+          const numSpan = document.createElement('span');
+          numSpan.textContent = String(day);
+          numSpan.className = 'leading-none';
+          btn.appendChild(numSpan);
+
+          if (!isDisabled) {
+            if (published && freeCount > 0) {
+              const dot = document.createElement('span');
+              dot.setAttribute('aria-hidden', 'true');
+              dot.className = isSelected
+                ? 'w-1.5 h-1.5 rounded-full mt-0.5 bg-green-300'
+                : 'w-1.5 h-1.5 rounded-full mt-0.5 bg-success';
+              btn.appendChild(dot);
+            } else if (allBusy) {
+              const dot = document.createElement('span');
+              dot.setAttribute('aria-hidden', 'true');
+              dot.className = 'w-1.5 h-1.5 rounded-full mt-0.5 bg-error';
+              btn.appendChild(dot);
+            } else if (!published && hasAnyBusy) {
+              const dot = document.createElement('span');
+              dot.setAttribute('aria-hidden', 'true');
+              dot.className = isSelected
+                ? 'w-1.5 h-1.5 rounded-full mt-0.5 bg-accent'
+                : 'w-1.5 h-1.5 rounded-full mt-0.5 bg-secondary';
+              btn.appendChild(dot);
+            }
+          }
+
+          if (isDisabled) {
+            btn.disabled = true;
+            btn.setAttribute('aria-disabled', 'true');
+            btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed flex flex-col items-center justify-center';
+          } else if (isSelected) {
+            btn.setAttribute('aria-pressed', 'true');
+            btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums bg-primary text-on-primary border border-primary transition-colors duration-state-change flex flex-col items-center justify-center';
+          } else if (allBusy || noSlotsPublished) {
+            btn.setAttribute('aria-pressed', 'false');
+            btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums bg-surface-container-low text-on-surface-variant border border-outline-variant/60 transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container flex flex-col items-center justify-center';
+          } else {
+            btn.setAttribute('aria-pressed', 'false');
+            btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container flex flex-col items-center justify-center';
+          }
+
+          if (!isDisabled) {
+            btn.addEventListener('click', function () {
+              selectedDate = dateObj;
+              ensureValidSelectedTime();
+              renderCalendar();
+              updateTimeStyles();
+              updateSummary();
+            });
+          }
+
+          calDaysGrid.appendChild(btn);
+        }
+      }
+
+      function updateTimeStyles() {
+        const iso = selectedDate ? toISODate(selectedDate) : '';
+        const estDur = getEstimatedDuration();
+        const published = iso ? hasPublishedInMonth(iso) : false;
+        const slots = iso ? getSlotsForDate(iso) : FIXED_TIMES;
+
+        if (availabilityStatus) {
+          availabilityStatus.textContent = sb ? ('Estimado: ' + formatDurationShort(estDur)) : '';
+        }
+
+        timeSlotsContainer.innerHTML = '';
+
+        if (published && slots.length === 0) {
+          const note = document.createElement('p');
+          note.className = 'col-span-3 text-center text-body-md text-on-surface-variant py-gutter-xs';
+          note.textContent = 'No hay horarios publicados para este día.';
+          timeSlotsContainer.appendChild(note);
+        } else {
+          slots.forEach(function (t) {
+            const busy = iso ? isSlotBusy(iso, t, estDur) : false;
+            const active = !busy && t === selectedTime;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.timeBtn = '';
+            btn.dataset.time = t;
+            btn.disabled = busy;
+            btn.setAttribute('aria-disabled', busy ? 'true' : 'false');
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+
+            if (busy) {
+              btn.innerHTML = '<span class="line-through">' + t + ' hs</span><span class="block text-[10px] font-body leading-tight">Ocupado</span>';
+              btn.className = 'time-option rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant px-gutter-sm py-1 font-price text-body-md tabular-nums opacity-50 cursor-not-allowed leading-tight';
+            } else if (active) {
+              btn.textContent = t + ' hs';
+              btn.className = 'time-option rounded-full border border-primary bg-primary text-on-primary px-gutter-sm py-gutter-xs font-price text-body-md tabular-nums transition-colors duration-state-change';
+            } else {
+              btn.textContent = t + ' hs';
+              btn.className = 'time-option rounded-full border border-outline-variant bg-surface text-on-surface px-gutter-sm py-gutter-xs font-price text-body-md tabular-nums transition-colors duration-state-change hover:bg-surface-container';
+            }
+
+            btn.addEventListener('click', function () {
+              if (btn.disabled) return;
+              selectedTime = t;
+              updateTimeStyles();
+              updateSummary();
+            });
+            timeSlotsContainer.appendChild(btn);
+          });
+        }
+
+        // Always keep "A convenir" option
+        const convActive = selectedTime === 'A convenir';
+        const convBtn = document.createElement('button');
+        convBtn.type = 'button';
+        convBtn.dataset.timeBtn = '';
+        convBtn.dataset.time = 'A convenir';
+        convBtn.setAttribute('aria-pressed', convActive ? 'true' : 'false');
+        convBtn.textContent = 'A convenir';
+        convBtn.className = convActive
+          ? 'time-option rounded-full border border-primary bg-primary text-on-primary px-gutter-sm py-gutter-xs font-body text-body-md transition-colors duration-state-change'
+          : 'time-option rounded-full border border-outline-variant bg-surface text-on-surface px-gutter-sm py-gutter-xs font-body text-body-md transition-colors duration-state-change hover:bg-surface-container';
+        convBtn.addEventListener('click', function () {
+          selectedTime = 'A convenir';
+          updateTimeStyles();
+          updateSummary();
+        });
+        timeSlotsContainer.appendChild(convBtn);
+      }
+
+      function updateServiceStyles() {
+        serviceBtns.forEach(function (btn) {
+          const active = btn.getAttribute('aria-pressed') === 'true';
+          const check = btn.querySelector('.service-check');
+          btn.classList.toggle('border-primary', active);
+          btn.classList.toggle('bg-primary-container', active);
+          btn.classList.toggle('border-outline-variant', !active);
+          btn.classList.toggle('bg-surface', !active);
+          if (check) {
+            check.classList.toggle('bg-primary', active);
+            check.classList.toggle('text-on-primary', active);
+            check.classList.toggle('border', !active);
+            check.classList.toggle('border-outline', !active);
+            check.classList.toggle('text-transparent', !active);
+          }
+        });
+      }
+
+      function updateAddonStyles() {
+        addonBtns.forEach(function (btn) {
+          const active = btn.getAttribute('aria-pressed') === 'true';
+          const check = btn.querySelector('.addon-check');
+          btn.classList.toggle('bg-primary-container', active);
+          if (check) {
+            check.classList.toggle('bg-primary', active);
+            check.classList.toggle('text-on-primary', active);
+            check.classList.toggle('border-primary', active);
+            check.classList.toggle('border-outline', !active);
+            check.classList.toggle('text-transparent', !active);
+          }
+        });
+      }
+
+      function updateSummary() {
+        const selectedServices = serviceBtns.filter(function (b) {
+          return b.getAttribute('aria-pressed') === 'true';
+        });
+        const selectedAddons = addonBtns.filter(function (b) {
+          return b.getAttribute('aria-pressed') === 'true';
+        });
+
+        const dateLong = selectedDate ? formatLongDate(selectedDate) : '';
+        const dateShort = selectedDate ? formatShortDate(selectedDate) : '';
+        const timeStr = formatTimeText(selectedTime);
+
+        if (selectedDate) {
+          calSelectedText.textContent = 'Turno elegido: ' + dateLong + ' · ' + timeStr;
+          summaryDate.textContent = '· ' + dateShort + ' · ' + (selectedTime === 'A convenir' ? 'A convenir' : selectedTime + ' hs');
+        } else {
+          calSelectedText.textContent = 'Elegí un día disponible en el calendario';
+          summaryDate.textContent = '';
+        }
+
+        let total = 0;
+        let hasVariable = false;
+        const names = [];
+
+        selectedServices.forEach(function (b) {
+          total += Number(b.dataset.price || 0);
+          names.push(b.dataset.name);
+        });
+
+        selectedAddons.forEach(function (b) {
+          total += Number(b.dataset.price || 0);
+          if (b.dataset.prefix) hasVariable = true;
+          names.push(b.dataset.name);
+        });
+
+        if (names.length === 0) {
+          summaryLabel.textContent = 'Elegí un servicio';
+          summaryTotal.textContent = 'Consulta';
+          const msg = selectedDate
+            ? 'Hola Ori! Quería consultar por turnos disponibles para el ' + dateLong + ' (' + timeStr + ').'
+            : 'Hola Ori! Quería consultar por turnos disponibles.';
+          whatsappCta.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg);
+          return;
+        }
+
+        summaryLabel.textContent = names.join(' + ');
+        summaryTotal.textContent = (hasVariable ? 'Desde ' : '') + formatARS(total);
+
+        const whenPart = selectedDate
+          ? ' para el ' + dateLong + ' (' + timeStr + ')'
+          : '';
+        const msg =
+          'Hola Ori! Quiero reservar un turno para: ' +
+          names.join(' + ') +
+          ' (' +
+          (hasVariable ? 'desde ' : '') +
+          formatARS(total) +
+          ')' +
+          whenPart +
+          '. ¿Tenés disponibilidad?';
+        whatsappCta.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg);
+      }
+
+      calPrevBtn.addEventListener('click', function () {
+        if (viewYear === today.getFullYear() && viewMonth === today.getMonth()) return;
+        viewMonth -= 1;
+        if (viewMonth < 0) {
+          viewMonth = 11;
+          viewYear -= 1;
+        }
+        renderCalendar();
+        fetchMonthAvailability(viewYear, viewMonth);
+      });
+
+      calNextBtn.addEventListener('click', function () {
+        viewMonth += 1;
+        if (viewMonth > 11) {
+          viewMonth = 0;
+          viewYear += 1;
+        }
+        renderCalendar();
+        fetchMonthAvailability(viewYear, viewMonth);
+      });
+
+      serviceBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const wasActive = btn.getAttribute('aria-pressed') === 'true';
+          serviceBtns.forEach(function (other) {
+            other.setAttribute('aria-pressed', 'false');
+          });
+          if (!wasActive) {
+            btn.setAttribute('aria-pressed', 'true');
+          }
+          ensureValidSelectedTime();
+          updateServiceStyles();
+          renderCalendar();
+          updateTimeStyles();
+          updateSummary();
+        });
+      });
+
+      addonBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const wasActive = btn.getAttribute('aria-pressed') === 'true';
+          const group = btn.dataset.group;
+          if (group === 'remocion') {
+            addonBtns.forEach(function (other) {
+              if (other.dataset.group === 'remocion' && other !== btn) {
+                other.setAttribute('aria-pressed', 'false');
+              }
+            });
+          }
+          btn.setAttribute('aria-pressed', wasActive ? 'false' : 'true');
+          ensureValidSelectedTime();
+          updateAddonStyles();
+          renderCalendar();
+          updateTimeStyles();
+          updateSummary();
+        });
+      });
+
+      renderCalendar();
+      updateTimeStyles();
+      updateServiceStyles();
+      updateAddonStyles();
+      updateSummary();
+      fetchMonthAvailability(viewYear, viewMonth);
     })();
   </script>
-</body>
-</html>
+
+
+<div data-snapdom-internal="" id="snapdom-sandbox" data-snapdom-sandbox="true" aria-hidden="true" style="position: absolute; left: -9999px; top: -9999px; width: 0px; height: 0px; overflow: hidden;"></div></body></html>
