@@ -1130,6 +1130,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           renderCalendar();
           updateTimeStyles();
           updateSummary();
+
+          // Bajá al Paso 2 (remociones / diseños) tras elegir un servicio
+          const pasos = document.querySelectorAll('.font-label.text-label-sm.uppercase.text-secondary');
+          const paso2 = Array.from(pasos).find(function (p) {
+            return p.textContent && p.textContent.indexOf('Paso 2') >= 0;
+          });
+          if (paso2) {
+            paso2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         });
       });
 
