@@ -404,6 +404,11 @@
           </div>
           <p class="text-[10px] text-muted-foreground">Si lo completás, este precio se muestra en la landing en lugar del normal.</p>
         </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">Duración (minutos)</span>
+          <input id="precio-duracion" type="number" min="15" step="15" value="60"
+            class="rounded-xl border border-outline-variant bg-surface px-3.5 py-2.5 text-base font-mono focus:border-primary focus:ring-primary">
+        </label>
         <label class="flex items-center gap-2">
           <input id="precio-activo" type="checkbox" checked
             class="rounded border-outline-variant text-primary focus:ring-primary">
@@ -886,7 +891,8 @@
           const left = el('div', 'flex flex-col min-w-0');
           left.appendChild(el('div', 'font-mono text-sm font-bold text-on-surface truncate', p.nombre));
           const precioMostrar = p.precio_promocional ? `Promo: $${Number(p.precio_promocional).toLocaleString('es-AR')}` : `Normal: $${Number(p.precio).toLocaleString('es-AR')}`;
-          left.appendChild(el('div', `text-xs ${p.tipo === 'servicio' ? 'text-primary' : 'text-secondary'}`, `${p.tipo} · ${p.grupo || '-'} · ${precioMostrar}`));
+          const durMostrar = p.duracion_min ? ` · ${p.duracion_min} min` : '';
+          left.appendChild(el('div', `text-xs ${p.tipo === 'servicio' ? 'text-primary' : 'text-secondary'}`, `${p.tipo} · ${p.grupo || '-'} · ${precioMostrar}${durMostrar}`));
           const right = el('div', 'flex items-center gap-1 shrink-0');
           const editar = el('button', 'w-8 h-8 rounded-full border border-outline-variant bg-surface flex items-center justify-center text-on-surface-variant hover:bg-surface-container', '');
           editar.appendChild(el('span', 'material-symbols-outlined text-xs', 'edit'));
@@ -959,6 +965,7 @@
       }
 
       function abrirModalPrecio(p = null) {
+        const precioDuracion = document.getElementById('precio-duracion');
         if (p) {
           modalPrecioTitulo.textContent = 'Editar precio';
           precioId.value = p.id;
@@ -967,6 +974,7 @@
           precioGrupo.value = p.grupo || '';
           precioValor.value = Number(p.precio);
           document.getElementById('precio-promo').value = p.precio_promocional ? Number(p.precio_promocional) : '';
+          precioDuracion.value = p.duracion_min || 60;
           precioActivo.checked = p.activo;
         } else {
           modalPrecioTitulo.textContent = 'Nuevo precio';
@@ -976,6 +984,7 @@
           precioGrupo.value = '';
           precioValor.value = '';
           document.getElementById('precio-promo').value = '';
+          precioDuracion.value = '60';
           precioActivo.checked = true;
         }
         precioGrupo.disabled = precioTipo.value !== 'addon';
@@ -1585,6 +1594,7 @@
           grupo: precioTipo.value === 'addon' ? (precioGrupo.value.trim() || null) : null,
           precio: Number(precioValor.value),
           precio_promocional: document.getElementById('precio-promo').value ? Number(document.getElementById('precio-promo').value) : null,
+          duracion_min: Number(document.getElementById('precio-duracion').value) || 60,
           activo: precioActivo.checked,
         };
         const id = precioId.value;

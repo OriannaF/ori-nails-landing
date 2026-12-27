@@ -501,6 +501,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         'Remoción de esculpida': null,
         'Diseños o francesitas': null
       };
+      const DURACIONES_SERVICIOS = {
+        'Semipermanente': 90,
+        'Kapping': 120,
+        'Soft Gel': 150,
+        'Remoción de semipermanente': 30,
+        'Remoción de esculpida': 45,
+        'Diseños o francesitas': 30
+      };
       const PRECIO_PREFIX = {
         'Diseños o francesitas': 'Desde '
       };
@@ -558,12 +566,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         let total = 0;
         serviceBtns.forEach(function (b) {
           if (b.getAttribute('aria-pressed') === 'true') {
-            total += Number(DURATIONS[b.dataset.name] || 90);
+            total += Number(DURACIONES_SERVICIOS[b.dataset.name] || 90);
           }
         });
         addonBtns.forEach(function (b) {
           if (b.getAttribute('aria-pressed') === 'true') {
-            total += Number(DURATIONS[b.dataset.name] || 30);
+            total += Number(DURACIONES_SERVICIOS[b.dataset.name] || 30);
           }
         });
         return total > 0 ? total : 60;
@@ -758,6 +766,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             res.data.forEach(function (p) {
               PRECIOS[p.nombre] = Number(p.precio) || 0;
               PRECIOS_PROMO[p.nombre] = p.precio_promocional ? Number(p.precio_promocional) : null;
+              if (p.duracion_min) DURACIONES_SERVICIOS[p.nombre] = Number(p.duracion_min);
             });
           }
         } catch (e) {
@@ -793,8 +802,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const precioPromo = PRECIOS_PROMO[nombre];
           const prefix = PRECIO_PREFIX[nombre] ? PRECIO_PREFIX[nombre] : '';
           if (el) {
-            if (precioPromo !== null && precioPromo !== undefined) {
-              el.innerHTML = prefix + formatARS(precioPromo) + '<span class="font-body text-body-md text-success ml-1 text-xs"> (promo)</span>';
+            if (precioPromo !== null && precioPromo !== undefined && precioPromo > 0 && precioPromo !== precioNormal) {
+              el.innerHTML =
+                prefix + formatARS(precioPromo) +
+                '<div class="text-[10px] line-through text-on-surface-variant mt-0.5">' + prefix + formatARS(precioNormal) + '</div>';
             } else {
               el.textContent = prefix + formatARS(precioNormal);
             }
