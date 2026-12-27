@@ -20,7 +20,11 @@ create table if not exists public.turnos (
 create index if not exists idx_turnos_fecha_hora
   on public.turnos (fecha, hora_inicio);
 
--- 2. Seguridad por fila (RLS): nadie público puede leer ni escribir la tabla
+-- 2. Permisos y seguridad por fila (RLS): nadie público puede leer ni escribir la tabla
+grant usage on schema public to authenticated;
+revoke all on table public.turnos from public, anon;
+grant select, insert, update, delete on table public.turnos to authenticated;
+
 alter table public.turnos enable row level security;
 
 drop policy if exists "turnos_owner_all" on public.turnos;
