@@ -496,7 +496,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const PRECIO_PREFIX = {
         'Diseños o francesitas': 'Desde '
       };
-      const PROMO_APLICADA = { codigo: null, tipo: null, valor: 0, descripcion: '' };
+      const PROMO_APLICADA = { codigo: null, precio_promocional: null, descuento_porcentaje: null, descripcion: '' };
 
       const serviceBtns = Array.from(document.querySelectorAll('[data-service-btn]'));
       const addonBtns = Array.from(document.querySelectorAll('[data-addon-btn]'));
@@ -792,17 +792,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return p;
       }
 
-      function calcularDescuento(subtotal) {
-        if (!PROMO_APLICADA.codigo) return 0;
-        if (PROMO_APLICADA.tipo === 'porcentaje') {
-          return Math.round(subtotal * (Number(PROMO_APLICADA.valor) / 100));
-        }
-        if (PROMO_APLICADA.tipo === 'monto_fijo') {
-          return Math.min(Number(PROMO_APLICADA.valor), subtotal);
-        }
-        return 0;
-      }
-
       function renderCalendar() {
         calMonthLabel.textContent = MONTHS_ES[viewMonth] + ' ' + viewYear;
 
@@ -1021,8 +1010,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           names.push(b.dataset.name);
         });
 
-        const descuento = calcularDescuento(total);
-        const totalConDescuento = Math.max(0, total - descuento);
+        let totalFinal = total;
+        let descuentoAplicado = 0;
+        let promoTexto = '';
+
+        if (PROMO_APLICADA.codigo) {
+          if (PROMO_APLICADA.precio_promocional !== null && PROMO_APLICADA.precio_promocional > 0) {
+            totalFinal = PROMO_APLICADA.precio_promocional;
+            descuentoAplicado = Math.max(0, total - totalFinal);
+            promoTexto = 'Precio promocional: $' + totalFinal.toLocaleString('es-AR');
+          } else if (PROMO_APLICADA.descuento_porcentaje !== null && PROMO_APLICADA.descuento_porcentaje > 0) {
+            descuentoAplicado = Math.round(total * (PROMO_APLICADA.descuento_porcentaje / 100));
+            totalFinal = Math.max(0, total - descuentoAplicado);
+            promoTexto = 'Descuento ' + PROMO_APLICADA.descuento_porcentaje + '% aplicado';
+          }
+        }
 
         if (names.length === 0) {
           summaryLabel.textContent = 'Elegí un servicio';
@@ -1036,11 +1038,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
 
         summaryLabel.textContent = names.join(' + ');
-        summaryTotal.textContent = (hasVariable ? 'Desde ' : '') + formatARS(totalConDescuento);
+        summaryTotal.textContent = (hasVariable ? 'Desde ' : '') + formatARS(totalFinal);
         summaryPromo.hidden = true;
 
-        if (descuento > 0) {
-          summaryPromo.textContent = 'Descuento aplicado: -' + formatARS(descuento);
+        if (descuentoAplicado > 0) {
+          summaryPromo.textContent = promoTexto + ' (-' + formatARS(descuentoAplicado) + ')';
           summaryPromo.hidden = false;
         }
 
@@ -1052,12 +1054,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           names.join(' + ') +
           ' (' +
           (hasVariable ? 'desde ' : '') +
-          formatARS(totalConDescuento) +
+          formatARS(totalFinal) +
           ')' +
           whenPart +
           '. ¿Tenés disponibilidad?';
         if (PROMO_APLICADA.codigo) {
-          msg += '\nCódigo promocional: ' + PROMO_APLICADA.codigo + ' (-' + formatARS(descuento) + ')';
+          msg += '\nCódigo promocional: ' + PROMO_APLICADA.codigo + ' (-' + formatARS(descuentoAplicado) + ')';
         }
         whatsappCta.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg);
       }
@@ -1131,13 +1133,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           return;
         }
         PROMO_APLICADA.codigo = p.codigo;
-        PROMO_APLICADA.tipo = p.tipo_descuento;
-        PROMO_APLICADA.valor = Number(p.valor);
+        PROMO_APLICADA.precio_promocional = p.precio_promocional ? Number(p.precio_promocional) : null;
+        PROMO_APLICADA.descuento_porcentaje = p.descuento_porcentaje ? Number(p.descuento_porcentaje) : null;
         PROMO_APLICADA.descripcion = p.descripcion || '';
         promoCodigo.hidden = true;
         promoAplicar.hidden = true;
         promoClear.hidden = false;
-        promoMensaje.textContent = 'Promoción aplicada: ' + (p.descripcion || p.codigo);
+        const etiqueta = p.precio_promocional ? 'Precio promo: $' + Number(p.precio_promocional).toLocaleString('es-AR') : (p.descuento_porcentaje ? p.descuento_porcentaje + '% off' : p.codigo);
+        promoMensaje.textContent = 'Promoción aplicada: ' + (p.descripcion || etiqueta);
         promoMensaje.className = 'text-[11px] leading-none text-success';
         updateSummary();
       });
@@ -1145,8 +1148,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       // Promoción: quitar
       promoClear.addEventListener('click', function () {
         PROMO_APLICADA.codigo = null;
-        PROMO_APLICADA.tipo = null;
-        PROMO_APLICADA.valor = 0;
+        PROMO_APLICADA.precio_promocional = null;
+        PROMO_APLICADA.descuento_porcentaje = null;
         PROMO_APLICADA.descripcion = '';
         promoCodigo.hidden = false;
         promoAplicar.hidden = false;
