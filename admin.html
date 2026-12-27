@@ -303,7 +303,7 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="vendor/supabase.js"></script>
   <script src="config.js?v=2"></script>
   <script>
     (function () {
@@ -315,8 +315,13 @@
       const appView = document.getElementById('app-view');
       const toastEl = document.getElementById('toast');
 
-      if (!configured || !window.supabase) {
+      if (!configured) {
         setupView.hidden = false;
+        return;
+      }
+
+      if (!window.supabase) {
+        showToast('No se pudo cargar la librería de turnos. Recargá la página.', true);
         return;
       }
 
