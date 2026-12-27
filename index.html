@@ -183,7 +183,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Servicios principales (selección única o deseleccionable) -->
         <ul id="services-list" data-component-id="list-interactive-2" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-gutter-sm">
           <li>
-            <button type="button" data-service-btn="" data-name="Semipermanente" data-price="12000" aria-pressed="true" class="service-option w-full text-left rounded-md border border-primary bg-primary-container p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+            <button type="button" data-service-btn="" data-name="Semipermanente" aria-pressed="true" class="service-option w-full text-left rounded-md border border-primary bg-primary-container p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
               <div class="flex items-center gap-gutter-md">
                 <span class="service-check inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary text-on-primary shrink-0">
                   <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
@@ -193,12 +193,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Esmaltado duradero sobre uña natural</span>
                 </div>
               </div>
-              <span class="font-price text-price-md text-on-primary-container tabular-nums shrink-0" data-design-text-token="price-md">$12.000</span>
+              <span id="price-semipermanente" class="font-price text-price-md text-on-primary-container tabular-nums shrink-0" data-design-text-token="price-md">$12.000</span>
             </button>
           </li>
 
           <li>
-            <button type="button" data-service-btn="" data-name="Kapping" data-price="15000" aria-pressed="false" class="service-option w-full text-left rounded-md border border-outline-variant bg-surface p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+            <button type="button" data-service-btn="" data-name="Kapping" aria-pressed="false" class="service-option w-full text-left rounded-md border border-outline-variant bg-surface p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
               <div class="flex items-center gap-gutter-md">
                 <span class="service-check inline-flex items-center justify-center w-6 h-6 rounded-full border border-outline text-transparent shrink-0">
                   <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
@@ -208,12 +208,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Baño protector para fortalecer tus uñas</span>
                 </div>
               </div>
-              <span class="font-price text-price-md text-on-surface tabular-nums shrink-0" data-design-text-token="price-md">$15.000</span>
+              <span id="price-kapping" class="font-price text-price-md text-on-surface tabular-nums shrink-0" data-design-text-token="price-md">$15.000</span>
             </button>
           </li>
 
           <li>
-            <button type="button" data-service-btn="" data-name="Soft Gel" data-price="25000" aria-pressed="false" class="service-option w-full text-left rounded-md border border-outline-variant bg-surface p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+            <button type="button" data-service-btn="" data-name="Soft Gel" aria-pressed="false" class="service-option w-full text-left rounded-md border border-outline-variant bg-surface p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
               <div class="flex items-center gap-gutter-md">
                 <span class="service-check inline-flex items-center justify-center w-6 h-6 rounded-full border border-outline text-transparent shrink-0">
                   <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
@@ -223,7 +223,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Extensión liviana y natural</span>
                 </div>
               </div>
-              <span class="font-price text-price-md text-on-surface tabular-nums shrink-0" data-design-text-token="price-md">$25.000</span>
+              <span id="price-softgel" class="font-price text-price-md text-on-surface tabular-nums shrink-0" data-design-text-token="price-md">$25.000</span>
             </button>
           </li>
         </ul>
@@ -249,7 +249,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y divide-outline-variant border-y border-outline-variant">
             <li>
-              <button type="button" data-addon-btn="" data-group="remocion" data-name="Remoción de semipermanente" data-price="3000" data-prefix="" aria-pressed="false" class="addon-option w-full text-left py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-md rounded-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+              <button type="button" data-addon-btn="" data-group="remocion" data-name="Remoción de semipermanente" aria-pressed="false" class="addon-option w-full text-left py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-md rounded-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
                 <div class="flex items-center gap-gutter-md">
                   <span class="addon-check inline-flex items-center justify-center w-5 h-5 rounded-sm border border-outline text-transparent shrink-0">
                     <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
@@ -259,12 +259,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Retiro cuidadoso antes de tu nuevo servicio</span>
                   </div>
                 </div>
-                <span class="font-price text-price-md text-on-surface tabular-nums shrink-0" data-design-text-token="price-md">$3.000</span>
+                <span id="price-remocion-semi" class="font-price text-price-md text-on-surface tabular-nums shrink-0" data-design-text-token="price-md">$3.000</span>
               </button>
             </li>
 
             <li>
-              <button type="button" data-addon-btn="" data-group="remocion" data-name="Remoción de esculpida" data-price="5000" data-prefix="" aria-pressed="false" class="addon-option w-full text-left py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-md rounded-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+              <button type="button" data-addon-btn="" data-group="remocion" data-name="Remoción de esculpida" aria-pressed="false" class="addon-option w-full text-left py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-md rounded-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
                 <div class="flex items-center gap-gutter-md">
                   <span class="addon-check inline-flex items-center justify-center w-5 h-5 rounded-sm border border-outline text-transparent shrink-0">
                     <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
@@ -274,12 +274,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Retiro completo de acrílico, gel o soft gel</span>
                   </div>
                 </div>
-                <span class="font-price text-price-md text-on-surface tabular-nums shrink-0" data-design-text-token="price-md">$5.000</span>
+                <span id="price-remocion-esculpida" class="font-price text-price-md text-on-surface tabular-nums shrink-0" data-design-text-token="price-md">$5.000</span>
               </button>
             </li>
 
             <li>
-              <button type="button" data-addon-btn="" data-group="diseno" data-name="Diseños o francesitas" data-price="3000" data-prefix="Desde " aria-pressed="false" class="addon-option w-full text-left py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-md rounded-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+              <button type="button" data-addon-btn="" data-group="diseno" data-name="Diseños o francesitas" aria-pressed="false" class="addon-option w-full text-left py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-md rounded-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
                 <div class="flex items-center gap-gutter-md">
                   <span class="addon-check inline-flex items-center justify-center w-5 h-5 rounded-sm border border-outline text-transparent shrink-0">
                     <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
@@ -289,7 +289,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <span class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">El valor varía según la dificultad del diseño</span>
                   </div>
                 </div>
-                <span class="font-price text-price-md text-secondary tabular-nums shrink-0" data-design-text-token="price-md">Desde $3.000</span>
+                <span id="price-diseno" class="font-price text-price-md text-secondary tabular-nums shrink-0" data-design-text-token="price-md">Desde $3.000</span>
               </button>
             </li>
           </ul>
@@ -347,6 +347,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <button type="button" data-time-btn="" data-time="18:00" aria-pressed="false" class="time-option rounded-full border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-price text-body-md text-on-surface tabular-nums transition-colors duration-state-change hover:bg-surface-container">18:00 hs</button>
                 <button type="button" data-time-btn="" data-time="A convenir" aria-pressed="false" class="time-option rounded-full border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface transition-colors duration-state-change hover:bg-surface-container">A convenir</button>
               </div>
+            </div>
+
+            <!-- Código promocional -->
+            <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">
+                  Código promocional
+                </span>
+                <button id="promo-clear" hidden class="font-label text-label-sm text-error hover:underline">Quitar</button>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-gutter-sm">
+                <input id="promo-codigo" type="text" placeholder="Ingresá código" class="rounded-md border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                <button id="promo-aplicar" class="rounded-md border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface transition-colors hover:bg-surface-container">Aplicar</button>
+              </div>
+              <p id="promo-mensaje" class="text-[11px] leading-none"></p>
             </div>
 
             <!-- Resumen de fecha y hora elegida -->
@@ -437,6 +452,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span id="summary-label" class="font-body text-body-md text-on-surface-variant truncate" data-design-text-token="body-md">Semipermanente</span>
           <div class="flex items-baseline gap-gutter-sm min-w-0">
             <span id="summary-total" class="font-price text-title-md text-on-surface tabular-nums shrink-0" data-design-text-token="title-md">$12.000</span>
+            <span id="summary-promo" class="font-label text-xs text-success/80 hidden" data-design-text-token="label-sm"></span>
             <span id="summary-date" class="font-label text-label-sm text-secondary truncate" data-design-text-token="label-sm">· Lun 28 dic · 14:00 hs</span>
           </div>
         </div>
@@ -468,11 +484,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey)
         : null;
 
+      // Precios dinámicos (cargados desde Supabase)
+      const PRECIOS = {
+        'Semipermanente': 12000,
+        'Kapping': 15000,
+        'Soft Gel': 25000,
+        'Remoción de semipermanente': 3000,
+        'Remoción de esculpida': 5000,
+        'Diseños o francesitas': 3000
+      };
+      const PRECIO_PREFIX = {
+        'Diseños o francesitas': 'Desde '
+      };
+      const PROMO_APLICADA = { codigo: null, tipo: null, valor: 0, descripcion: '' };
+
       const serviceBtns = Array.from(document.querySelectorAll('[data-service-btn]'));
       const addonBtns = Array.from(document.querySelectorAll('[data-addon-btn]'));
       const timeSlotsContainer = document.getElementById('time-slots');
       const summaryLabel = document.getElementById('summary-label');
       const summaryTotal = document.getElementById('summary-total');
+      const summaryPromo = document.getElementById('summary-promo');
       const summaryDate = document.getElementById('summary-date');
       const whatsappCta = document.getElementById('whatsapp-cta');
       const availabilityStatus = document.getElementById('availability-status');
@@ -482,6 +513,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const calPrevBtn = document.getElementById('cal-prev');
       const calNextBtn = document.getElementById('cal-next');
       const calSelectedText = document.getElementById('cal-selected-text');
+
+      // Promo UI
+      const promoCodigo = document.getElementById('promo-codigo');
+      const promoAplicar = document.getElementById('promo-aplicar');
+      const promoClear = document.getElementById('promo-clear');
+      const promoMensaje = document.getElementById('promo-mensaje');
 
       // Cache by month key ('YYYY-MM'):
       // { hasPublished: boolean, disp: { 'YYYY-MM-DD': ['09:00', ...] }, busy: { 'YYYY-MM-DD': [{ startMin, endMin }] } }
@@ -499,6 +536,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function timeToMin(t) {
         const parts = String(t).slice(0, 5).split(':').map(Number);
         return parts[0] * 60 + parts[1];
+      }
+
+      function getPrice(nombre) {
+        return PRECIOS[nombre] !== undefined ? PRECIOS[nombre] : 0;
       }
 
       function getEstimatedDuration() {
@@ -697,6 +738,71 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return '$' + num.toLocaleString('es-AR');
       }
 
+      async function cargarPrecios() {
+        if (!sb) return;
+        try {
+          const res = await sb.from('precios_servicios').select('*').eq('activo', true).order('orden');
+          if (!res.error && Array.isArray(res.data)) {
+            res.data.forEach(function (p) {
+              PRECIOS[p.nombre] = Number(p.precio) || 0;
+            });
+          }
+        } catch (e) {
+          // silencioso: usa precios por defecto
+        }
+        renderPreciosEnPantalla();
+      }
+
+      async function cargarPromociones() {
+        if (!sb) return;
+        try {
+          const res = await sb.from('promociones').select('*').eq('activo', true).lte('fecha_inicio', new Date().toISOString()).gte('fecha_fin', new Date().toISOString());
+          if (!res.error && Array.isArray(res.data)) {
+            window.PROMOS_DISPONIBLES = res.data;
+          }
+        } catch (e) {
+          window.PROMOS_DISPONIBLES = [];
+        }
+      }
+
+      function renderPreciosEnPantalla() {
+        const mapId = {
+          'Semipermanente': 'price-semipermanente',
+          'Kapping': 'price-kapping',
+          'Soft Gel': 'price-softgel',
+          'Remoción de semipermanente': 'price-remocion-semi',
+          'Remoción de esculpida': 'price-remocion-esculpida',
+          'Diseños o francesitas': 'price-diseno'
+        };
+        Object.keys(mapId).forEach(function (nombre) {
+          const el = document.getElementById(mapId[nombre]);
+          const precio = getPrice(nombre);
+          const prefix = PRECIO_PREFIX[nombre] ? PRECIO_PREFIX[nombre] : '';
+          if (el) el.textContent = prefix + formatARS(precio);
+        });
+      }
+
+      function validarYAplicarPromocion(codigo) {
+        const promos = window.PROMOS_DISPONIBLES || [];
+        const ahora = new Date();
+        const p = promos.find(function (x) {
+          return x.codigo === codigo && x.activo && new Date(x.fecha_inicio) <= ahora && new Date(x.fecha_fin) >= ahora;
+        });
+        if (!p) return null;
+        return p;
+      }
+
+      function calcularDescuento(subtotal) {
+        if (!PROMO_APLICADA.codigo) return 0;
+        if (PROMO_APLICADA.tipo === 'porcentaje') {
+          return Math.round(subtotal * (Number(PROMO_APLICADA.valor) / 100));
+        }
+        if (PROMO_APLICADA.tipo === 'monto_fijo') {
+          return Math.min(Number(PROMO_APLICADA.valor), subtotal);
+        }
+        return 0;
+      }
+
       function renderCalendar() {
         calMonthLabel.textContent = MONTHS_ES[viewMonth] + ' ' + viewYear;
 
@@ -757,29 +863,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             } else if (!published && hasAnyBusy) {
               const dot = document.createElement('span');
               dot.setAttribute('aria-hidden', 'true');
-              dot.className = isSelected
-                ? 'w-1.5 h-1.5 rounded-full mt-0.5 bg-accent'
-                : 'w-1.5 h-1.5 rounded-full mt-0.5 bg-secondary';
+              dot.className = 'w-1.5 h-1.5 rounded-full mt-0.5 bg-accent';
               btn.appendChild(dot);
             }
-          }
 
-          if (isDisabled) {
-            btn.disabled = true;
-            btn.setAttribute('aria-disabled', 'true');
-            btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed flex flex-col items-center justify-center';
-          } else if (isSelected) {
-            btn.setAttribute('aria-pressed', 'true');
-            btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums bg-primary text-on-primary border border-primary transition-colors duration-state-change flex flex-col items-center justify-center';
-          } else if (allBusy || noSlotsPublished) {
-            btn.setAttribute('aria-pressed', 'false');
-            btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums bg-surface-container-low text-on-surface-variant border border-outline-variant/60 transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container flex flex-col items-center justify-center';
-          } else {
-            btn.setAttribute('aria-pressed', 'false');
-            btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container flex flex-col items-center justify-center';
-          }
-
-          if (!isDisabled) {
             btn.addEventListener('click', function () {
               selectedDate = dateObj;
               ensureValidSelectedTime();
@@ -787,6 +874,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               updateTimeStyles();
               updateSummary();
             });
+          } else {
+            btn.disabled = true;
+            btn.setAttribute('aria-disabled', 'true');
+            btn.className = 'h-10 rounded-md font-price text-body-md tabular-nums text-on-surface-variant bg-surface-container-low opacity-50 cursor-not-allowed flex flex-col items-center justify-center';
           }
 
           calDaysGrid.appendChild(btn);
@@ -920,19 +1011,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const names = [];
 
         selectedServices.forEach(function (b) {
-          total += Number(b.dataset.price || 0);
+          total += getPrice(b.dataset.name);
           names.push(b.dataset.name);
         });
 
         selectedAddons.forEach(function (b) {
-          total += Number(b.dataset.price || 0);
+          total += getPrice(b.dataset.name);
           if (b.dataset.prefix) hasVariable = true;
           names.push(b.dataset.name);
         });
 
+        const descuento = calcularDescuento(total);
+        const totalConDescuento = Math.max(0, total - descuento);
+
         if (names.length === 0) {
           summaryLabel.textContent = 'Elegí un servicio';
           summaryTotal.textContent = 'Consulta';
+          summaryPromo.hidden = true;
           const msg = selectedDate
             ? 'Hola Ori! Quería consultar por turnos disponibles para el ' + dateLong + ' (' + timeStr + ').'
             : 'Hola Ori! Quería consultar por turnos disponibles.';
@@ -941,20 +1036,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
 
         summaryLabel.textContent = names.join(' + ');
-        summaryTotal.textContent = (hasVariable ? 'Desde ' : '') + formatARS(total);
+        summaryTotal.textContent = (hasVariable ? 'Desde ' : '') + formatARS(totalConDescuento);
+        summaryPromo.hidden = true;
+
+        if (descuento > 0) {
+          summaryPromo.textContent = 'Descuento aplicado: -' + formatARS(descuento);
+          summaryPromo.hidden = false;
+        }
 
         const whenPart = selectedDate
           ? ' para el ' + dateLong + ' (' + timeStr + ')'
           : '';
-        const msg =
+        let msg =
           'Hola Ori! Quiero reservar un turno para: ' +
           names.join(' + ') +
           ' (' +
           (hasVariable ? 'desde ' : '') +
-          formatARS(total) +
+          formatARS(totalConDescuento) +
           ')' +
           whenPart +
           '. ¿Tenés disponibilidad?';
+        if (PROMO_APLICADA.codigo) {
+          msg += '\nCódigo promocional: ' + PROMO_APLICADA.codigo + ' (-' + formatARS(descuento) + ')';
+        }
         whatsappCta.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg);
       }
 
@@ -1016,14 +1120,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
+      // Promoción: aplicar
+      promoAplicar.addEventListener('click', function () {
+        const codigo = promoCodigo.value.trim();
+        if (!codigo) return;
+        const p = validarYAplicarPromocion(codigo);
+        if (!p) {
+          promoMensaje.textContent = 'Código inválido o expirado.';
+          promoMensaje.className = 'text-[11px] leading-none text-error';
+          return;
+        }
+        PROMO_APLICADA.codigo = p.codigo;
+        PROMO_APLICADA.tipo = p.tipo_descuento;
+        PROMO_APLICADA.valor = Number(p.valor);
+        PROMO_APLICADA.descripcion = p.descripcion || '';
+        promoCodigo.hidden = true;
+        promoAplicar.hidden = true;
+        promoClear.hidden = false;
+        promoMensaje.textContent = 'Promoción aplicada: ' + (p.descripcion || p.codigo);
+        promoMensaje.className = 'text-[11px] leading-none text-success';
+        updateSummary();
+      });
+
+      // Promoción: quitar
+      promoClear.addEventListener('click', function () {
+        PROMO_APLICADA.codigo = null;
+        PROMO_APLICADA.tipo = null;
+        PROMO_APLICADA.valor = 0;
+        PROMO_APLICADA.descripcion = '';
+        promoCodigo.hidden = false;
+        promoAplicar.hidden = false;
+        promoClear.hidden = true;
+        promoCodigo.value = '';
+        promoMensaje.textContent = '';
+        updateSummary();
+      });
+
       renderCalendar();
       updateTimeStyles();
       updateServiceStyles();
       updateAddonStyles();
       updateSummary();
       fetchMonthAvailability(viewYear, viewMonth);
+      cargarPrecios();
+      cargarPromociones();
     })();
   </script>
 
-
-<div data-snapdom-internal="" id="snapdom-sandbox" data-snapdom-sandbox="true" aria-hidden="true" style="position: absolute; left: -9999px; top: -9999px; width: 0px; height: 0px; overflow: hidden;"></div></body></html>
+</body></html>

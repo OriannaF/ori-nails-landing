@@ -254,6 +254,7 @@
 
       <form id="turno-form" class="flex flex-col gap-4">
         <input id="f-id" type="hidden">
+        <input id="f-fecha-original" type="hidden">
 
         <div class="grid grid-cols-2 gap-3">
           <label class="flex flex-col gap-1">
@@ -492,6 +493,18 @@
         return `${DAYS_SHORT_ES[d.getDay()]} ${d.getDate()} ${MONTHS_ES[d.getMonth()].slice(0, 3)}`;
       };
       const isBlockedTurno = t => t.servicio === 'No tengo' || t.clienta === 'No disponible';
+
+      // Chequea si existe un slot de disponibilidad cargado para esa fecha y hora
+      async function chequearDisponibilidad(fecha, horaHHMM) {
+        const { data, error } = await sb
+          .from('disponibilidad')
+          .select('*')
+          .eq('fecha', fecha)
+          .eq('hora_inicio', horaHHMM)
+          .maybeSingle();
+        if (error) return { existe: false, error };
+        return { existe: !!data, error: null };
+      }
 
       const todayISO = toISO(new Date());
       let viewYear = new Date().getFullYear();
@@ -1066,6 +1079,7 @@
           modalTitle.textContent = convertingBlock ? 'Agendar clienta' : 'Editar turno';
           fId.value = data.id;
           fFecha.value = data.fecha;
+          document.getElementById('f-fecha-original').value = data.fecha;
           fHora.value = String(data.hora_inicio).slice(0, 5);
           fClienta.value = convertingBlock ? '' : data.clienta;
           fServicio.value = convertingBlock ? 'Semipermanente' : data.servicio;
@@ -1075,6 +1089,7 @@
         } else {
           modalTitle.textContent = 'Nuevo turno';
           fId.value = '';
+          document.getElementById('f-fecha-original').value = '';
           fFecha.value = (data && data.presetFecha) || selectedISO;
           fHora.value = (data && data.presetHora) || '14:00';
           fClienta.value = '';
@@ -1219,6 +1234,18 @@
         };
 
         const editId = fId.value;
+        const horaHHMM = payload.hora_inicio.slice(0, 5);
+
+        // Si es turno nuevo o se cambió fecha/hora, validar que haya disponibilidad cargada
+        if (!editId || fFecha.value !== (document.getElementById('f-fecha-original')?.value || '')) {
+          const disp = await chequearDisponibilidad(payload.fecha, horaHHMM);
+          if (!disp.existe) {
+            saveBtn.disabled = false;
+            showToast('No hay disponibilidad cargada para esa fecha y hora. Cargá horarios primero.', true);
+            return;
+          }
+        }
+
         let error;
         if (editId) ({ error } = await sb.from('turnos').update(payload).eq('id', editId));
         else ({ error } = await sb.from('turnos').insert(payload));
