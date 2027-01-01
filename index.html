@@ -430,6 +430,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const PROMO_APLICADA = { codigo: null, precio_promocional: null, descuento_porcentaje: null, descripcion: '' };
       const DESCRIPCIONES_SERVICIOS = {};
       const DESCRIPCIONES_ADDONS = {};
+      const ADDON_GRUPOS = {};
 
       let serviceBtns = [];
       let addonBtns = [];
@@ -682,8 +683,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               PRECIOS_PROMO[p.nombre] = p.precio_promocional ? Number(p.precio_promocional) : null;
               if (p.duracion_min) DURACIONES_SERVICIOS[p.nombre] = Number(p.duracion_min);
               if (p.tipo === 'servicio') DESCRIPCIONES_SERVICIOS[p.nombre] = p.descripcion || '';
-              if (p.tipo === 'addon') DESCRIPCIONES_ADDONS[p.nombre] = p.descripcion || '';
+              if (p.tipo === 'addon') {
+                DESCRIPCIONES_ADDONS[p.nombre] = p.descripcion || '';
+                ADDON_GRUPOS[p.nombre] = p.grupo || (p.nombre.indexOf('Remoción') >= 0 ? 'remocion' : 'diseno');
+              }
             });
+
+            // Fallback: si no hay addons en la BD, usar valores por defecto
+            if (Object.keys(DESCRIPCIONES_ADDONS).length === 0) {
+              DESCRIPCIONES_ADDONS['Remoción de semipermanente'] = 'Retiro cuidadoso antes de tu nuevo servicio';
+              DESCRIPCIONES_ADDONS['Remoción de esculpida'] = 'Retiro completo de acrílico, gel o soft gel';
+              DESCRIPCIONES_ADDONS['Diseños o francesitas'] = 'El valor varía según la dificultad del diseño';
+              ADDON_GRUPOS['Remoción de semipermanente'] = 'remocion';
+              ADDON_GRUPOS['Remoción de esculpida'] = 'remocion';
+              ADDON_GRUPOS['Diseños o francesitas'] = 'diseno';
+              PRECIOS['Remoción de semipermanente'] = 3000;
+              PRECIOS['Remoción de esculpida'] = 5000;
+              PRECIOS['Diseños o francesitas'] = 3000;
+              DURACIONES_SERVICIOS['Remoción de semipermanente'] = 30;
+              DURACIONES_SERVICIOS['Remoción de esculpida'] = 45;
+              DURACIONES_SERVICIOS['Diseños o francesitas'] = 30;
+            }
+
+            // Fallback: si no hay servicios en la BD, usar valores por defecto
+            if (Object.keys(DESCRIPCIONES_SERVICIOS).length === 0) {
+              DESCRIPCIONES_SERVICIOS['Semipermanente'] = 'Esmaltado duradero sobre uña natural';
+              DESCRIPCIONES_SERVICIOS['Kapping'] = 'Baño protector para fortalecer tus uñas';
+              DESCRIPCIONES_SERVICIOS['Soft Gel'] = 'Extensión liviana y natural';
+              PRECIOS['Semipermanente'] = 12000;
+              PRECIOS['Kapping'] = 15000;
+              PRECIOS['Soft Gel'] = 25000;
+              DURACIONES_SERVICIOS['Semipermanente'] = 90;
+              DURACIONES_SERVICIOS['Kapping'] = 120;
+              DURACIONES_SERVICIOS['Soft Gel'] = 150;
+            }
           }
         } catch (e) {
           // silencioso: usa precios por defecto
@@ -760,7 +793,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (!esAddon) return;
           const precio = getPrice(nombre);
           const desc = DESCRIPCIONES_ADDONS[nombre] || '';
-          const grupo = nombre.indexOf('Remoción') >= 0 ? 'remocion' : 'diseno';
+          const grupo = ADDON_GRUPOS[nombre] || (nombre.indexOf('Remoción') >= 0 ? 'remocion' : 'diseno');
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.dataset.addonBtn = '';
